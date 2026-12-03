@@ -1,0 +1,567 @@
+{
+  "version": "v6",
+  "sample_rate": 48000,
+  "duration": 80.6226,
+  "music_stop_s": 65.184,
+  "music_resume_s": 70.557,
+  "dead_silence_duration_s": 5.373,
+  "bank_files": [
+    "cloth_rustle.wav",
+    "step_marble.wav",
+    "step_wood.wav",
+    "wheel_tick_stop.wav",
+    "tear_splash.wav",
+    "solar_blade_cleave.wav",
+    "crimson_crystal_hum.wav",
+    "swap_lightning_subdrop.wav",
+    "gomita_boing_expand.wav",
+    "sky_launch_whistle.wav",
+    "confetti_pop_cheer.wav",
+    "vinyl_record_scratch.wav",
+    "cut_soft_whoosh.wav",
+    "ui_card_tick.wav"
+  ],
+  "event_count": 54,
+  "events": [
+    {
+      "time_s": 0.16,
+      "sfx_name": "ui_card_tick",
+      "gain_db": -11.0,
+      "pan": -0.25,
+      "pitch": 1.0,
+      "wav_file": "ui_card_tick.wav",
+      "block_id": "B001",
+      "note": "Location title & matchup pill enter"
+    },
+    {
+      "time_s": 0.26,
+      "sfx_name": "cloth_rustle",
+      "gain_db": -11.5,
+      "pan": -0.22,
+      "pitch": 1.02,
+      "wav_file": "cloth_rustle.wav",
+      "block_id": "B001",
+      "note": "Kiro standoff jacket breeze snap"
+    },
+    {
+      "time_s": 2.86,
+      "sfx_name": "cut_soft_whoosh",
+      "gain_db": -11.5,
+      "pan": 0.24,
+      "pitch": 0.94,
+      "wav_file": "cut_soft_whoosh.wav",
+      "block_id": "B001",
+      "note": "Camera reveal on floating Dante"
+    },
+    {
+      "time_s": 4.3,
+      "sfx_name": "crimson_crystal_hum",
+      "gain_db": -17.0,
+      "pan": 0.32,
+      "pitch": 1.08,
+      "wav_file": "crimson_crystal_hum.wav",
+      "block_id": "B001",
+      "note": "Subtle solar blade ambient shimmer"
+    },
+    {
+      "time_s": 6.84,
+      "sfx_name": "ui_card_tick",
+      "gain_db": -11.0,
+      "pan": -0.2,
+      "pitch": 0.92,
+      "wav_file": "ui_card_tick.wav",
+      "block_id": "B001",
+      "note": "Macro insert gomita palm / Rango F callout"
+    },
+    {
+      "time_s": 7.84,
+      "sfx_name": "cloth_rustle",
+      "gain_db": -9.5,
+      "pan": -0.28,
+      "pitch": 1.12,
+      "wav_file": "cloth_rustle.wav",
+      "block_id": "B001",
+      "note": "Kiro pocket cloth snap revealing 150g Gomita"
+    },
+    {
+      "time_s": 9.0473,
+      "sfx_name": "step_marble",
+      "gain_db": -10.5,
+      "pan": 0.34,
+      "pitch": 0.94,
+      "wav_file": "step_marble.wav",
+      "block_id": "B002",
+      "note": "Dante marble stance shift"
+    },
+    {
+      "time_s": 9.7073,
+      "sfx_name": "solar_blade_cleave",
+      "gain_db": -3.0,
+      "pan": 0.18,
+      "pitch": 1.0,
+      "wav_file": "solar_blade_cleave.wav",
+      "block_id": "B002",
+      "note": "Dante diagonal Solar Cleave (start+0.68s)"
+    },
+    {
+      "time_s": 12.247,
+      "sfx_name": "cloth_rustle",
+      "gain_db": -11.0,
+      "pan": 0.3,
+      "pitch": 0.88,
+      "wav_file": "cloth_rustle.wav",
+      "block_id": "B002",
+      "note": "Dante cape flick boasting 8kg gold armor"
+    },
+    {
+      "time_s": 15.747,
+      "sfx_name": "cut_soft_whoosh",
+      "gain_db": -12.0,
+      "pan": -0.22,
+      "pitch": 1.04,
+      "wav_file": "cut_soft_whoosh.wav",
+      "block_id": "B002",
+      "note": "Reaction cut to Kiro side-eye"
+    },
+    {
+      "time_s": 19.3792,
+      "sfx_name": "cut_soft_whoosh",
+      "gain_db": -7.5,
+      "pan": 0.0,
+      "pitch": 0.96,
+      "wav_file": "cut_soft_whoosh.wav",
+      "block_id": "B003",
+      "note": "Scene transition: coliseo -> guild_hall"
+    },
+    {
+      "time_s": 19.5192,
+      "sfx_name": "ui_card_tick",
+      "gain_db": -10.5,
+      "pan": -0.28,
+      "pitch": 1.0,
+      "wav_file": "ui_card_tick.wav",
+      "block_id": "B003",
+      "note": "Location title: Salón de gremios"
+    },
+    {
+      "time_s": 20.1792,
+      "sfx_name": "step_marble",
+      "gain_db": -10.5,
+      "pan": -0.2,
+      "pitch": 1.02,
+      "wav_file": "step_marble.wav",
+      "block_id": "B003",
+      "note": "Kiro stepping onto Guild Hall marble"
+    },
+    {
+      "time_s": 21.019,
+      "sfx_name": "wheel_tick_stop",
+      "gain_db": -2.5,
+      "pan": 0.0,
+      "pitch": 1.0,
+      "wav_file": "wheel_tick_stop.wav",
+      "block_id": "B003",
+      "note": "Rank Wheel spin & stop on Rank F"
+    },
+    {
+      "time_s": 22.539,
+      "sfx_name": "ui_card_tick",
+      "gain_db": -9.5,
+      "pan": 0.3,
+      "pitch": 0.86,
+      "wav_file": "ui_card_tick.wav",
+      "block_id": "B003",
+      "note": "Ability inspect card: Rango F · Máx. 500 g"
+    },
+    {
+      "time_s": 23.3525,
+      "sfx_name": "step_marble",
+      "gain_db": -8.2,
+      "pan": -0.16,
+      "pitch": 0.82,
+      "wav_file": "step_marble.wav",
+      "block_id": "B003",
+      "note": "Kiro knees dropping onto marble floor"
+    },
+    {
+      "time_s": 23.3825,
+      "sfx_name": "cloth_rustle",
+      "gain_db": -9.5,
+      "pan": -0.16,
+      "pitch": 0.94,
+      "wav_file": "cloth_rustle.wav",
+      "block_id": "B003",
+      "note": "Jacket slump during soul-drop kneel"
+    },
+    {
+      "time_s": 26.619,
+      "sfx_name": "tear_splash",
+      "gain_db": -4.5,
+      "pan": -0.1,
+      "pitch": 1.0,
+      "wav_file": "tear_splash.wav",
+      "block_id": "B003",
+      "note": "Anime waterfall tears splashing on marble"
+    },
+    {
+      "time_s": 27.6302,
+      "sfx_name": "cut_soft_whoosh",
+      "gain_db": -7.5,
+      "pan": 0.0,
+      "pitch": 1.05,
+      "wav_file": "cut_soft_whoosh.wav",
+      "block_id": "B004",
+      "note": "Scene transition: guild_hall -> harbor_cafe"
+    },
+    {
+      "time_s": 27.7802,
+      "sfx_name": "ui_card_tick",
+      "gain_db": -10.5,
+      "pan": -0.28,
+      "pitch": 1.06,
+      "wav_file": "ui_card_tick.wav",
+      "block_id": "B004",
+      "note": "Location title: Cafetería del puerto"
+    },
+    {
+      "time_s": 28.4602,
+      "sfx_name": "step_wood",
+      "gain_db": -9.8,
+      "pan": -0.24,
+      "pitch": 1.0,
+      "wav_file": "step_wood.wav",
+      "block_id": "B004",
+      "note": "Footstep on Harbor Cafe wooden planks"
+    },
+    {
+      "time_s": 29.1102,
+      "sfx_name": "step_wood",
+      "gain_db": -10.8,
+      "pan": 0.22,
+      "pitch": 0.96,
+      "wav_file": "step_wood.wav",
+      "block_id": "B004",
+      "note": "Second wood plank step approaching Beto"
+    },
+    {
+      "time_s": 31.91,
+      "sfx_name": "cloth_rustle",
+      "gain_db": -8.2,
+      "pan": 0.28,
+      "pitch": 1.08,
+      "wav_file": "cloth_rustle.wav",
+      "block_id": "B004",
+      "note": "Beto pulling glowing Gomita from backpack"
+    },
+    {
+      "time_s": 32.43,
+      "sfx_name": "ui_card_tick",
+      "gain_db": -9.8,
+      "pan": 0.25,
+      "pitch": 1.2,
+      "wav_file": "ui_card_tick.wav",
+      "block_id": "B004",
+      "note": "Subtle Gomita glint chime"
+    },
+    {
+      "time_s": 34.751,
+      "sfx_name": "cloth_rustle",
+      "gain_db": -10.2,
+      "pan": 0.24,
+      "pitch": 1.04,
+      "wav_file": "cloth_rustle.wav",
+      "block_id": "B005",
+      "note": "Beto hand toss gesture"
+    },
+    {
+      "time_s": 35.371,
+      "sfx_name": "ui_card_tick",
+      "gain_db": -9.2,
+      "pan": 0.22,
+      "pitch": 1.08,
+      "wav_file": "ui_card_tick.wav",
+      "block_id": "B005",
+      "note": "Macro insert gomita table / 150 g card"
+    },
+    {
+      "time_s": 37.65,
+      "sfx_name": "step_wood",
+      "gain_db": -10.2,
+      "pan": -0.22,
+      "pitch": 1.06,
+      "wav_file": "step_wood.wav",
+      "block_id": "B005",
+      "note": "Kiro excited stance shift on cafe wood"
+    },
+    {
+      "time_s": 39.671,
+      "sfx_name": "gomita_boing_expand",
+      "gain_db": -3.5,
+      "pan": 0.16,
+      "pitch": 1.08,
+      "wav_file": "gomita_boing_expand.wav",
+      "block_id": "B005",
+      "note": "Gomita elastic trampoline preview boing!"
+    },
+    {
+      "time_s": 40.211,
+      "sfx_name": "cloth_rustle",
+      "gain_db": -9.8,
+      "pan": -0.25,
+      "pitch": 1.12,
+      "wav_file": "cloth_rustle.wav",
+      "block_id": "B005",
+      "note": "Kiro Eureka hop jacket snap"
+    },
+    {
+      "time_s": 41.1721,
+      "sfx_name": "cut_soft_whoosh",
+      "gain_db": -6.5,
+      "pan": 0.0,
+      "pitch": 0.92,
+      "wav_file": "cut_soft_whoosh.wav",
+      "block_id": "B006",
+      "note": "Scene transition: harbor_cafe -> coliseo"
+    },
+    {
+      "time_s": 41.5021,
+      "sfx_name": "step_marble",
+      "gain_db": -8.5,
+      "pan": -0.26,
+      "pitch": 0.9,
+      "wav_file": "step_marble.wav",
+      "block_id": "B006",
+      "note": "Kiro locking low combat stance on marble"
+    },
+    {
+      "time_s": 41.5521,
+      "sfx_name": "cloth_rustle",
+      "gain_db": -9.0,
+      "pan": -0.22,
+      "pitch": 0.96,
+      "wav_file": "cloth_rustle.wav",
+      "block_id": "B006",
+      "note": "Suit coat flare on combat crouch"
+    },
+    {
+      "time_s": 44.552,
+      "sfx_name": "crimson_crystal_hum",
+      "gain_db": -8.5,
+      "pan": 0.18,
+      "pitch": 1.0,
+      "wav_file": "crimson_crystal_hum.wav",
+      "block_id": "B006",
+      "note": "Macro crimson crystal reveal hum (180g)"
+    },
+    {
+      "time_s": 45.112,
+      "sfx_name": "ui_card_tick",
+      "gain_db": -9.5,
+      "pan": 0.22,
+      "pitch": 1.16,
+      "wav_file": "ui_card_tick.wav",
+      "block_id": "B006",
+      "note": "Macro callout: Cristal solar · 180 g"
+    },
+    {
+      "time_s": 48.5434,
+      "sfx_name": "cloth_rustle",
+      "gain_db": -8.5,
+      "pan": -0.24,
+      "pitch": 1.08,
+      "wav_file": "cloth_rustle.wav",
+      "block_id": "B007",
+      "note": "Kiro arm-whip anticipation snap"
+    },
+    {
+      "time_s": 49.4028,
+      "sfx_name": "swap_lightning_subdrop",
+      "gain_db": -0.6,
+      "pan": 0.0,
+      "pitch": 1.0,
+      "wav_file": "swap_lightning_subdrop.wav",
+      "block_id": "B007",
+      "note": "SWAP ZAP 2-frame B&W impact (start+dur*0.42)"
+    },
+    {
+      "time_s": 49.603,
+      "sfx_name": "ui_card_tick",
+      "gain_db": -9.2,
+      "pan": 0.0,
+      "pitch": 1.18,
+      "wav_file": "ui_card_tick.wav",
+      "block_id": "B007",
+      "note": "Macro swap hands callout: 180 g <-> 150 g"
+    },
+    {
+      "time_s": 51.53,
+      "sfx_name": "gomita_boing_expand",
+      "gain_db": -0.8,
+      "pan": 0.14,
+      "pitch": 0.92,
+      "wav_file": "gomita_boing_expand.wav",
+      "block_id": "B008",
+      "note": "Giant Gomita slam impact (start+dur*0.14)"
+    },
+    {
+      "time_s": 51.55,
+      "sfx_name": "sky_launch_whistle",
+      "gain_db": -4.2,
+      "pan": 0.12,
+      "pitch": 1.0,
+      "wav_file": "sky_launch_whistle.wav",
+      "block_id": "B008",
+      "note": "Dante catapulted skyward (start+dur*0.14)"
+    },
+    {
+      "time_s": 55.455,
+      "sfx_name": "sky_launch_whistle",
+      "gain_db": -8.8,
+      "pan": 0.42,
+      "pitch": 1.14,
+      "wav_file": "sky_launch_whistle.wav",
+      "block_id": "B008",
+      "note": "Distant receding sky tail on 'no puedo frenaaar!'"
+    },
+    {
+      "time_s": 56.5136,
+      "sfx_name": "confetti_pop_cheer",
+      "gain_db": -4.0,
+      "pan": 0.0,
+      "pitch": 1.0,
+      "wav_file": "confetti_pop_cheer.wav",
+      "block_id": "B009",
+      "note": "Victory confetti cannon burst + Coliseo cheer"
+    },
+    {
+      "time_s": 57.0936,
+      "sfx_name": "cloth_rustle",
+      "gain_db": -10.2,
+      "pan": -0.26,
+      "pitch": 1.12,
+      "wav_file": "cloth_rustle.wav",
+      "block_id": "B009",
+      "note": "Nube ecstatic jump cheer"
+    },
+    {
+      "time_s": 59.694,
+      "sfx_name": "confetti_pop_cheer",
+      "gain_db": -8.5,
+      "pan": 0.18,
+      "pitch": 1.06,
+      "wav_file": "confetti_pop_cheer.wav",
+      "block_id": "B009",
+      "note": "Secondary victory cheer on '¡Somos campeones!'"
+    },
+    {
+      "time_s": 61.4916,
+      "sfx_name": "cut_soft_whoosh",
+      "gain_db": -7.5,
+      "pan": 0.0,
+      "pitch": 1.0,
+      "wav_file": "cut_soft_whoosh.wav",
+      "block_id": "B010",
+      "note": "Scene transition: coliseo -> guild_hall"
+    },
+    {
+      "time_s": 61.6516,
+      "sfx_name": "step_marble",
+      "gain_db": -10.2,
+      "pan": 0.0,
+      "pitch": 1.02,
+      "wav_file": "step_marble.wav",
+      "block_id": "B010",
+      "note": "Squad celebratory step in Guild Hall"
+    },
+    {
+      "time_s": 65.184,
+      "sfx_name": "vinyl_record_scratch",
+      "gain_db": -6.5,
+      "pan": 0.0,
+      "pitch": 1.0,
+      "wav_file": "vinyl_record_scratch.wav",
+      "block_id": "B010",
+      "note": "PATCH 2.0 NERF: vinyl scratch + 100% BGM DEAD STOP!"
+    },
+    {
+      "time_s": 65.234,
+      "sfx_name": "cloth_rustle",
+      "gain_db": -9.2,
+      "pan": -0.1,
+      "pitch": 0.88,
+      "wav_file": "cloth_rustle.wav",
+      "block_id": "B010",
+      "note": "Instant comedic shock freeze/recoil"
+    },
+    {
+      "time_s": 65.852,
+      "sfx_name": "ui_card_tick",
+      "gain_db": -6.8,
+      "pan": 0.0,
+      "pitch": 0.8,
+      "wav_file": "ui_card_tick.wav",
+      "block_id": "B010",
+      "note": "Server Patch 2.0 toast pop inside dead silence"
+    },
+    {
+      "time_s": 69.2775,
+      "sfx_name": "cloth_rustle",
+      "gain_db": -11.2,
+      "pan": 0.0,
+      "pitch": 0.92,
+      "wav_file": "cloth_rustle.wav",
+      "block_id": "B011",
+      "note": "Kiro deadpan shrug during BGM dead silence"
+    },
+    {
+      "time_s": 70.557,
+      "sfx_name": "cloth_rustle",
+      "gain_db": -9.5,
+      "pan": 0.1,
+      "pitch": 1.1,
+      "wav_file": "cloth_rustle.wav",
+      "block_id": "B011",
+      "note": "BGM SLAMS BACK IN on '¡Con cinco gramos...!'"
+    },
+    {
+      "time_s": 72.717,
+      "sfx_name": "ui_card_tick",
+      "gain_db": -9.5,
+      "pan": 0.16,
+      "pitch": 1.24,
+      "wav_file": "ui_card_tick.wav",
+      "block_id": "B011",
+      "note": "Cheeky punctuation ping on '¡ni un clip!'"
+    },
+    {
+      "time_s": 73.3519,
+      "sfx_name": "cut_soft_whoosh",
+      "gain_db": -10.8,
+      "pan": 0.0,
+      "pitch": 1.08,
+      "wav_file": "cut_soft_whoosh.wav",
+      "block_id": "B012",
+      "note": "Punch-in to YouTuber host outro"
+    },
+    {
+      "time_s": 77.492,
+      "sfx_name": "ui_card_tick",
+      "gain_db": -7.6,
+      "pan": 0.0,
+      "pitch": 1.15,
+      "wav_file": "ui_card_tick.wav",
+      "block_id": "B012",
+      "note": "Subscribe CTA pill entry"
+    },
+    {
+      "time_s": 79.192,
+      "sfx_name": "cloth_rustle",
+      "gain_db": -10.2,
+      "pan": 0.06,
+      "pitch": 1.1,
+      "wav_file": "cloth_rustle.wav",
+      "block_id": "B012",
+      "note": "Warm outro salute wave"
+    }
+  ]
+}

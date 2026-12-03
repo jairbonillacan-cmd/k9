@@ -1,0 +1,3615 @@
+[
+  {
+    "id": "B001",
+    "act": 0,
+    "scene": "coliseo",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "direct_dialogue": false,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Voz masculina joven de youtuber carismático contando una historia épica de Roblox con ritmo ágil y natural, nada robótico. Gancho inicial épico, veloz y confiado, atrapando la atención desde el primer segundo.",
+    "text": "Quince segundos en el reloj. Todo el Coliseo Celestial gritando que ya perdí, un tipo con armadura de oro flotando sobre mi cabeza a punto de borrarme del mapa… y yo, parado en la orilla, con un poder Rango F y una gomita pegajosa en la bolsa.",
+    "highlights": [
+      "quince",
+      "coliseo",
+      "rango",
+      "f",
+      "gomita"
+    ],
+    "bgm_cue": "hook",
+    "sfx": [
+      "crowd_roar",
+      "sword_slash",
+      "vs_pop"
+    ],
+    "cam": "epic_wide",
+    "pose": "hero_standoff",
+    "kiro_face": "kiro_smug",
+    "kiro_face2": "kiro_cat_smug",
+    "cast": {
+      "dante": [
+        "combat",
+        "dante_angry"
+      ],
+      "beto": [
+        "cheer",
+        "beto_panic"
+      ],
+      "nube": [
+        "cheer",
+        "nube_panic"
+      ]
+    },
+    "hud": [
+      "vs_banner",
+      "timer:0:15:1"
+    ],
+    "fx": [
+      "gold_aura"
+    ],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B002",
+    "act": 0,
+    "scene": "coliseo",
+    "speaker": "dante",
+    "voice": "Charon",
+    "direct_dialogue": true,
+    "prompt": "Español de México (acento mexicano juvenil natural). Voz masculina confiada, grave, arrogante y presumida de capitán Rango S acostumbrado a ganar siempre. Risa arrogante y gritada desde arriba, totalmente convencido de aplastar a Kiro.",
+    "text": "¡Se acabó el chiste, Kiro! ¡Mi armadura pesa ocho kilos soldados de una sola pieza! ¡Tu poder basura no puede ni rasguñarme!",
+    "highlights": [
+      "chiste",
+      "ocho",
+      "kilos",
+      "basura"
+    ],
+    "bgm_cue": "hook",
+    "sfx": [
+      "whoosh",
+      "flame_burst"
+    ],
+    "cam": "dante_low",
+    "pose": "dante_boast",
+    "kiro_face": "kiro_smug",
+    "kiro_face2": null,
+    "cast": {
+      "dante": [
+        "dante_boast",
+        "dante_smug"
+      ]
+    },
+    "hud": [
+      "timer:0:13:1"
+    ],
+    "fx": [
+      "dutch_neg"
+    ],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B003",
+    "act": 0,
+    "scene": "coliseo",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "direct_dialogue": false,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Voz masculina joven de youtuber carismático contando una historia épica de Roblox con ritmo ágil y natural, nada robótico. Tono pícaro, calmado y cómplice con sonrisa ganadora y pequeña pausa de suspenso.",
+    "text": "Y la verdad, Dante tenía razón en una cosa: mi habilidad de nivel uno jamás podría mover ocho kilos de armadura dorada… pero nadie dijo que yo quisiera tocar su armadura.",
+    "highlights": [
+      "dante",
+      "nivel",
+      "uno",
+      "armadura"
+    ],
+    "bgm_cue": "hook",
+    "sfx": [
+      "ui_pop"
+    ],
+    "cam": "kiro_close",
+    "pose": "hat_adjust",
+    "kiro_face": "kiro_smug",
+    "kiro_face2": "kiro_cat_smug",
+    "cast": {
+      "dante": [
+        "combat",
+        "dante_angry"
+      ]
+    },
+    "hud": [
+      "skill_500g"
+    ],
+    "fx": [
+      "whip_zoom"
+    ],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B004",
+    "act": 0,
+    "scene": "coliseo",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "direct_dialogue": false,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Voz masculina joven de youtuber carismático contando una historia épica de Roblox con ritmo ágil y natural, nada robótico. Ritmo ágil de transición rebobinando la historia con energía de youtuber mexicano.",
+    "text": "Antes de que veas cómo un dulce de ciento cincuenta gramos rompió todo el torneo del millón de monedas, tenemos que regresar cinco días atrás… al peor día de mi vida en la Isla de los Gremios.",
+    "highlights": [
+      "millón",
+      "cinco",
+      "peor",
+      "gremios"
+    ],
+    "bgm_cue": "hook",
+    "sfx": [
+      "record_scratch",
+      "whoosh"
+    ],
+    "cam": "pull_out",
+    "pose": "shrug",
+    "kiro_face": "kiro_awkward",
+    "kiro_face2": "kiro_soul_deadpan",
+    "cast": {
+      "dante": [
+        "combat",
+        "dante_smug"
+      ]
+    },
+    "hud": [
+      "rewind"
+    ],
+    "fx": [
+      "flash_end"
+    ],
+    "pause_after": 0.22,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B005",
+    "act": 1,
+    "scene": "guild_hall",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "direct_dialogue": false,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Voz masculina joven de youtuber carismático contando una historia épica de Roblox con ritmo ágil y natural, nada robótico. Narración ágil, amigable y colorida presentando el mundo y las reglas del Día de Despertar.",
+    "text": "En la Isla de los Gremios todo se decide en una sola tarde: el Día de Despertar. Cumples dieciséis, subes al Salón Central, giras la Ruleta de Habilidades y, según la letra que salga en tu tarjeta, sabes si vas a vivir en palacio o barriendo pasillos.",
+    "highlights": [
+      "despertar",
+      "ruleta",
+      "habilidades",
+      "palacio"
+    ],
+    "bgm_cue": "guild",
+    "sfx": [
+      "whoosh",
+      "chime"
+    ],
+    "cam": "hall_establish",
+    "pose": "idle_look",
+    "kiro_face": "kiro_smug",
+    "kiro_face2": null,
+    "cast": {
+      "dante": [
+        "idle",
+        "dante_smug"
+      ],
+      "mia": [
+        "idle",
+        "mia_cool"
+      ],
+      "rocco": [
+        "idle",
+        "rocco_wise"
+      ],
+      "vex": [
+        "idle",
+        "vex_sly"
+      ]
+    },
+    "hud": [
+      "loc:SALÓN DE GREMIOS"
+    ],
+    "fx": [],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B006",
+    "act": 1,
+    "scene": "guild_hall",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "direct_dialogue": false,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Voz masculina joven de youtuber carismático contando una historia épica de Roblox con ritmo ágil y natural, nada robótico. Entusiasmo mezclado con un toque de ironía mientras describe a sus compañeros de gremio.",
+    "text": "Yo llevaba dos años como aprendiz en la Legión Dorada, el gremio número uno. Mi capitán era Dante, que antes de girar la ruleta ya se sentía dueño del servidor. Y cuando le tocó su turno, el salón entero tembló.",
+    "highlights": [
+      "legión",
+      "dorada",
+      "uno",
+      "dante"
+    ],
+    "bgm_cue": "guild",
+    "sfx": [
+      "ui_pop"
+    ],
+    "cam": "dante_hero",
+    "pose": "idle",
+    "kiro_face": "kiro_smug_side",
+    "kiro_face2": null,
+    "cast": {
+      "dante": [
+        "hero_pose",
+        "dante_smug"
+      ],
+      "mia": [
+        "idle",
+        "mia_cool"
+      ],
+      "rocco": [
+        "idle",
+        "rocco_wise"
+      ]
+    },
+    "hud": [],
+    "fx": [],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B007",
+    "act": 1,
+    "scene": "guild_hall",
+    "speaker": "rocco",
+    "voice": "Orus",
+    "direct_dialogue": true,
+    "prompt": "Español de México (acento mexicano natural). Voz masculina veterana, cálida, potente y carismática de maestro de gremios y presentador de torneos. Voz resonante, entusiasta y teatral de maestro de ceremonias anunciando un rango épico.",
+    "text": "¡Atención todos! Dante de la Legión Dorada despierta… ¡Espada Solar, Rango S! ¡Y justo detrás de él, Mía despierta Estrategia de Escarcha, también Rango S!",
+    "highlights": [
+      "espada",
+      "solar",
+      "s",
+      "mía",
+      "escarcha"
+    ],
+    "bgm_cue": "guild",
+    "sfx": [
+      "fanfare_hit",
+      "crowd_roar"
+    ],
+    "cam": "rocco_announce",
+    "pose": "announce",
+    "kiro_face": "kiro_happy_squint",
+    "kiro_face2": null,
+    "cast": {
+      "rocco": [
+        "announce",
+        "rocco_wise"
+      ],
+      "dante": [
+        "hero_pose",
+        "dante_smug"
+      ],
+      "mia": [
+        "idle",
+        "mia_cool"
+      ]
+    },
+    "hud": [
+      "rank_badge:RANGO S"
+    ],
+    "fx": [
+      "gold_aura"
+    ],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B008",
+    "act": 1,
+    "scene": "guild_hall",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "direct_dialogue": false,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Voz masculina joven de youtuber carismático contando una historia épica de Roblox con ritmo ágil y natural, nada robótico. Tono nervioso pero ilusionado, acercándose a la ruleta con corazón acelerado.",
+    "text": "El estadio se volvió loco. Hasta Vex, el tipo más sospechoso de toda la academia, sacó Paso de Sombra Rango A. Así que cuando el Maestro Rocco gritó mi nombre, subí los escalones pensando: por favor, aunque sea una espada normalita o un escudo decente.",
+    "highlights": [
+      "vex",
+      "sombra",
+      "rocco",
+      "espada"
+    ],
+    "bgm_cue": "guild",
+    "sfx": [
+      "whoosh"
+    ],
+    "cam": "kiro_walk_in",
+    "pose": "nervous_step",
+    "kiro_face": "kiro_awkward",
+    "kiro_face2": "kiro_smug",
+    "cast": {
+      "vex": [
+        "idle",
+        "vex_smirk"
+      ],
+      "rocco": [
+        "idle",
+        "rocco_wise"
+      ],
+      "mia": [
+        "idle",
+        "mia_smile"
+      ]
+    },
+    "hud": [],
+    "fx": [],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B009",
+    "act": 1,
+    "scene": "guild_hall",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "direct_dialogue": false,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Voz masculina joven de youtuber carismático contando una historia épica de Roblox con ritmo ágil y natural, nada robótico. Suspenso cómico que cae de golpe en deadpan seco y derrotado al ver la letra F.",
+    "text": "Jalé la palanca. La ruleta giró con luces doradas, frenó en Rango S, rebotó en Rango A, pasó de largo por B, C, D… y se detuvo con un chirrido tristísimo en una etiqueta gris toda despintada. Rango F. Intercambio de Bolsillo.",
+    "highlights": [
+      "ruleta",
+      "rango",
+      "f",
+      "intercambio",
+      "bolsillo"
+    ],
+    "bgm_cue": "cut_comedy",
+    "sfx": [
+      "roulette_spin",
+      "record_scratch",
+      "vine_boom"
+    ],
+    "cam": "kiro_gloom_zoom",
+    "pose": "soul_drop",
+    "kiro_face": "kiro_manga_shock",
+    "kiro_face2": "kiro_soul_deadpan",
+    "cast": {
+      "rocco": [
+        "shock",
+        "rocco_shock"
+      ],
+      "dante": [
+        "laugh",
+        "dante_smug"
+      ],
+      "mia": [
+        "idle",
+        "mia_worried"
+      ]
+    },
+    "hud": [
+      "skill_500g"
+    ],
+    "fx": [
+      "gloom",
+      "desat",
+      "shake"
+    ],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B010",
+    "act": 1,
+    "scene": "guild_hall",
+    "speaker": "rocco",
+    "voice": "Orus",
+    "direct_dialogue": true,
+    "prompt": "Español de México (acento mexicano natural). Voz masculina veterana, cálida, potente y carismática de maestro de gremios y presentador de torneos. Tono desconcertado leyendo una tarjeta rarísima con un poquito de pena cómica.",
+    "text": "A ver… aquí dice: Intercambio de Bolsillo, nivel uno. Puedes intercambiar un objeto que sostengas por otro que veas a menos de diez metros… pero ambos deben pesar menos de quinientos gramos, y tiene diez segundos de enfriamiento. Qué… curioso.",
+    "highlights": [
+      "quinientos",
+      "gramos",
+      "diez",
+      "segundos",
+      "curioso"
+    ],
+    "bgm_cue": "guild",
+    "sfx": [
+      "ui_pop"
+    ],
+    "cam": "rocco_close",
+    "pose": "read_card",
+    "kiro_face": "kiro_deadpan",
+    "kiro_face2": null,
+    "cast": {
+      "rocco": [
+        "idle",
+        "rocco_shock"
+      ],
+      "dante": [
+        "idle",
+        "dante_smug"
+      ]
+    },
+    "hud": [
+      "skill_500g"
+    ],
+    "fx": [],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B011",
+    "act": 1,
+    "scene": "guild_hall",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "direct_dialogue": false,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Voz masculina joven de youtuber carismático contando una historia épica de Roblox con ritmo ágil y natural, nada robótico. Humor seco mexicano contando las burlas de todo el salón.",
+    "text": "El silencio duró exactamente dos segundos antes de que medio salón soltara la carcajada. Alguien gritó desde las gradas que ya tenía empleo seguro cambiando monedas en la tienda de dulces. Y entonces, Dante dio un paso al frente con esa sonrisa que te da ganas de desconectarle el internet.",
+    "highlights": [
+      "carcajada",
+      "monedas",
+      "dante",
+      "internet"
+    ],
+    "bgm_cue": "guild",
+    "sfx": [
+      "comic_bloop"
+    ],
+    "cam": "med_two",
+    "pose": "deadpan_stand",
+    "kiro_face": "kiro_deadpan",
+    "kiro_face2": "kiro_awkward",
+    "cast": {
+      "dante": [
+        "walk_smug",
+        "dante_smug"
+      ],
+      "vex": [
+        "idle",
+        "vex_smirk"
+      ],
+      "mia": [
+        "idle",
+        "mia_worried"
+      ]
+    },
+    "hud": [],
+    "fx": [],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B012",
+    "act": 1,
+    "scene": "guild_hall",
+    "speaker": "dante",
+    "voice": "Charon",
+    "direct_dialogue": true,
+    "prompt": "Español de México (acento mexicano juvenil natural). Voz masculina confiada, grave, arrogante y presumida de capitán Rango S acostumbrado a ganar siempre. Arrogante, cortante y humillante frente a todos, despreciando a Kiro sin piedad.",
+    "text": "Escúchame bien, Kiro. En cinco días arranca la Copa de los Cinco Reinos por un millón de monedas y el control de la isla. La Legión Dorada no carga peso muerto. Entrega tu insignia… estás fuera del gremio.",
+    "highlights": [
+      "copa",
+      "millón",
+      "peso",
+      "muerto",
+      "fuera"
+    ],
+    "bgm_cue": "cut_cold",
+    "sfx": [
+      "ice_chill",
+      "vine_boom"
+    ],
+    "cam": "dante_close",
+    "pose": "dante_point",
+    "kiro_face": "kiro_manga_shock",
+    "kiro_face2": null,
+    "cast": {
+      "dante": [
+        "point_dismiss",
+        "dante_glare"
+      ],
+      "mia": [
+        "idle",
+        "mia_worried"
+      ]
+    },
+    "hud": [],
+    "fx": [
+      "dutch_neg"
+    ],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B013",
+    "act": 1,
+    "scene": "guild_hall",
+    "speaker": "mia",
+    "voice": "Kore",
+    "direct_dialogue": true,
+    "prompt": "Español de México (acento mexicano juvenil natural y limpio). Voz femenina joven inteligente, serena y elegante, que oculta preocupación genuina tras su calma. Voz contenida, preocupada y firme tratando de frenar a Dante frente al público.",
+    "text": "Dante, espera un segundo. Kiro nos ha ayudado a entrenar durante dos años, al menos déjalo en el equipo de reserva…",
+    "highlights": [
+      "dante",
+      "espera",
+      "dos",
+      "años",
+      "reserva"
+    ],
+    "bgm_cue": "cut_cold",
+    "sfx": [],
+    "cam": "mia_close",
+    "pose": "mia_plead",
+    "kiro_face": "kiro_awkward",
+    "kiro_face2": null,
+    "cast": {
+      "mia": [
+        "talk_worried",
+        "mia_worried"
+      ],
+      "dante": [
+        "idle",
+        "dante_glare"
+      ]
+    },
+    "hud": [],
+    "fx": [],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B014",
+    "act": 1,
+    "scene": "guild_hall",
+    "speaker": "dante",
+    "voice": "Charon",
+    "direct_dialogue": true,
+    "prompt": "Español de México (acento mexicano juvenil natural). Voz masculina confiada, grave, arrogante y presumida de capitán Rango S acostumbrado a ganar siempre. Frío y cortante, callando a Mía con una amenaza velada que deja el salón helado.",
+    "text": "¿Reserva? Cuando gane la copa voy a demoler esos dormitorios gratuitos de los rangos bajos para construir un palacio privado de la Legión. Si tanto te importan los perdedores, Mía, sabes dónde está la puerta.",
+    "highlights": [
+      "demoler",
+      "dormitorios",
+      "palacio",
+      "puerta"
+    ],
+    "bgm_cue": "cut_cold",
+    "sfx": [
+      "vine_boom"
+    ],
+    "cam": "dante_glare",
+    "pose": "dante_boast",
+    "kiro_face": "kiro_fierce",
+    "kiro_face2": null,
+    "cast": {
+      "dante": [
+        "dante_boast",
+        "dante_smug"
+      ],
+      "mia": [
+        "shock",
+        "mia_shock"
+      ]
+    },
+    "hud": [],
+    "fx": [
+      "vignette"
+    ],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B015",
+    "act": 1,
+    "scene": "guild_hall",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "direct_dialogue": false,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Voz masculina joven de youtuber carismático contando una historia épica de Roblox con ritmo ágil y natural, nada robótico. Cambio de humor seco a indignación tranquila y determinación firme.",
+    "text": "Ahí sí se me borró la cara de risa. Esos dormitorios gratuitos eran donde vivíamos todos los que llegamos a la isla sin una sola moneda. Miré a Mía: se quedó callada, apretando los puños, como si algo la amarrara. Así que me quité el parche dorado, se lo dejé en la mano a Dante y volteé con el Maestro Rocco.",
+    "highlights": [
+      "dormitorios",
+      "mía",
+      "dante",
+      "rocco"
+    ],
+    "bgm_cue": "guild",
+    "sfx": [
+      "whoosh"
+    ],
+    "cam": "kiro_fierce_in",
+    "pose": "step_up",
+    "kiro_face": "kiro_deadpan",
+    "kiro_face2": "kiro_fierce",
+    "cast": {
+      "dante": [
+        "idle",
+        "dante_smug"
+      ],
+      "mia": [
+        "idle",
+        "mia_worried"
+      ],
+      "rocco": [
+        "idle",
+        "rocco_wise"
+      ]
+    },
+    "hud": [],
+    "fx": [],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B016",
+    "act": 1,
+    "scene": "guild_hall",
+    "speaker": "rocco",
+    "voice": "Orus",
+    "direct_dialogue": true,
+    "prompt": "Español de México (acento mexicano natural). Voz masculina veterana, cálida, potente y carismática de maestro de gremios y presentador de torneos. Amable pero claro explicando la regla oficial de inscripción antes del anochecer.",
+    "text": "La regla de la copa es abierta, muchacho: cualquier gremio puede inscribirse, incluso uno de Rango F… pero necesitas mínimo tres integrantes registrados antes de que caiga el sol hoy mismo.",
+    "highlights": [
+      "abierta",
+      "tres",
+      "integrantes",
+      "sol"
+    ],
+    "bgm_cue": "guild",
+    "sfx": [
+      "chime"
+    ],
+    "cam": "rocco_close",
+    "pose": "explain",
+    "kiro_face": "kiro_smug",
+    "kiro_face2": null,
+    "cast": {
+      "rocco": [
+        "announce",
+        "rocco_wise"
+      ],
+      "dante": [
+        "idle",
+        "dante_smug"
+      ]
+    },
+    "hud": [],
+    "fx": [],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B017",
+    "act": 1,
+    "scene": "guild_hall",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "direct_dialogue": false,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Voz masculina joven de youtuber carismático contando una historia épica de Roblox con ritmo ágil y natural, nada robótico. Tono sarcástico y veloz saliendo a buscar equipo mientras todos le huyen.",
+    "text": "Fácil, ¿no? Conseguir dos compañeros en cuatro horas cuando acabas de ser bautizado como el chico de los quinientos gramos. Pregunté en veintisiete mesas. Quince fingieron que no me escuchaban, diez me dijeron que tenían tarea… y dos literalmente se desconectaron del servidor enfrente de mí.",
+    "highlights": [
+      "cuatro",
+      "horas",
+      "veintisiete",
+      "desconectaron"
+    ],
+    "bgm_cue": "comedy_walk",
+    "sfx": [
+      "whoosh",
+      "comic_bloop"
+    ],
+    "cam": "med_push",
+    "pose": "awkward_shrug",
+    "kiro_face": "kiro_awkward",
+    "kiro_face2": "kiro_soul_deadpan",
+    "cast": {
+      "dante": [
+        "idle",
+        "dante_smug"
+      ]
+    },
+    "hud": [],
+    "fx": [
+      "gloom"
+    ],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B018",
+    "act": 1,
+    "scene": "night_market",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "direct_dialogue": false,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Voz masculina joven de youtuber carismático contando una historia épica de Roblox con ritmo ágil y natural, nada robótico. Tono melancólico pero con chispa de humor bajo la lluvia en el mercado nocturno.",
+    "text": "Ya estaba oscureciendo y empezó a llover en el Callejón del Mercado Nocturno. Me quedaba menos de una hora antes de que cerraran el registro. Iba caminando empapado, pensando en rendirme, cuando escuché un grito que venía… del techo.",
+    "highlights": [
+      "llover",
+      "mercado",
+      "nocturno",
+      "techo"
+    ],
+    "bgm_cue": "night_chill",
+    "sfx": [
+      "whoosh",
+      "rain_whoosh"
+    ],
+    "cam": "alley_establish",
+    "pose": "walk_rain",
+    "kiro_face": "kiro_tired",
+    "kiro_face2": "kiro_smug_side",
+    "cast": {
+      "nube": [
+        "float_upside",
+        "nube_dizzy"
+      ],
+      "beto": [
+        "idle",
+        "beto_chill"
+      ]
+    },
+    "hud": [
+      "loc:MERCADO NOCTURNO"
+    ],
+    "fx": [],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B019",
+    "act": 1,
+    "scene": "night_market",
+    "speaker": "nube",
+    "voice": "Leda",
+    "direct_dialogue": true,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Voz femenina joven, chispeante, acelerada y simpática, con energía caótica y divertida. Voz femenina acelerada, chistosa y en pánico cómicamente pegada al letrero de neón.",
+    "text": "¡Aaaah! ¡Que alguien me baje, por favor! ¡Le piqué sin querer a mi gravedad inversa para esquivar un charco y llevo diez minutos pegada a este toldo de tacos!",
+    "highlights": [
+      "baje",
+      "gravedad",
+      "inversa",
+      "tacos"
+    ],
+    "bgm_cue": "comedy_walk",
+    "sfx": [
+      "boing_up",
+      "ui_pop"
+    ],
+    "cam": "nube_high",
+    "pose": "nube_float",
+    "kiro_face": "kiro_manga_shock",
+    "kiro_face2": null,
+    "cast": {
+      "nube": [
+        "float_upside",
+        "nube_panic"
+      ],
+      "beto": [
+        "idle",
+        "beto_chill"
+      ]
+    },
+    "hud": [
+      "pop:qm"
+    ],
+    "fx": [],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B020",
+    "act": 1,
+    "scene": "night_market",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "direct_dialogue": false,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Voz masculina joven de youtuber carismático contando una historia épica de Roblox con ritmo ágil y natural, nada robótico. Narración divertida viendo a Nube caer directo sobre un cubo gigante de gelatina verde.",
+    "text": "Era una chica de gorro con estrellas que se llamaba Nube. Justo cuando se le acabaron los tres segundos de su habilidad, cayó en picada hacia el pavimento… pero antes de que yo pudiera correr, un chavo gigante de chamarra verde levantó una mano con total flojera y apareció un bloque enorme de gelatina neón justo debajo de ella.",
+    "highlights": [
+      "nube",
+      "tres",
+      "segundos",
+      "gelatina",
+      "neón"
+    ],
+    "bgm_cue": "comedy_walk",
+    "sfx": [
+      "cartoon_slip",
+      "jelly_boing"
+    ],
+    "cam": "alley_wide",
+    "pose": "watch_shock",
+    "kiro_face": "kiro_manga_shock",
+    "kiro_face2": "kiro_eureka",
+    "cast": {
+      "nube": [
+        "bounce_land",
+        "nube_dizzy"
+      ],
+      "beto": [
+        "shield_cast",
+        "beto_chill"
+      ]
+    },
+    "hud": [],
+    "fx": [
+      "jelly_wall"
+    ],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B021",
+    "act": 1,
+    "scene": "night_market",
+    "speaker": "beto",
+    "voice": "Fenrir",
+    "direct_dialogue": true,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Voz masculina joven con gran corazón, relajada y cómica en calma pero intensa y dramática cuando entra en pánico o defiende a sus amigos. Voz masculina súper relajada, tranquila y graciosa masticando un taco como si nada.",
+    "text": "Tranquila, Nube, es la cuarta vez esta semana. Aunque… ups, creo que le puse demasiado rebote a la gelatina.",
+    "highlights": [
+      "cuarta",
+      "semana",
+      "rebote",
+      "gelatina"
+    ],
+    "bgm_cue": "comedy_walk",
+    "sfx": [
+      "jelly_boing"
+    ],
+    "cam": "beto_close",
+    "pose": "beto_chill_talk",
+    "kiro_face": "kiro_deadpan",
+    "kiro_face2": null,
+    "cast": {
+      "beto": [
+        "talk_chill",
+        "beto_chill"
+      ],
+      "nube": [
+        "bounce_land",
+        "nube_dizzy"
+      ]
+    },
+    "hud": [],
+    "fx": [
+      "jelly_wall"
+    ],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B022",
+    "act": 1,
+    "scene": "night_market",
+    "speaker": "nube",
+    "voice": "Leda",
+    "direct_dialogue": true,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Voz femenina joven, chispeante, acelerada y simpática, con energía caótica y divertida. Mareada pero inmediatamente emocionada al aterrizar frente a Kiro.",
+    "text": "¡Uy, sigo viendo estrellas! Oye, gracias por no reírte, extraño del sombrero elegante. A los dos nos botaron de todos los gremios porque supuestamente nuestros poderes son un peligro público.",
+    "highlights": [
+      "estrellas",
+      "sombrero",
+      "botaron",
+      "peligro"
+    ],
+    "bgm_cue": "comedy_walk",
+    "sfx": [
+      "ui_pop"
+    ],
+    "cam": "nube_close",
+    "pose": "nube_excited",
+    "kiro_face": "kiro_smug",
+    "kiro_face2": null,
+    "cast": {
+      "nube": [
+        "talk_happy",
+        "nube_happy"
+      ],
+      "beto": [
+        "idle",
+        "beto_chill"
+      ]
+    },
+    "hud": [],
+    "fx": [],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B023",
+    "act": 1,
+    "scene": "night_market",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "direct_dialogue": false,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Voz masculina joven de youtuber carismático contando una historia épica de Roblox con ritmo ágil y natural, nada robótico. Chispa de astucia creciendo mientras analiza los dos poderes rotísimos frente a él.",
+    "text": "Me quedé mirándolos. Una chica que puede voltear la gravedad de cualquier cosa durante tres segundos… y un tanque capaz de invocar muros de gelatina que rebotan impactos con fuerza brutal. ¿De verdad nadie se dio cuenta de lo absurdamente rotos que son si los juntas?",
+    "highlights": [
+      "gravedad",
+      "muros",
+      "gelatina",
+      "rotos"
+    ],
+    "bgm_cue": "comedy_walk",
+    "sfx": [
+      "eureka_ding"
+    ],
+    "cam": "kiro_eureka",
+    "pose": "eureka_hop",
+    "kiro_face": "kiro_eureka",
+    "kiro_face2": "kiro_cat_smug",
+    "cast": {
+      "nube": [
+        "idle",
+        "nube_starry"
+      ],
+      "beto": [
+        "idle",
+        "beto_chill"
+      ]
+    },
+    "hud": [
+      "eureka_bulb"
+    ],
+    "fx": [],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B024",
+    "act": 1,
+    "scene": "night_market",
+    "speaker": "beto",
+    "voice": "Fenrir",
+    "direct_dialogue": true,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Voz masculina joven con gran corazón, relajada y cómica en calma pero intensa y dramática cuando entra en pánico o defiende a sus amigos. Interesado, pragmático y con humor mexicano sencillo preguntando por comida.",
+    "text": "Espera, ¿nos estás invitando a la Copa de los Cinco Reinos? Si ganamos un millón de monedas… ¿cuántos tacos de pastor me puedo comprar con eso? Porque si son más de cien, cuenta conmigo.",
+    "highlights": [
+      "copa",
+      "millón",
+      "tacos",
+      "cien",
+      "conmigo"
+    ],
+    "bgm_cue": "comedy_walk",
+    "sfx": [
+      "ui_pop"
+    ],
+    "cam": "beto_close",
+    "pose": "beto_laugh",
+    "kiro_face": "kiro_happy_squint",
+    "kiro_face2": null,
+    "cast": {
+      "beto": [
+        "talk_happy",
+        "beto_laugh"
+      ],
+      "nube": [
+        "cheer",
+        "nube_starry"
+      ]
+    },
+    "hud": [],
+    "fx": [],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B025",
+    "act": 1,
+    "scene": "night_market",
+    "speaker": "nube",
+    "voice": "Leda",
+    "direct_dialogue": true,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Voz femenina joven, chispeante, acelerada y simpática, con energía caótica y divertida. Súper emocionada y competitiva aceptando al instante con energía contagiosa.",
+    "text": "¡Yo también le entro! ¡Si Dante nos dijo sobras, pues vamos a inscribirnos exactamente así: Los Sobras! ¡A ver qué cara pone cuando lo mandemos volando al techo!",
+    "highlights": [
+      "sobras",
+      "dante",
+      "volando",
+      "techo"
+    ],
+    "bgm_cue": "comedy_walk",
+    "sfx": [
+      "chime",
+      "ui_pop"
+    ],
+    "cam": "trio_alley",
+    "pose": "trio_hype",
+    "kiro_face": "kiro_happy_squint",
+    "kiro_face2": null,
+    "cast": {
+      "nube": [
+        "cheer",
+        "nube_grin"
+      ],
+      "beto": [
+        "cheer",
+        "beto_heroic"
+      ]
+    },
+    "hud": [],
+    "fx": [],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B026",
+    "act": 1,
+    "scene": "guild_hall",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "direct_dialogue": false,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Voz masculina joven de youtuber carismático contando una historia épica de Roblox con ritmo ágil y natural, nada robótico. Cierre rápido y cómico del Acto 1 llegando corriendo al registro al último segundo.",
+    "text": "Llegamos al Salón de Gremios faltando dos minutos para el cierre. El Maestro Rocco nos anotó en el último renglón del tablero: Gremio noventa y nueve, Los Sobras. Dante ni volteó a vernos… pero ese error le iba a costar muy caro.",
+    "highlights": [
+      "dos",
+      "minutos",
+      "noventa",
+      "nueve",
+      "sobras"
+    ],
+    "bgm_cue": "guild",
+    "sfx": [
+      "whoosh",
+      "stamp_pop"
+    ],
+    "cam": "board_99",
+    "pose": "proud_trio",
+    "kiro_face": "kiro_smug",
+    "kiro_face2": "kiro_fierce",
+    "cast": {
+      "nube": [
+        "cheer",
+        "nube_grin"
+      ],
+      "beto": [
+        "idle",
+        "beto_chill"
+      ],
+      "rocco": [
+        "idle",
+        "rocco_wise"
+      ]
+    },
+    "hud": [
+      "guild_99"
+    ],
+    "fx": [],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B027",
+    "act": 2,
+    "scene": "harbor_cafe",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "direct_dialogue": false,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Voz masculina joven de youtuber carismático contando una historia épica de Roblox con ritmo ágil y natural, nada robótico. Ambiente relajado y divertido al día siguiente en la cafetería del puerto.",
+    "text": "Día uno antes de la primera prueba. Nos juntamos en la Cafetería del Puerto para planear alguna estrategia. El único problema era que Nube quería entrenar haciendo piruetas en la lámpara y Beto estaba concentrado fabricando su arma secreta en la mesa.",
+    "highlights": [
+      "día",
+      "uno",
+      "cafetería",
+      "puerto",
+      "estrategia"
+    ],
+    "bgm_cue": "cafe_groovy",
+    "sfx": [
+      "whoosh",
+      "ui_pop"
+    ],
+    "cam": "cafe_wide",
+    "pose": "sit_think",
+    "kiro_face": "kiro_deadpan",
+    "kiro_face2": null,
+    "cast": {
+      "nube": [
+        "idle",
+        "nube_happy"
+      ],
+      "beto": [
+        "idle",
+        "beto_chill"
+      ]
+    },
+    "hud": [
+      "loc:CAFETERÍA DEL PUERTO",
+      "day:DÍA 1"
+    ],
+    "fx": [],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B028",
+    "act": 2,
+    "scene": "harbor_cafe",
+    "speaker": "beto",
+    "voice": "Fenrir",
+    "direct_dialogue": true,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Voz masculina joven con gran corazón, relajada y cómica en calma pero intensa y dramática cuando entra en pánico o defiende a sus amigos. Orgulloso y relajado mostrando su invento de 150 gramos en la mano.",
+    "text": "Mira esto, Kiro. Si comprimo mi Muro de Gelatina hasta dejarlo del tamaño de una canica grande, pesa nomás ciento cincuenta gramos. Parece una gomita dulce, pero en cuanto recibe un golpe fuerte… ¡pum! Se expande en un trampolín gigante.",
+    "highlights": [
+      "ciento",
+      "cincuenta",
+      "gramos",
+      "gomita",
+      "trampolín"
+    ],
+    "bgm_cue": "cafe_groovy",
+    "sfx": [
+      "jelly_boing",
+      "chime"
+    ],
+    "cam": "beto_close",
+    "pose": "beto_show",
+    "kiro_face": "kiro_eureka",
+    "kiro_face2": null,
+    "cast": {
+      "beto": [
+        "talk_chill",
+        "beto_heroic"
+      ],
+      "nube": [
+        "idle",
+        "nube_starry"
+      ]
+    },
+    "hud": [
+      "item:GOMITA 150g"
+    ],
+    "fx": [],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B029",
+    "act": 2,
+    "scene": "harbor_cafe",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "direct_dialogue": false,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Voz masculina joven de youtuber carismático contando una historia épica de Roblox con ritmo ágil y natural, nada robótico. Narración chispeante contando el accidente cómico con Dante en la cafetería.",
+    "text": "Justo en ese momento entró Dante con su escolta a presumir su maletín blindado de veinte kilos. Al pasar junto a nuestra mesa, me empujó el hombro a propósito. Por reflejo activé Intercambio de Bolsillo sosteniendo un salero de ciento ochenta gramos… buscando cualquier cosa que pesara menos de medio kilo.",
+    "highlights": [
+      "dante",
+      "maletín",
+      "veinte",
+      "salero",
+      "bolsillo"
+    ],
+    "bgm_cue": "cafe_groovy",
+    "sfx": [
+      "whoosh",
+      "swap_zap"
+    ],
+    "cam": "cafe_accident",
+    "pose": "swap_snap",
+    "kiro_face": "kiro_awkward",
+    "kiro_face2": "kiro_cat_smug",
+    "cast": {
+      "dante": [
+        "walk_smug",
+        "dante_smug"
+      ],
+      "beto": [
+        "idle",
+        "beto_chill"
+      ],
+      "nube": [
+        "idle",
+        "nube_grin"
+      ]
+    },
+    "hud": [
+      "pop:swap"
+    ],
+    "fx": [],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B030",
+    "act": 2,
+    "scene": "harbor_cafe",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "direct_dialogue": false,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Voz masculina joven de youtuber carismático contando una historia épica de Roblox con ritmo ágil y natural, nada robótico. Risa contenida contando cómo el maletín cae directo en la sopa de Dante.",
+    "text": "No moví el maletín de veinte kilos. Moví el pequeño pasador metálico de noventa gramos que sujetaba la correa. El salero apareció flotando en la hebilla de Dante, la correa se soltó en seco… y su maletín dorado cayó de panzazo directo en su plato de sopa caliente.",
+    "highlights": [
+      "pasador",
+      "noventa",
+      "gramos",
+      "sopa",
+      "caliente"
+    ],
+    "bgm_cue": "cut_comedy",
+    "sfx": [
+      "cartoon_slip",
+      "vine_boom"
+    ],
+    "cam": "dante_soup",
+    "pose": "laugh_hold",
+    "kiro_face": "kiro_happy_squint",
+    "kiro_face2": null,
+    "cast": {
+      "dante": [
+        "shock",
+        "dante_shock"
+      ],
+      "nube": [
+        "cheer",
+        "nube_grin"
+      ],
+      "beto": [
+        "laugh",
+        "beto_laugh"
+      ]
+    },
+    "hud": [],
+    "fx": [
+      "shake"
+    ],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B031",
+    "act": 2,
+    "scene": "harbor_cafe",
+    "speaker": "dante",
+    "voice": "Charon",
+    "direct_dialogue": true,
+    "prompt": "Español de México (acento mexicano juvenil natural). Voz masculina confiada, grave, arrogante y presumida de capitán Rango S acostumbrado a ganar siempre. Furioso, rojo de vergüenza, gritando antes de marcharse bufando.",
+    "text": "¡Qué demonios fue eso! ¡Escúchenme, basuras, mañana en el Puente de Lava no van a pasar ni del primer bloque!",
+    "highlights": [
+      "demonios",
+      "mañana",
+      "puente",
+      "lava"
+    ],
+    "bgm_cue": "cut_comedy",
+    "sfx": [
+      "ui_pop"
+    ],
+    "cam": "dante_close",
+    "pose": "dante_rage",
+    "kiro_face": "kiro_cat_smug",
+    "kiro_face2": null,
+    "cast": {
+      "dante": [
+        "rage_shout",
+        "dante_angry"
+      ]
+    },
+    "hud": [
+      "pop:anger"
+    ],
+    "fx": [
+      "dutch_pos"
+    ],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B032",
+    "act": 2,
+    "scene": "harbor_cafe",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "direct_dialogue": false,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Voz masculina joven de youtuber carismático contando una historia épica de Roblox con ritmo ágil y natural, nada robótico. Epifanía brillante y emocionante explicando la verdadera fuerza oculta de los 500 gramos.",
+    "text": "Dante se fue furioso, pero yo me quedé viendo ese pequeño pasador metálico en mi palma y sentí que se me prendía un foco de mil watts. ¡Todo lo gigantesco en este mundo depende de una pieza chiquita! Un seguro, un broche, una llave, un cristal de control… ¡casi todos pesan menos de quinientos gramos!",
+    "highlights": [
+      "foco",
+      "pieza",
+      "chiquita",
+      "llave",
+      "quinientos"
+    ],
+    "bgm_cue": "cafe_groovy",
+    "sfx": [
+      "eureka_ding"
+    ],
+    "cam": "kiro_eureka",
+    "pose": "eureka_hop",
+    "kiro_face": "kiro_eureka",
+    "kiro_face2": "kiro_smug",
+    "cast": {
+      "nube": [
+        "idle",
+        "nube_starry"
+      ],
+      "beto": [
+        "idle",
+        "beto_heroic"
+      ]
+    },
+    "hud": [
+      "eureka_bulb",
+      "skill_500g"
+    ],
+    "fx": [],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B033",
+    "act": 2,
+    "scene": "harbor_cafe",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "direct_dialogue": false,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Voz masculina joven de youtuber carismático contando una historia épica de Roblox con ritmo ágil y natural, nada robótico. Tono astuto y cómplice guardando la gomita de Beto en su bolsillo (setup clave).",
+    "text": "Le pedí a Beto que me regalara una de sus gomitas rebotadoras de ciento cincuenta gramos y la guardé en el fondo de mi chamarra. En ese momento ni yo sabía que esa bolita absurda me iba a salvar la vida en la gran final.",
+    "highlights": [
+      "gomitas",
+      "ciento",
+      "cincuenta",
+      "bolsillo",
+      "final"
+    ],
+    "bgm_cue": "cafe_groovy",
+    "sfx": [
+      "chime"
+    ],
+    "cam": "kiro_close",
+    "pose": "pocket_item",
+    "kiro_face": "kiro_cat_smug",
+    "kiro_face2": null,
+    "cast": {
+      "beto": [
+        "idle",
+        "beto_chill"
+      ],
+      "nube": [
+        "idle",
+        "nube_happy"
+      ]
+    },
+    "hud": [
+      "item:GOMITA 150g"
+    ],
+    "fx": [],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B034",
+    "act": 2,
+    "scene": "lava_bridge",
+    "speaker": "rocco",
+    "voice": "Orus",
+    "direct_dialogue": true,
+    "prompt": "Español de México (acento mexicano natural). Voz masculina veterana, cálida, potente y carismática de maestro de gremios y presentador de torneos. Presentador enérgico y épico abriendo la primera eliminatoria sobre el volcán.",
+    "text": "¡Bienvenidos a la Primera Prueba de la Copa de los Cinco Reinos: el Puente de Lava! Treinta y dos gremios arrancan hoy… ¡solo los primeros ocho en cruzar el cañón pasan a la siguiente ronda! ¡En sus marcas… fuera!",
+    "highlights": [
+      "primera",
+      "prueba",
+      "puente",
+      "lava",
+      "ocho",
+      "fuera"
+    ],
+    "bgm_cue": "lava_race",
+    "sfx": [
+      "whoosh",
+      "fanfare_hit",
+      "crowd_roar"
+    ],
+    "cam": "lava_establish",
+    "pose": "announce",
+    "kiro_face": "kiro_fierce",
+    "kiro_face2": null,
+    "cast": {
+      "rocco": [
+        "announce",
+        "rocco_wise"
+      ],
+      "dante": [
+        "combat",
+        "dante_smug"
+      ],
+      "vex": [
+        "combat",
+        "vex_sly"
+      ],
+      "nube": [
+        "combat",
+        "nube_determined"
+      ],
+      "beto": [
+        "combat",
+        "beto_heroic"
+      ]
+    },
+    "hud": [
+      "loc:PRUEBA 1 · PUENTE DE LAVA",
+      "round:32 -> 8"
+    ],
+    "fx": [],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B035",
+    "act": 2,
+    "scene": "lava_bridge",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "direct_dialogue": false,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Voz masculina joven de youtuber carismático contando una historia épica de Roblox con ritmo ágil y natural, nada robótico. Narración vertiginosa de carrera saltando sobre plataformas volcánicas.",
+    "text": "El calor nos pegó en la cara desde el primer salto. Treinta y dos equipos corriendo por puentes estrechos de piedra negra suspendidos sobre lava hirviendo. Dante y Mía salieron disparados al frente como un rayo dorado, y justo detrás de nosotros venía Vex con una sonrisa que no prometía nada bueno.",
+    "highlights": [
+      "lava",
+      "hirviendo",
+      "rayo",
+      "vex"
+    ],
+    "bgm_cue": "lava_race",
+    "sfx": [
+      "sword_slash"
+    ],
+    "cam": "lava_action",
+    "pose": "run_sprint",
+    "kiro_face": "kiro_fierce",
+    "kiro_face2": null,
+    "cast": {
+      "nube": [
+        "run_sprint",
+        "nube_determined"
+      ],
+      "beto": [
+        "run_sprint",
+        "beto_heroic"
+      ],
+      "vex": [
+        "combat",
+        "vex_smirk"
+      ]
+    },
+    "hud": [
+      "round:32 -> 8"
+    ],
+    "fx": [],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B036",
+    "act": 2,
+    "scene": "lava_bridge",
+    "speaker": "vex",
+    "voice": "Orus",
+    "direct_dialogue": true,
+    "prompt": "Español de México (acento mexicano juvenil natural). Voz masculina astuta, burlona, maliciosa y ligera de rival tramposo. Voz burlona, venenosa y tramposa lanzando una bomba de humo púrpura.",
+    "text": "Qué lástima, Los Sobras… hasta aquí llegó su paseo escolar. ¡Prueben mi bomba de humo sombrío y váyanse derechito al fondo!",
+    "highlights": [
+      "sobras",
+      "bomba",
+      "humo",
+      "fondo"
+    ],
+    "bgm_cue": "lava_race",
+    "sfx": [
+      "whoosh"
+    ],
+    "cam": "vex_close",
+    "pose": "vex_throw",
+    "kiro_face": "kiro_cat_smug",
+    "kiro_face2": null,
+    "cast": {
+      "vex": [
+        "throw_bomb",
+        "vex_smirk"
+      ]
+    },
+    "hud": [],
+    "fx": [
+      "dutch_pos"
+    ],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B037",
+    "act": 2,
+    "scene": "lava_bridge",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "direct_dialogue": false,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Voz masculina joven de youtuber carismático contando una historia épica de Roblox con ritmo ágil y natural, nada robótico. Ritmo rapidísimo y divertido narrando el primer intercambio en combate real.",
+    "text": "Vex levantó una cápsula morada en su mano derecha listo para jalar el seguro. Calculé rápido: el seguro de metal pesa como treinta gramos… y yo traía una piedra volcánica en mi mano. Sonreí y chasqueé los dedos. ¡Intercambio de Bolsillo!",
+    "highlights": [
+      "treinta",
+      "gramos",
+      "piedra",
+      "intercambio"
+    ],
+    "bgm_cue": "lava_race",
+    "sfx": [
+      "swap_zap",
+      "smoke_poof"
+    ],
+    "cam": "kiro_snap",
+    "pose": "swap_snap",
+    "kiro_face": "kiro_cat_smug",
+    "kiro_face2": "kiro_happy_squint",
+    "cast": {
+      "vex": [
+        "shock",
+        "vex_panic"
+      ],
+      "nube": [
+        "cheer",
+        "nube_grin"
+      ]
+    },
+    "hud": [
+      "pop:swap"
+    ],
+    "fx": [
+      "flash_mini"
+    ],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B038",
+    "act": 2,
+    "scene": "lava_bridge",
+    "speaker": "vex",
+    "voice": "Orus",
+    "direct_dialogue": true,
+    "prompt": "Español de México (acento mexicano juvenil natural). Voz masculina astuta, burlona, maliciosa y ligera de rival tramposo. Tosiendo en pánico cómico envuelto en su propio humo morado.",
+    "text": "¡Cof, cof! ¡¿Cómo se jaló el seguro solo?! ¡No veo nada! ¡Ay, mi capa, se me está quemando la bota!",
+    "highlights": [
+      "seguro",
+      "veo",
+      "capa",
+      "bota"
+    ],
+    "bgm_cue": "lava_race",
+    "sfx": [
+      "cartoon_slip",
+      "comic_bloop"
+    ],
+    "cam": "vex_panic",
+    "pose": "vex_cough",
+    "kiro_face": "kiro_happy_squint",
+    "kiro_face2": null,
+    "cast": {
+      "vex": [
+        "shock_recoil",
+        "vex_panic"
+      ]
+    },
+    "hud": [
+      "pop:qm"
+    ],
+    "fx": [
+      "shake"
+    ],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B039",
+    "act": 2,
+    "scene": "lava_bridge",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "direct_dialogue": false,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Voz masculina joven de youtuber carismático contando una historia épica de Roblox con ritmo ágil y natural, nada robótico. Cambio rápido a tensión alta cuando Dante destruye el puente principal delante de ellos.",
+    "text": "Pasamos junto a Vex muriéndonos de risa, pero la alegría nos duró cinco segundos. Adelante, Dante acababa de cruzar el último tramo y, solo por maldad, lanzó una onda solar hacia atrás que partió el puente principal en dos. Quedamos atrapados frente a un abismo de veinte metros de lava.",
+    "highlights": [
+      "dante",
+      "onda",
+      "solar",
+      "abismo",
+      "lava"
+    ],
+    "bgm_cue": "lava_race",
+    "sfx": [
+      "explosion_boom",
+      "vine_boom"
+    ],
+    "cam": "lava_gap",
+    "pose": "shock_stop",
+    "kiro_face": "kiro_manga_shock",
+    "kiro_face2": null,
+    "cast": {
+      "dante": [
+        "hero_pose",
+        "dante_smug"
+      ],
+      "nube": [
+        "shock_recoil",
+        "nube_panic"
+      ],
+      "beto": [
+        "shock_recoil",
+        "beto_panic"
+      ]
+    },
+    "hud": [],
+    "fx": [
+      "shake",
+      "flash_mini"
+    ],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B040",
+    "act": 2,
+    "scene": "lava_bridge",
+    "speaker": "nube",
+    "voice": "Leda",
+    "direct_dialogue": true,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Voz femenina joven, chispeante, acelerada y simpática, con energía caótica y divertida. Nerviosa mirando el enorme hueco sobre la lava pero lista para intentar una locura.",
+    "text": "¡No llegamos saltando ni de chiste! ¡Son veinte metros y mi gravedad inversa solo dura tres segundos antes de soltarme!",
+    "highlights": [
+      "veinte",
+      "metros",
+      "tres",
+      "segundos"
+    ],
+    "bgm_cue": "lava_race",
+    "sfx": [
+      "ui_pop"
+    ],
+    "cam": "nube_close",
+    "pose": "nube_panic",
+    "kiro_face": "kiro_eureka",
+    "kiro_face2": null,
+    "cast": {
+      "nube": [
+        "talk_panic",
+        "nube_panic"
+      ],
+      "beto": [
+        "idle",
+        "beto_panic"
+      ]
+    },
+    "hud": [],
+    "fx": [],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B041",
+    "act": 2,
+    "scene": "lava_bridge",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "direct_dialogue": false,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Voz masculina joven de youtuber carismático contando una historia épica de Roblox con ritmo ágil y natural, nada robótico. Emoción pura y ritmo imparable ejecutando el primer combo loco de Los Sobras.",
+    "text": "Ahí fue donde los tres poderes inútiles se volvieron una obra maestra. Le grité a Beto que plantara su Muro de Gelatina inclinado como rampa. Corrimos los tres, rebotamos con toda la fuerza de la gelatina hacia el cielo, y en el punto más alto Nube gritó y volteó nuestra gravedad justo tres segundos para planear sobre toda la lava.",
+    "highlights": [
+      "obra",
+      "maestra",
+      "rampa",
+      "gelatina",
+      "gravedad"
+    ],
+    "bgm_cue": "lava_race",
+    "sfx": [
+      "jelly_boing",
+      "gravity_whoosh",
+      "whoosh"
+    ],
+    "cam": "lava_flight",
+    "pose": "air_combo",
+    "kiro_face": "kiro_fierce",
+    "kiro_face2": "kiro_happy_squint",
+    "cast": {
+      "beto": [
+        "shield_cast",
+        "beto_heroic"
+      ],
+      "nube": [
+        "gravity_cast",
+        "nube_determined"
+      ]
+    },
+    "hud": [],
+    "fx": [
+      "jelly_wall",
+      "speedlines",
+      "dutch_neg"
+    ],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B042",
+    "act": 2,
+    "scene": "lava_bridge",
+    "speaker": "beto",
+    "voice": "Fenrir",
+    "direct_dialogue": true,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Voz masculina joven con gran corazón, relajada y cómica en calma pero intensa y dramática cuando entra en pánico o defiende a sus amigos. Gritando entre emoción y vértigo volando sobre el volcán.",
+    "text": "¡Ay mamá, sí funcionó! ¡Pero Kiro, la compuerta de la meta todavía está cerrada y vamos a chocar contra la pared!",
+    "highlights": [
+      "funcionó",
+      "compuerta",
+      "meta",
+      "chocar"
+    ],
+    "bgm_cue": "lava_race",
+    "sfx": [
+      "whoosh"
+    ],
+    "cam": "beto_air",
+    "pose": "air_panic",
+    "kiro_face": "kiro_cat_smug",
+    "kiro_face2": null,
+    "cast": {
+      "beto": [
+        "shock_recoil",
+        "beto_panic"
+      ],
+      "nube": [
+        "float_upside",
+        "nube_dizzy"
+      ]
+    },
+    "hud": [],
+    "fx": [],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B043",
+    "act": 2,
+    "scene": "lava_bridge",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "direct_dialogue": false,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Voz masculina joven de youtuber carismático contando una historia épica de Roblox con ritmo ágil y natural, nada robótico. Triunfo eléctrico realizando el intercambio en pleno aire a 9 metros de la meta.",
+    "text": "Vi el seguro rojo de la palanca de la meta a nueve metros. Pesaba cuatrocientos diez gramos. Saqué una bota de piedra de repuesto, chasqueé los dedos en pleno vuelo… ¡clic! El seguro desapareció, la compuerta se abrió de golpe y aterrizamos rodando justo delante de Dante, ¡robándole el primer lugar de la Ronda Uno!",
+    "highlights": [
+      "nueve",
+      "cuatrocientos",
+      "clic",
+      "primer",
+      "lugar"
+    ],
+    "bgm_cue": "victory_mini",
+    "sfx": [
+      "swap_zap",
+      "fanfare_hit",
+      "crowd_roar"
+    ],
+    "cam": "lava_finish",
+    "pose": "hero_land",
+    "kiro_face": "kiro_cat_smug",
+    "kiro_face2": "kiro_happy_squint",
+    "cast": {
+      "dante": [
+        "shock_recoil",
+        "dante_shock"
+      ],
+      "rocco": [
+        "shock",
+        "rocco_shock"
+      ],
+      "nube": [
+        "cheer",
+        "nube_starry"
+      ],
+      "beto": [
+        "cheer",
+        "beto_laugh"
+      ]
+    },
+    "hud": [
+      "pop:swap",
+      "round:1° LUGAR!"
+    ],
+    "fx": [
+      "flash_hit",
+      "speedlines"
+    ],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B044",
+    "act": 2,
+    "scene": "lava_bridge",
+    "speaker": "rocco",
+    "voice": "Orus",
+    "direct_dialogue": true,
+    "prompt": "Español de México (acento mexicano natural). Voz masculina veterana, cálida, potente y carismática de maestro de gremios y presentador de torneos. Presentador totalmente atónito gritando con entusiasmo genuino.",
+    "text": "¡Increíble! ¡Gremio noventa y nueve, Los Sobras, cruzan en primer lugar con un truco que rompió todas las apuestas! ¡Dante no puede creer lo que acaba de pasar!",
+    "highlights": [
+      "increíble",
+      "sobras",
+      "primer",
+      "lugar",
+      "apuestas"
+    ],
+    "bgm_cue": "victory_mini",
+    "sfx": [
+      "crowd_roar"
+    ],
+    "cam": "rocco_shock",
+    "pose": "announce",
+    "kiro_face": "kiro_happy_squint",
+    "kiro_face2": null,
+    "cast": {
+      "rocco": [
+        "announce",
+        "rocco_shock"
+      ],
+      "dante": [
+        "idle",
+        "dante_glare"
+      ]
+    },
+    "hud": [],
+    "fx": [],
+    "pause_after": 0.26,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B045",
+    "act": 3,
+    "scene": "starlit_pier",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "direct_dialogue": false,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Voz masculina joven de youtuber carismático contando una historia épica de Roblox con ritmo ágil y natural, nada robótico. Tono más calmado, reflexivo y sincero bajando las revoluciones bajo las estrellas.",
+    "text": "Esa noche toda la isla hablaba de Los Sobras. Nube y Beto se quedaron celebrando en la cafetería, pero yo salí a caminar solo al Muelle Estrellado para despejar la cabeza. El agua estaba súper tranquila… hasta que escuché unos pasos conocidos detrás de mí.",
+    "highlights": [
+      "noche",
+      "muelle",
+      "estrellado",
+      "pasos"
+    ],
+    "bgm_cue": "pier_emotional",
+    "sfx": [
+      "whoosh"
+    ],
+    "cam": "pier_establish",
+    "pose": "pier_stand",
+    "kiro_face": "kiro_smug",
+    "kiro_face2": "kiro_smug_side",
+    "cast": {
+      "mia": [
+        "walk_calm",
+        "mia_worried"
+      ]
+    },
+    "hud": [
+      "loc:MUELLE ESTRELLADO"
+    ],
+    "fx": [],
+    "pause_after": 0.2,
+    "editorial_tempo": 1.08
+  },
+  {
+    "id": "B046",
+    "act": 3,
+    "scene": "starlit_pier",
+    "speaker": "mia",
+    "voice": "Kore",
+    "direct_dialogue": true,
+    "prompt": "Español de México (acento mexicano juvenil natural y limpio). Voz femenina joven inteligente, serena y elegante, que oculta preocupación genuina tras su calma. Voz suave, sincera y cargada de culpa contenida hablando en voz baja frente al mar.",
+    "text": "Hola, Kiro. Sé que probablemente ya me odias por quedarme callada hoy en el salón… pero necesitaba advertirte antes de mañana. Dante está furioso. Acaba de hacer un trato sucio con Vex para emboscarlos en la Bóveda de Hielo.",
+    "highlights": [
+      "kiro",
+      "advertirte",
+      "trato",
+      "sucio",
+      "bóveda"
+    ],
+    "bgm_cue": "pier_emotional",
+    "sfx": [],
+    "cam": "mia_pier",
+    "pose": "mia_confess",
+    "kiro_face": "kiro_deadpan",
+    "kiro_face2": null,
+    "cast": {
+      "mia": [
+        "talk_worried",
+        "mia_worried"
+      ]
+    },
+    "hud": [],
+    "fx": [],
+    "pause_after": 0.14,
+    "editorial_tempo": 1.06
+  },
+  {
+    "id": "B047",
+    "act": 3,
+    "scene": "starlit_pier",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "direct_dialogue": false,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Voz masculina joven de youtuber carismático contando una historia épica de Roblox con ritmo ágil y natural, nada robótico. Tono comprensivo y cercano narrando la verdadera razón de Mía.",
+    "text": "No la odiaba. Le pregunté directamente por qué seguía obedeciendo a alguien tan insoportable como Dante si ella sola era igual de fuerte que él. Mía bajó la mirada hacia los faroles del agua y, por primera vez en dos años, dejó caer su máscara de chica fría.",
+    "highlights": [
+      "dante",
+      "fuerte",
+      "faroles",
+      "máscara"
+    ],
+    "bgm_cue": "pier_emotional",
+    "sfx": [],
+    "cam": "pier_two",
+    "pose": "listen_warm",
+    "kiro_face": "kiro_smug",
+    "kiro_face2": null,
+    "cast": {
+      "mia": [
+        "idle",
+        "mia_worried"
+      ]
+    },
+    "hud": [],
+    "fx": [],
+    "pause_after": 0.14,
+    "editorial_tempo": 1.08
+  },
+  {
+    "id": "B048",
+    "act": 3,
+    "scene": "starlit_pier",
+    "speaker": "mia",
+    "voice": "Kore",
+    "direct_dialogue": true,
+    "prompt": "Español de México (acento mexicano juvenil natural y limpio). Voz femenina joven inteligente, serena y elegante, que oculta preocupación genuina tras su calma. Emoción genuina y voz ligeramente quebrada revelando el chantaje de los dormitorios.",
+    "text": "La familia de Dante paga las becas de los dormitorios gratuitos. Me dijo que si yo renunciaba a la Legión Dorada antes de la copa, cancelaba las becas esa misma noche y dejaba a cuarenta novatos en la calle. Por eso me quedé… aunque cada día me cueste más.",
+    "highlights": [
+      "becas",
+      "dormitorios",
+      "cuarenta",
+      "novatos",
+      "calle"
+    ],
+    "bgm_cue": "pier_emotional",
+    "sfx": [],
+    "cam": "mia_close",
+    "pose": "mia_sad",
+    "kiro_face": "kiro_awkward",
+    "kiro_face2": null,
+    "cast": {
+      "mia": [
+        "talk_worried",
+        "mia_worried"
+      ]
+    },
+    "hud": [],
+    "fx": [],
+    "pause_after": 0.22,
+    "editorial_tempo": 1.05
+  },
+  {
+    "id": "B049",
+    "act": 3,
+    "scene": "starlit_pier",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "direct_dialogue": false,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Voz masculina joven de youtuber carismático contando una historia épica de Roblox con ritmo ágil y natural, nada robótico. Calidez genuina y confianza serena de amigo leal, sin exagerar.",
+    "text": "Ahí lo entendí todo. Mía no nos había traicionado; estaba cargando ella sola el peso de toda la academia. Me acomodé el sombrero, sonreí tranquilo y le prometí algo muy simple: si Los Sobras ganamos el millón de monedas, compramos los dormitorios nosotros mismos y nadie vuelve a chantajear a nadie.",
+    "highlights": [
+      "traicionado",
+      "prometí",
+      "millón",
+      "chantajear"
+    ],
+    "bgm_cue": "pier_emotional",
+    "sfx": [
+      "chime"
+    ],
+    "cam": "kiro_pier",
+    "pose": "warm_nod",
+    "kiro_face": "kiro_smug",
+    "kiro_face2": "kiro_wink",
+    "cast": {
+      "mia": [
+        "idle",
+        "mia_smile"
+      ]
+    },
+    "hud": [],
+    "fx": [],
+    "pause_after": 0.14,
+    "editorial_tempo": 1.08
+  },
+  {
+    "id": "B050",
+    "act": 3,
+    "scene": "starlit_pier",
+    "speaker": "mia",
+    "voice": "Kore",
+    "direct_dialogue": true,
+    "prompt": "Español de México (acento mexicano juvenil natural y limpio). Voz femenina joven inteligente, serena y elegante, que oculta preocupación genuina tras su calma. Sonrisa genuina, aliviada y cálida confiando por fin en Kiro.",
+    "text": "Eres el tipo más terco de toda la isla, Kiro… pero gracias. Mañana no puedo ayudarte abiertamente sin que Dante sospeche, así que cuídate del hielo y no te confíes de Vex. Buena suerte.",
+    "highlights": [
+      "terco",
+      "gracias",
+      "hielo",
+      "suerte"
+    ],
+    "bgm_cue": "pier_emotional",
+    "sfx": [
+      "chime"
+    ],
+    "cam": "mia_smile",
+    "pose": "mia_warm",
+    "kiro_face": "kiro_smug",
+    "kiro_face2": null,
+    "cast": {
+      "mia": [
+        "talk_happy",
+        "mia_smile"
+      ]
+    },
+    "hud": [],
+    "fx": [],
+    "pause_after": 0.26,
+    "editorial_tempo": 1.06
+  },
+  {
+    "id": "B051",
+    "act": 3,
+    "scene": "ice_vault",
+    "speaker": "rocco",
+    "voice": "Orus",
+    "direct_dialogue": true,
+    "prompt": "Español de México (acento mexicano natural). Voz masculina veterana, cálida, potente y carismática de maestro de gremios y presentador de torneos. Presentador épico presentando la semifinal helada con alto suspenso.",
+    "text": "¡Semifinal de la Copa de los Cinco Reinos: La Bóveda de Hielo! Ocho gremios entran al laberinto congelado. Hay solo dos Coronas de Cristal ocultas. ¡Los dos equipos que escapen por el portal con una corona avanzan a la Gran Final!",
+    "highlights": [
+      "semifinal",
+      "bóveda",
+      "hielo",
+      "coronas",
+      "final"
+    ],
+    "bgm_cue": "ice_tension",
+    "sfx": [
+      "whoosh",
+      "ice_freeze",
+      "crowd_roar"
+    ],
+    "cam": "vault_establish",
+    "pose": "announce",
+    "kiro_face": "kiro_fierce",
+    "kiro_face2": null,
+    "cast": {
+      "rocco": [
+        "announce",
+        "rocco_wise"
+      ],
+      "dante": [
+        "combat",
+        "dante_smug"
+      ],
+      "vex": [
+        "combat",
+        "vex_sly"
+      ],
+      "nube": [
+        "combat",
+        "nube_determined"
+      ],
+      "beto": [
+        "combat",
+        "beto_heroic"
+      ]
+    },
+    "hud": [
+      "loc:PRUEBA 2 · BÓVEDA DE HIELO",
+      "round:8 -> 2"
+    ],
+    "fx": [
+      "frost"
+    ],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B052",
+    "act": 3,
+    "scene": "ice_vault",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "direct_dialogue": false,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Voz masculina joven de youtuber carismático contando una historia épica de Roblox con ritmo ágil y natural, nada robótico. Tensión fría explorando el laberinto de cristal hasta caer en la trampa planeada.",
+    "text": "Entramos a la fortaleza congelada cuidándonos las espaldas. Nube localizó el brillo de una Corona de Cristal en la cámara central… pero en cuanto pisamos el salón, las puertas de hielo se cerraron de golpe detrás de nosotros. Era exactamente la emboscada de la que nos advirtió Mía.",
+    "highlights": [
+      "fortaleza",
+      "corona",
+      "puertas",
+      "emboscada"
+    ],
+    "bgm_cue": "ice_tension",
+    "sfx": [
+      "ice_freeze",
+      "vine_boom"
+    ],
+    "cam": "vault_trap",
+    "pose": "alert_guard",
+    "kiro_face": "kiro_fierce",
+    "kiro_face2": "kiro_manga_shock",
+    "cast": {
+      "dante": [
+        "hero_pose",
+        "dante_smug"
+      ],
+      "vex": [
+        "combat",
+        "vex_smirk"
+      ],
+      "nube": [
+        "combat",
+        "nube_panic"
+      ],
+      "beto": [
+        "combat",
+        "beto_heroic"
+      ]
+    },
+    "hud": [],
+    "fx": [
+      "frost",
+      "shake"
+    ],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B053",
+    "act": 3,
+    "scene": "ice_vault",
+    "speaker": "vex",
+    "voice": "Orus",
+    "direct_dialogue": true,
+    "prompt": "Español de México (acento mexicano juvenil natural). Voz masculina astuta, burlona, maliciosa y ligera de rival tramposo. Risa maliciosa y triunfal atrapando a Nube en una jaula de hielo con candado.",
+    "text": "¡Sorpresa, ratoncitos! Dos gremios contra uno. ¡Jaula de Sombras para la chica voladora! Y ahora, con este candado sellado, nadie va a sacarla de ahí.",
+    "highlights": [
+      "sorpresa",
+      "jaula",
+      "candado",
+      "nadie"
+    ],
+    "bgm_cue": "ice_tension",
+    "sfx": [
+      "ice_freeze",
+      "sword_slash"
+    ],
+    "cam": "vex_trap",
+    "pose": "vex_cast",
+    "kiro_face": "kiro_manga_shock",
+    "kiro_face2": null,
+    "cast": {
+      "vex": [
+        "throw_bomb",
+        "vex_smirk"
+      ],
+      "nube": [
+        "caged",
+        "nube_panic"
+      ],
+      "dante": [
+        "combat",
+        "dante_smug"
+      ]
+    },
+    "hud": [],
+    "fx": [
+      "frost",
+      "ice_cage"
+    ],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B054",
+    "act": 3,
+    "scene": "ice_vault",
+    "speaker": "nube",
+    "voice": "Leda",
+    "direct_dialogue": true,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Voz femenina joven, chispeante, acelerada y simpática, con energía caótica y divertida. Gritando desde adentro de la jaula cristalina tratando de avisar a sus amigos.",
+    "text": "¡Oigan, esto no se vale, es trampa! ¡Kiro, Beto, cuidado, Dante ya cargó su espada solar!",
+    "highlights": [
+      "trampa",
+      "cuidado",
+      "dante",
+      "espada"
+    ],
+    "bgm_cue": "ice_tension",
+    "sfx": [
+      "ui_pop"
+    ],
+    "cam": "nube_cage",
+    "pose": "nube_caged",
+    "kiro_face": "kiro_fierce",
+    "kiro_face2": null,
+    "cast": {
+      "nube": [
+        "caged",
+        "nube_panic"
+      ],
+      "beto": [
+        "combat",
+        "beto_heroic"
+      ]
+    },
+    "hud": [
+      "pop:qm"
+    ],
+    "fx": [
+      "frost",
+      "ice_cage"
+    ],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B055",
+    "act": 3,
+    "scene": "ice_vault",
+    "speaker": "dante",
+    "voice": "Charon",
+    "direct_dialogue": true,
+    "prompt": "Español de México (acento mexicano juvenil natural). Voz masculina confiada, grave, arrogante y presumida de capitán Rango S acostumbrado a ganar siempre. Frío y cruel levantando la Corona de Cristal mientras desata una ráfaga dorada.",
+    "text": "Ya tengo la corona en mis manos y solo quedan treinta segundos en el reloj. ¡Despídanse del torneo, Sobras! ¡Ráfaga Solar!",
+    "highlights": [
+      "corona",
+      "treinta",
+      "segundos",
+      "ráfaga",
+      "solar"
+    ],
+    "bgm_cue": "ice_tension",
+    "sfx": [
+      "flame_burst"
+    ],
+    "cam": "dante_blast",
+    "pose": "dante_boast",
+    "kiro_face": "kiro_manga_shock",
+    "kiro_face2": null,
+    "cast": {
+      "dante": [
+        "combat",
+        "dante_angry"
+      ],
+      "beto": [
+        "shield_cast",
+        "beto_heroic"
+      ]
+    },
+    "hud": [
+      "timer:0:30:1"
+    ],
+    "fx": [
+      "frost",
+      "gold_aura"
+    ],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B056",
+    "act": 3,
+    "scene": "ice_vault",
+    "speaker": "beto",
+    "voice": "Fenrir",
+    "direct_dialogue": true,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Voz masculina joven con gran corazón, relajada y cómica en calma pero intensa y dramática cuando entra en pánico o defiende a sus amigos. Heroico, valiente y leal protegiendo a Kiro con todas sus fuerzas sin dudar.",
+    "text": "¡Corre, Kiro! ¡Yo aguanto este golpe! ¡Doble Muro de Gelatina al máximo! ¡Gana por nosotros, hermano!",
+    "highlights": [
+      "corre",
+      "aguanto",
+      "doble",
+      "gelatina",
+      "hermano"
+    ],
+    "bgm_cue": "ice_tension",
+    "sfx": [
+      "jelly_boing",
+      "explosion_boom"
+    ],
+    "cam": "beto_hero",
+    "pose": "beto_sacrifice",
+    "kiro_face": "kiro_manga_shock",
+    "kiro_face2": null,
+    "cast": {
+      "beto": [
+        "shield_cast",
+        "beto_heroic"
+      ],
+      "dante": [
+        "combat",
+        "dante_angry"
+      ]
+    },
+    "hud": [
+      "timer:0:25:1"
+    ],
+    "fx": [
+      "jelly_wall",
+      "flash_hit",
+      "shake"
+    ],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B057",
+    "act": 3,
+    "scene": "ice_vault",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "direct_dialogue": false,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Voz masculina joven de youtuber carismático contando una historia épica de Roblox con ritmo ágil y natural, nada robótico. Emoción contenida y determinación helada viendo a Beto salir eliminado por salvarlo.",
+    "text": "El muro de Beto absorbió casi todo el golpe, pero la explosión lo sacó volando fuera del círculo de la prueba. Quedé completamente solo. Uno contra dos. Nube encerrada en una jaula con candado, Dante sosteniendo la Corona de Cristal, y veintidós segundos antes de que se cerrara el portal.",
+    "highlights": [
+      "beto",
+      "solo",
+      "uno",
+      "dos",
+      "veintidós"
+    ],
+    "bgm_cue": "ice_tension",
+    "sfx": [
+      "heartbeat_tick"
+    ],
+    "cam": "kiro_alone",
+    "pose": "clench_stand",
+    "kiro_face": "kiro_deadpan",
+    "kiro_face2": "kiro_fierce",
+    "cast": {
+      "dante": [
+        "hero_pose",
+        "dante_smug"
+      ],
+      "vex": [
+        "combat",
+        "vex_smirk"
+      ],
+      "nube": [
+        "caged",
+        "nube_panic"
+      ]
+    },
+    "hud": [
+      "timer:0:22:1"
+    ],
+    "fx": [
+      "frost",
+      "vignette"
+    ],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B058",
+    "act": 3,
+    "scene": "ice_vault",
+    "speaker": "dante",
+    "voice": "Charon",
+    "direct_dialogue": true,
+    "prompt": "Español de México (acento mexicano juvenil natural). Voz masculina confiada, grave, arrogante y presumida de capitán Rango S acostumbrado a ganar siempre. Burla confiada saboreando la victoria mientras sostiene la corona frente a Kiro.",
+    "text": "¿Qué vas a hacer ahora, genio de los quinientos gramos? Esta corona entera con su base pesa tres kilos. ¡Ni se te ocurra intentar tus truquitos de bolsillo!",
+    "highlights": [
+      "genio",
+      "tres",
+      "kilos",
+      "truquitos"
+    ],
+    "bgm_cue": "cut_cold",
+    "sfx": [
+      "ui_pop"
+    ],
+    "cam": "dante_close",
+    "pose": "dante_hold_crown",
+    "kiro_face": "kiro_smug",
+    "kiro_face2": null,
+    "cast": {
+      "dante": [
+        "dante_boast",
+        "dante_smug"
+      ],
+      "vex": [
+        "idle",
+        "vex_smirk"
+      ]
+    },
+    "hud": [
+      "timer:0:18:1"
+    ],
+    "fx": [
+      "frost"
+    ],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B059",
+    "act": 3,
+    "scene": "ice_vault",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "direct_dialogue": false,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Voz masculina joven de youtuber carismático contando una historia épica de Roblox con ritmo ágil y natural, nada robótico. Sonrisa astuta y calma absoluta sacando una moneda de madera de 50 gramos.",
+    "text": "Saqué de mi bolsa una simple moneda de madera de cincuenta gramos y la aventé al aire. Tenía razón: la corona completa pesaba tres kilos… pero el reglamento decía que lo único que activaba el portal era el diamante azul encajado en el centro. Y ese cristalito suelto pesaba exactamente cuatrocientos veinte gramos.",
+    "highlights": [
+      "moneda",
+      "cincuenta",
+      "diamante",
+      "cuatrocientos",
+      "veinte"
+    ],
+    "bgm_cue": "ice_tension",
+    "sfx": [
+      "eureka_ding",
+      "heartbeat_tick"
+    ],
+    "cam": "kiro_smirk_zoom",
+    "pose": "coin_flip",
+    "kiro_face": "kiro_smug",
+    "kiro_face2": "kiro_cat_smug",
+    "cast": {
+      "dante": [
+        "idle",
+        "dante_smug"
+      ],
+      "vex": [
+        "idle",
+        "vex_sly"
+      ]
+    },
+    "hud": [
+      "timer:0:15:1",
+      "skill_500g"
+    ],
+    "fx": [
+      "frost",
+      "whip_zoom"
+    ],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B060",
+    "act": 3,
+    "scene": "ice_vault",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "direct_dialogue": false,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Voz masculina joven de youtuber carismático contando una historia épica de Roblox con ritmo ágil y natural, nada robótico. Puro éxtasis estratégico narrando el robo perfecto en la cara de Dante.",
+    "text": "A nueve metros y medio… chasqueé los dedos. ¡Intercambio de Bolsillo! En un parpadeo, el diamante azul de la corona brillaba en mi mano, y Dante se quedó mirando una moneda de madera barata incrustada en su corona vacía.",
+    "highlights": [
+      "nueve",
+      "intercambio",
+      "diamante",
+      "moneda",
+      "vacía"
+    ],
+    "bgm_cue": "victory_mini",
+    "sfx": [
+      "swap_zap",
+      "record_scratch",
+      "vine_boom"
+    ],
+    "cam": "swap_reveal",
+    "pose": "swap_snap",
+    "kiro_face": "kiro_cat_smug",
+    "kiro_face2": "kiro_happy_squint",
+    "cast": {
+      "dante": [
+        "shock_recoil",
+        "dante_shock"
+      ],
+      "vex": [
+        "shock_recoil",
+        "vex_panic"
+      ]
+    },
+    "hud": [
+      "pop:swap",
+      "timer:0:12:1"
+    ],
+    "fx": [
+      "flash_hit",
+      "speedlines",
+      "shake"
+    ],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B061",
+    "act": 3,
+    "scene": "ice_vault",
+    "speaker": "dante",
+    "voice": "Charon",
+    "direct_dialogue": true,
+    "prompt": "Español de México (acento mexicano juvenil natural). Voz masculina confiada, grave, arrogante y presumida de capitán Rango S acostumbrado a ganar siempre. Grito de puro shock y furia perdiendo la compostura por completo.",
+    "text": "¡¿Qué?! ¡Mi diamante! ¡Vex, atrápalo, no lo dejes acercarse a la jaula!",
+    "highlights": [
+      "diamante",
+      "vex",
+      "atrápalo",
+      "jaula"
+    ],
+    "bgm_cue": "battle_high",
+    "sfx": [
+      "ui_pop"
+    ],
+    "cam": "dante_shock",
+    "pose": "dante_rage",
+    "kiro_face": "kiro_fierce",
+    "kiro_face2": null,
+    "cast": {
+      "dante": [
+        "rage_shout",
+        "dante_shock"
+      ],
+      "vex": [
+        "run_sprint",
+        "vex_panic"
+      ]
+    },
+    "hud": [
+      "pop:qm",
+      "timer:0:10:1"
+    ],
+    "fx": [
+      "dutch_pos"
+    ],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B062",
+    "act": 3,
+    "scene": "ice_vault",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "direct_dialogue": false,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Voz masculina joven de youtuber carismático contando una historia épica de Roblox con ritmo ágil y natural, nada robótico. Adrenalina al límite contando el enfriamiento de 10 segundos para rescatar a Nube.",
+    "text": "Corrí zigzagueando entre los picos de hielo mientras el contador de mi habilidad bajaba: tres… dos… uno… ¡listo! Agarré una bola de nieve del suelo y la intercambié por la llave de ochenta gramos que Vex traía colgada en el cinturón. Abrí el candado de un tirón, Nube volteó la gravedad del techo entero… ¡y cruzamos el portal faltando un solo segundo!",
+    "highlights": [
+      "tres",
+      "dos",
+      "uno",
+      "llave",
+      "portal",
+      "segundo"
+    ],
+    "bgm_cue": "battle_high",
+    "sfx": [
+      "heartbeat_tick",
+      "swap_zap",
+      "gravity_whoosh",
+      "fanfare_hit",
+      "crowd_roar"
+    ],
+    "cam": "vault_escape",
+    "pose": "hero_escape",
+    "kiro_face": "kiro_fierce",
+    "kiro_face2": "kiro_happy_squint",
+    "cast": {
+      "nube": [
+        "gravity_cast",
+        "nube_determined"
+      ],
+      "vex": [
+        "shock_recoil",
+        "vex_panic"
+      ],
+      "dante": [
+        "shock_recoil",
+        "dante_angry"
+      ]
+    },
+    "hud": [
+      "timer:0:01:1",
+      "pop:swap"
+    ],
+    "fx": [
+      "speedlines",
+      "flash_hit"
+    ],
+    "pause_after": 0.26,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B063",
+    "act": 4,
+    "scene": "coliseo",
+    "speaker": "rocco",
+    "voice": "Orus",
+    "direct_dialogue": true,
+    "prompt": "Español de México (acento mexicano natural). Voz masculina veterana, cálida, potente y carismática de maestro de gremios y presentador de torneos. Presentador en modo leyenda abriendo la Gran Final al atardecer frente a miles.",
+    "text": "¡Damas y caballeros, llegó el momento que toda la isla esperaba! ¡La Gran Final de la Copa de los Cinco Reinos en el Coliseo Celestial! ¡De un lado, la invicta Legión Dorada! ¡Y del otro, la sorpresa más loca de la historia: Gremio noventa y nueve, Los Sobras!",
+    "highlights": [
+      "gran",
+      "final",
+      "coliseo",
+      "celestial",
+      "sobras"
+    ],
+    "bgm_cue": "final_battle",
+    "sfx": [
+      "whoosh",
+      "crowd_roar",
+      "fanfare_hit"
+    ],
+    "cam": "coliseo_establish",
+    "pose": "announce",
+    "kiro_face": "kiro_smug",
+    "kiro_face2": null,
+    "cast": {
+      "rocco": [
+        "announce",
+        "rocco_wise"
+      ],
+      "dante": [
+        "hero_pose",
+        "dante_smug"
+      ],
+      "nube": [
+        "cheer",
+        "nube_determined"
+      ],
+      "beto": [
+        "combat",
+        "beto_heroic"
+      ],
+      "mia": [
+        "idle",
+        "mia_smile"
+      ]
+    },
+    "hud": [
+      "loc:GRAN FINAL · COLISEO CELESTIAL",
+      "vs_banner"
+    ],
+    "fx": [],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B064",
+    "act": 4,
+    "scene": "coliseo",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "direct_dialogue": false,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Voz masculina joven de youtuber carismático contando una historia épica de Roblox con ritmo ágil y natural, nada robótico. Asombro épico mirando el estadio flotante dorado y la nueva trampa de Dante.",
+    "text": "El Coliseo Celestial flotaba sobre las nubes pintadas de naranja. La regla de la final era simple: el último equipo que quede dentro del anillo dorado gana el millón de monedas. Pero cuando Dante caminó al centro, noté algo que me heló la sangre.",
+    "highlights": [
+      "nubes",
+      "anillo",
+      "dorado",
+      "dante",
+      "sangre"
+    ],
+    "bgm_cue": "final_battle",
+    "sfx": [
+      "sword_slash"
+    ],
+    "cam": "coliseo_standoff",
+    "pose": "combat_ready",
+    "kiro_face": "kiro_fierce",
+    "kiro_face2": "kiro_awkward",
+    "cast": {
+      "dante": [
+        "walk_smug",
+        "dante_smug"
+      ],
+      "nube": [
+        "combat",
+        "nube_determined"
+      ],
+      "beto": [
+        "combat",
+        "beto_heroic"
+      ]
+    },
+    "hud": [
+      "vs_banner"
+    ],
+    "fx": [],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B065",
+    "act": 4,
+    "scene": "coliseo",
+    "speaker": "dante",
+    "voice": "Charon",
+    "direct_dialogue": true,
+    "prompt": "Español de México (acento mexicano juvenil natural). Voz masculina confiada, grave, arrogante y presumida de capitán Rango S acostumbrado a ganar siempre. Presumido y amenazante mostrando su armadura soldada anti-Kiro.",
+    "text": "¿Te gusta mi nuevo equipo, Kiro? Mandé soldar mi casco, mi pechera, mis brazaletes y mi Espada Solar en una sola estructura unida de ocho kilos. Nada suelto, ningún broche, ningún pasador. Hoy tu poder Rango F está oficialmente muerto.",
+    "highlights": [
+      "soldar",
+      "ocho",
+      "kilos",
+      "ningún",
+      "muerto"
+    ],
+    "bgm_cue": "cut_cold",
+    "sfx": [
+      "vine_boom",
+      "sword_slash"
+    ],
+    "cam": "dante_low",
+    "pose": "dante_boast",
+    "kiro_face": "kiro_deadpan",
+    "kiro_face2": null,
+    "cast": {
+      "dante": [
+        "dante_boast",
+        "dante_glare"
+      ]
+    },
+    "hud": [],
+    "fx": [
+      "gold_aura",
+      "dutch_neg"
+    ],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B066",
+    "act": 4,
+    "scene": "coliseo",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "direct_dialogue": false,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Voz masculina joven de youtuber carismático contando una historia épica de Roblox con ritmo ágil y natural, nada robótico. Tensión máxima entrando al combate real en equipo.",
+    "text": "No estaba bromeando. Escaneé toda su armadura buscando cualquier pieza menor de medio kilo y no había ni un botón flojo. Pero todavía éramos tres contra uno, porque Mía había pedido no entrar al duelo final alegando una lesión… guiñándome el ojo desde las gradas. ¡Era nuestra oportunidad!",
+    "highlights": [
+      "medio",
+      "kilo",
+      "tres",
+      "mía",
+      "oportunidad"
+    ],
+    "bgm_cue": "final_battle",
+    "sfx": [
+      "whoosh"
+    ],
+    "cam": "trio_charge",
+    "pose": "charge_cmd",
+    "kiro_face": "kiro_fierce",
+    "kiro_face2": null,
+    "cast": {
+      "nube": [
+        "combat",
+        "nube_determined"
+      ],
+      "beto": [
+        "combat",
+        "beto_heroic"
+      ],
+      "mia": [
+        "cheer",
+        "mia_smile"
+      ]
+    },
+    "hud": [],
+    "fx": [],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B067",
+    "act": 4,
+    "scene": "coliseo",
+    "speaker": "nube",
+    "voice": "Leda",
+    "direct_dialogue": true,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Voz femenina joven, chispeante, acelerada y simpática, con energía caótica y divertida. Valiente y llena de adrenalina lanzando su combo aéreo junto a Beto.",
+    "text": "¡No te preocupes, Kiro, no tienes que cargar todo tú solo! ¡Beto, lanza tu escudo! ¡Gravedad Inversa en esos pilares!",
+    "highlights": [
+      "solo",
+      "beto",
+      "gravedad",
+      "pilares"
+    ],
+    "bgm_cue": "final_battle",
+    "sfx": [
+      "gravity_whoosh",
+      "jelly_boing"
+    ],
+    "cam": "nube_action",
+    "pose": "nube_cast",
+    "kiro_face": "kiro_fierce",
+    "kiro_face2": null,
+    "cast": {
+      "nube": [
+        "gravity_cast",
+        "nube_determined"
+      ],
+      "beto": [
+        "shield_cast",
+        "beto_heroic"
+      ],
+      "dante": [
+        "combat",
+        "dante_angry"
+      ]
+    },
+    "hud": [],
+    "fx": [
+      "speedlines"
+    ],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B068",
+    "act": 4,
+    "scene": "coliseo",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "direct_dialogue": false,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Voz masculina joven de youtuber carismático contando una historia épica de Roblox con ritmo ágil y natural, nada robótico. Narración frenética de pelea épica que se tuerce con el ataque masivo de Dante.",
+    "text": "Nube levantó bloques enteros del suelo para taparle la vista, y Beto rebotó dos rayos solares directo hacia el cielo como si fueran pelotas de playa. Por un instante parecía que lo teníamos acorralado… pero un Rango S no llega a número uno por suerte.",
+    "highlights": [
+      "rayos",
+      "solares",
+      "acorralado",
+      "s",
+      "suerte"
+    ],
+    "bgm_cue": "final_battle",
+    "sfx": [
+      "sword_slash",
+      "jelly_boing",
+      "flame_burst"
+    ],
+    "cam": "coliseo_clash",
+    "pose": "combat_clash",
+    "kiro_face": "kiro_fierce",
+    "kiro_face2": null,
+    "cast": {
+      "dante": [
+        "combat",
+        "dante_angry"
+      ],
+      "beto": [
+        "shield_cast",
+        "beto_heroic"
+      ],
+      "nube": [
+        "combat",
+        "nube_determined"
+      ]
+    },
+    "hud": [],
+    "fx": [
+      "jelly_wall",
+      "gold_aura",
+      "shake"
+    ],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B069",
+    "act": 4,
+    "scene": "coliseo",
+    "speaker": "dante",
+    "voice": "Charon",
+    "direct_dialogue": true,
+    "prompt": "Español de México (acento mexicano juvenil natural). Voz masculina confiada, grave, arrogante y presumida de capitán Rango S acostumbrado a ganar siempre. Rugido épico de jefe final desatando su tormenta solar.",
+    "text": "¡Basta de juegos infantiles! ¡Tormenta Solar de Anillo Completo! ¡Fuera de mi arena!",
+    "highlights": [
+      "juegos",
+      "tormenta",
+      "solar",
+      "fuera"
+    ],
+    "bgm_cue": "final_battle",
+    "sfx": [
+      "explosion_boom",
+      "flame_burst"
+    ],
+    "cam": "dante_ult",
+    "pose": "dante_ult",
+    "kiro_face": "kiro_manga_shock",
+    "kiro_face2": null,
+    "cast": {
+      "dante": [
+        "ult_charge",
+        "dante_angry"
+      ],
+      "nube": [
+        "shock_recoil",
+        "nube_panic"
+      ],
+      "beto": [
+        "shock_recoil",
+        "beto_panic"
+      ]
+    },
+    "hud": [],
+    "fx": [
+      "flash_hit",
+      "speedlines",
+      "shake",
+      "gold_aura"
+    ],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B070",
+    "act": 4,
+    "scene": "coliseo",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "direct_dialogue": false,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Voz masculina joven de youtuber carismático contando una historia épica de Roblox con ritmo ágil y natural, nada robótico. Drama palpable mientras Beto y Nube salen del anillo y volvemos al instante del inicio.",
+    "text": "Una onda de fuego dorado barrió el suelo entero. Beto y Nube salieron despedidos fuera de la línea blanca y fueron eliminados. Yo logré clavarme con la espada de madera justo a diez centímetros del borde, con el sombrero chueco y quince segundos en el reloj. Exactamente el momento en que empezó esta historia.",
+    "highlights": [
+      "eliminados",
+      "diez",
+      "centímetros",
+      "quince",
+      "historia"
+    ],
+    "bgm_cue": "final_tension",
+    "sfx": [
+      "heartbeat_tick"
+    ],
+    "cam": "kiro_edge",
+    "pose": "bruised_edge",
+    "kiro_face": "kiro_tired",
+    "kiro_face2": "kiro_deadpan",
+    "cast": {
+      "dante": [
+        "hero_pose",
+        "dante_smug"
+      ]
+    },
+    "hud": [
+      "timer:0:15:1"
+    ],
+    "fx": [
+      "vignette"
+    ],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B071",
+    "act": 4,
+    "scene": "coliseo",
+    "speaker": "mia",
+    "voice": "Kore",
+    "direct_dialogue": true,
+    "prompt": "Español de México (acento mexicano juvenil natural y limpio). Voz femenina joven inteligente, serena y elegante, que oculta preocupación genuina tras su calma. Grito valiente, claro y emotivo desde la primera fila rompiendo el miedo frente a todo el estadio.",
+    "text": "¡No te rindas, Kiro! ¡Tú no necesitas fuerza bruta! ¡Mira sus manos, piensa en los quinientos gramos! ¡Vamos, Los Sobras!",
+    "highlights": [
+      "rindas",
+      "kiro",
+      "quinientos",
+      "gramos",
+      "sobras"
+    ],
+    "bgm_cue": "final_heroic",
+    "sfx": [
+      "crowd_roar",
+      "chime"
+    ],
+    "cam": "mia_stands",
+    "pose": "mia_cheer",
+    "kiro_face": "kiro_eureka",
+    "kiro_face2": null,
+    "cast": {
+      "mia": [
+        "cheer",
+        "mia_cheer"
+      ],
+      "nube": [
+        "cheer",
+        "nube_starry"
+      ],
+      "beto": [
+        "cheer",
+        "beto_heroic"
+      ]
+    },
+    "hud": [
+      "timer:0:12:1"
+    ],
+    "fx": [],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B072",
+    "act": 4,
+    "scene": "coliseo",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "direct_dialogue": false,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Voz masculina joven de youtuber carismático contando una historia épica de Roblox con ritmo ágil y natural, nada robótico. Foco absoluto y lucidez genial al notar los dos detalles diminutos de Dante.",
+    "text": "Escuchar a Mía gritando frente a todo el estadio me devolvió el aire. Me enderecé el sombrero y miré bien a Dante mientras saltaba diez metros al cielo cargando su golpe final. Sí, su armadura estaba soldada… pero para encender la Espada Solar, el mango tenía un pequeño cristal interruptor rojo de ciento ochenta gramos. Y metí la mano a mi chamarra.",
+    "highlights": [
+      "mía",
+      "sombrero",
+      "interruptor",
+      "ciento",
+      "ochenta"
+    ],
+    "bgm_cue": "final_heroic",
+    "sfx": [
+      "eureka_ding",
+      "heartbeat_tick"
+    ],
+    "cam": "kiro_close",
+    "pose": "hat_adjust",
+    "kiro_face": "kiro_smug",
+    "kiro_face2": "kiro_eureka",
+    "cast": {
+      "dante": [
+        "ult_leap",
+        "dante_angry"
+      ]
+    },
+    "hud": [
+      "timer:0:10:1",
+      "item:GOMITA 150g"
+    ],
+    "fx": [
+      "whip_zoom",
+      "gold_aura"
+    ],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B073",
+    "act": 4,
+    "scene": "coliseo",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "direct_dialogue": false,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Voz masculina joven de youtuber carismático contando una historia épica de Roblox con ritmo ágil y natural, nada robótico. El momento Chekhov's Gun: sonrisa brillante sacando la gomita rebotadora de Beto.",
+    "text": "Ahí estaba. La gomita rebotadora de ciento cincuenta gramos que Beto me regaló en la cafetería. Dante bajó como un meteorito gritando su ataque supremo… y cuando estuvo a seis metros de mí, sonreí y chasqueé los dedos. ¡Intercambio de Bolsillo!",
+    "highlights": [
+      "gomita",
+      "ciento",
+      "cincuenta",
+      "meteorito",
+      "intercambio"
+    ],
+    "bgm_cue": "final_heroic",
+    "sfx": [
+      "swap_zap",
+      "jelly_boing"
+    ],
+    "cam": "climax_swap",
+    "pose": "swap_snap",
+    "kiro_face": "kiro_cat_smug",
+    "kiro_face2": "kiro_fierce",
+    "cast": {
+      "dante": [
+        "ult_slam",
+        "dante_angry"
+      ]
+    },
+    "hud": [
+      "pop:swap",
+      "timer:0:07:1"
+    ],
+    "fx": [
+      "flash_hit",
+      "speedlines"
+    ],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B074",
+    "act": 4,
+    "scene": "coliseo",
+    "speaker": "dante",
+    "voice": "Charon",
+    "direct_dialogue": true,
+    "prompt": "Español de México (acento mexicano juvenil natural). Voz masculina confiada, grave, arrogante y presumida de capitán Rango S acostumbrado a ganar siempre. Absoluta incredulidad cómica al ver su espada explotar en una almohada gigante de gelatina neón.",
+    "text": "¡¿Qué es esta cosa pegajosa en mi espada?! ¡Ay no, está creciendo! ¡Espera, no puedo frenar… aaaaah!",
+    "highlights": [
+      "pegajosa",
+      "espada",
+      "creciendo",
+      "frenar"
+    ],
+    "bgm_cue": "final_heroic",
+    "sfx": [
+      "jelly_boing",
+      "cartoon_slip",
+      "explosion_boom"
+    ],
+    "cam": "dante_bounce",
+    "pose": "dante_rebound",
+    "kiro_face": "kiro_happy_squint",
+    "kiro_face2": null,
+    "cast": {
+      "dante": [
+        "shock_recoil",
+        "dante_shock"
+      ]
+    },
+    "hud": [
+      "pop:qm",
+      "timer:0:04:1"
+    ],
+    "fx": [
+      "jelly_wall",
+      "shake",
+      "dutch_pos"
+    ],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B075",
+    "act": 4,
+    "scene": "coliseo",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "direct_dialogue": false,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Voz masculina joven de youtuber carismático contando una historia épica de Roblox con ritmo ágil y natural, nada robótico. Remate espectacular con el toque final cómico que saca a Dante de la arena.",
+    "text": "La gomita de Beto absorbió el impacto del Sol Supremo y explotó en un trampolín gigante de gelatina que mandó a Dante rebotando hacia atrás directo a la línea blanca. Al intentar frenarse con el talón, saqué una canica de vidrio de noventa gramos y la cambié por la hebilla de su bota derecha. Patinó como bolo en pista de hielo… ¡y salió volando fuera del anillo!",
+    "highlights": [
+      "trampolín",
+      "gelatina",
+      "canica",
+      "bota",
+      "fuera"
+    ],
+    "bgm_cue": "victory_epic",
+    "sfx": [
+      "swap_zap",
+      "cartoon_slip",
+      "crystal_shatter",
+      "crowd_roar",
+      "fanfare_hit"
+    ],
+    "cam": "dante_ringout",
+    "pose": "victory_pose",
+    "kiro_face": "kiro_cat_smug",
+    "kiro_face2": "kiro_happy_squint",
+    "cast": {
+      "dante": [
+        "ring_out",
+        "dante_defeated"
+      ],
+      "nube": [
+        "cheer",
+        "nube_starry"
+      ],
+      "beto": [
+        "cheer",
+        "beto_laugh"
+      ],
+      "mia": [
+        "cheer",
+        "mia_cheer"
+      ]
+    },
+    "hud": [
+      "timer:0:01:1",
+      "pop:win"
+    ],
+    "fx": [
+      "flash_hit",
+      "speedlines",
+      "shake",
+      "confetti"
+    ],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B076",
+    "act": 4,
+    "scene": "coliseo",
+    "speaker": "rocco",
+    "voice": "Orus",
+    "direct_dialogue": true,
+    "prompt": "Español de México (acento mexicano natural). Voz masculina veterana, cálida, potente y carismática de maestro de gremios y presentador de torneos. Explosión total de emoción anunciando a los nuevos campeones de la isla.",
+    "text": "¡Dante está fuera del anillo! ¡Se acabó! ¡Un poder Rango F acaba de vencer al número uno! ¡Los nuevos campeones de la Copa de los Cinco Reinos son… Los Sobras!",
+    "highlights": [
+      "fuera",
+      "rango",
+      "f",
+      "campeones",
+      "sobras"
+    ],
+    "bgm_cue": "victory_epic",
+    "sfx": [
+      "crowd_roar",
+      "fanfare_hit"
+    ],
+    "cam": "coliseo_victory",
+    "pose": "trio_victory",
+    "kiro_face": "kiro_happy_squint",
+    "kiro_face2": null,
+    "cast": {
+      "rocco": [
+        "announce",
+        "rocco_shock"
+      ],
+      "nube": [
+        "cheer",
+        "nube_starry"
+      ],
+      "beto": [
+        "cheer",
+        "beto_laugh"
+      ],
+      "mia": [
+        "cheer",
+        "mia_cheer"
+      ],
+      "dante": [
+        "ring_out",
+        "dante_defeated"
+      ]
+    },
+    "hud": [
+      "round:CAMPEONES!"
+    ],
+    "fx": [
+      "confetti",
+      "gold_aura"
+    ],
+    "pause_after": 0.3,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B077",
+    "act": 5,
+    "scene": "guild_hall",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "direct_dialogue": false,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Voz masculina joven de youtuber carismático contando una historia épica de Roblox con ritmo ágil y natural, nada robótico. Alegría triunfal entrando al Salón de Gremios para cobrar el premio.",
+    "text": "Al día siguiente regresamos al Salón Central como los reyes de la isla. Con el millón de monedas aseguramos los dormitorios gratuitos para siempre, nadie iba a correr a los novatos, y el Maestro Rocco pidió silencio para actualizar oficialmente mi tarjeta de habilidad en la placa gigante.",
+    "highlights": [
+      "reyes",
+      "millón",
+      "dormitorios",
+      "siempre",
+      "tarjeta"
+    ],
+    "bgm_cue": "outro_happy",
+    "sfx": [
+      "whoosh",
+      "chime"
+    ],
+    "cam": "hall_trophy",
+    "pose": "proud_trio",
+    "kiro_face": "kiro_happy_squint",
+    "kiro_face2": null,
+    "cast": {
+      "rocco": [
+        "announce",
+        "rocco_wise"
+      ],
+      "nube": [
+        "cheer",
+        "nube_happy"
+      ],
+      "beto": [
+        "cheer",
+        "beto_laugh"
+      ],
+      "mia": [
+        "idle",
+        "mia_smile"
+      ]
+    },
+    "hud": [
+      "loc:PREMIACIÓN OFICIAL"
+    ],
+    "fx": [],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B078",
+    "act": 5,
+    "scene": "guild_hall",
+    "speaker": "rocco",
+    "voice": "Orus",
+    "direct_dialogue": true,
+    "prompt": "Español de México (acento mexicano natural). Voz masculina veterana, cálida, potente y carismática de maestro de gremios y presentador de torneos. Tono solemne y oficial que termina con un anuncio burocrático hilarante.",
+    "text": "Por decreto del Consejo de la Isla, Intercambio de Bolsillo sube de Rango F a Rango S Plus… y queda oficialmente baneada y nerfeada a cinco gramos máximos para la Temporada Dos por estar ridículamente rota.",
+    "highlights": [
+      "s",
+      "plus",
+      "baneada",
+      "nerfeada",
+      "cinco",
+      "gramos"
+    ],
+    "bgm_cue": "cut_comedy",
+    "sfx": [
+      "record_scratch",
+      "vine_boom"
+    ],
+    "cam": "rocco_ban",
+    "pose": "announce",
+    "kiro_face": "kiro_soul_deadpan",
+    "kiro_face2": null,
+    "cast": {
+      "rocco": [
+        "announce",
+        "rocco_wise"
+      ],
+      "nube": [
+        "shock_recoil",
+        "nube_panic"
+      ],
+      "beto": [
+        "shock_recoil",
+        "beto_panic"
+      ]
+    },
+    "hud": [
+      "pop:banned"
+    ],
+    "fx": [
+      "gloom",
+      "desat",
+      "shake"
+    ],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B079",
+    "act": 5,
+    "scene": "guild_hall",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "direct_dialogue": false,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Voz masculina joven de youtuber carismático contando una historia épica de Roblox con ritmo ágil y natural, nada robótico. Deadpan seco y decepción comiquísima mirando la placa con el sello de baneada.",
+    "text": "¿Cinco gramos? Con cinco gramos no puedo intercambiar ni un lápiz. Ni siquiera me dejaron presumir mi Rango S Plus veinticuatro horas antes de que los administradores me metieran un parche directo en la cara.",
+    "highlights": [
+      "cinco",
+      "lápiz",
+      "presumir",
+      "parche"
+    ],
+    "bgm_cue": "cut_comedy",
+    "sfx": [
+      "comic_bloop"
+    ],
+    "cam": "kiro_gloom_zoom",
+    "pose": "soul_drop",
+    "kiro_face": "kiro_soul_deadpan",
+    "kiro_face2": null,
+    "cast": {
+      "nube": [
+        "idle",
+        "nube_dizzy"
+      ],
+      "beto": [
+        "idle",
+        "beto_panic"
+      ]
+    },
+    "hud": [
+      "pop:banned"
+    ],
+    "fx": [
+      "gloom",
+      "desat",
+      "dutch_neg"
+    ],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B080",
+    "act": 5,
+    "scene": "harbor_cafe",
+    "speaker": "mia",
+    "voice": "Kore",
+    "direct_dialogue": true,
+    "prompt": "Español de México (acento mexicano juvenil natural y limpio). Voz femenina joven inteligente, serena y elegante, que oculta preocupación genuina tras su calma. Cálida, alegre y cómplice llegando a la cafetería con el nuevo parche de Los Sobras.",
+    "text": "Bueno, capitán sin habilidad rota… por si te sirve de consuelo, acabo de renunciar a la Legión Dorada. ¿Todavía tienen un lugar libre en Los Sobras para una estratega?",
+    "highlights": [
+      "capitán",
+      "renunciar",
+      "sobras",
+      "estratega"
+    ],
+    "bgm_cue": "outro_happy",
+    "sfx": [
+      "whoosh",
+      "chime"
+    ],
+    "cam": "cafe_reunion",
+    "pose": "mia_join",
+    "kiro_face": "kiro_smug",
+    "kiro_face2": null,
+    "cast": {
+      "mia": [
+        "talk_happy",
+        "mia_smile"
+      ],
+      "nube": [
+        "cheer",
+        "nube_starry"
+      ],
+      "beto": [
+        "cheer",
+        "beto_laugh"
+      ]
+    },
+    "hud": [],
+    "fx": [],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B081",
+    "act": 5,
+    "scene": "harbor_cafe",
+    "speaker": "beto",
+    "voice": "Fenrir",
+    "direct_dialogue": true,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Voz masculina joven con gran corazón, relajada y cómica en calma pero intensa y dramática cuando entra en pánico o defiende a sus amigos. Súper feliz y glotón presumiendo su montaña gigante de tacos antes del último desastre.",
+    "text": "¡Bienvenida al mejor gremio del servidor, Mía! ¡Para celebrar, acabo de invertir cincuenta mil monedas en esta torre de quinientos tacos al pastor! Nube, por favor… ¡no estornudes!",
+    "highlights": [
+      "bienvenida",
+      "cincuenta",
+      "mil",
+      "quinientos",
+      "tacos",
+      "estornudes"
+    ],
+    "bgm_cue": "outro_happy",
+    "sfx": [
+      "ui_pop"
+    ],
+    "cam": "beto_tacos",
+    "pose": "beto_celebrate",
+    "kiro_face": "kiro_happy_squint",
+    "kiro_face2": null,
+    "cast": {
+      "beto": [
+        "talk_happy",
+        "beto_laugh"
+      ],
+      "nube": [
+        "idle",
+        "nube_panic"
+      ],
+      "mia": [
+        "idle",
+        "mia_smile"
+      ]
+    },
+    "hud": [],
+    "fx": [],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B082",
+    "act": 5,
+    "scene": "harbor_cafe",
+    "speaker": "nube",
+    "voice": "Leda",
+    "direct_dialogue": true,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Voz femenina joven, chispeante, acelerada y simpática, con energía caótica y divertida. Estornudo tierno y pánico cómico mandando todos los tacos al techo con su gravedad.",
+    "text": "¡Achú! ¡Ups! ¡Perdón, se activó la gravedad inversa otra vez! ¡Beto, atrapa los limones antes de que se peguen al techo!",
+    "highlights": [
+      "achú",
+      "gravedad",
+      "limones",
+      "techo"
+    ],
+    "bgm_cue": "outro_happy",
+    "sfx": [
+      "gravity_whoosh",
+      "boing_up",
+      "cartoon_slip"
+    ],
+    "cam": "cafe_chaos",
+    "pose": "nube_sneeze",
+    "kiro_face": "kiro_deadpan",
+    "kiro_face2": "kiro_happy_squint",
+    "cast": {
+      "nube": [
+        "float_upside",
+        "nube_dizzy"
+      ],
+      "beto": [
+        "shock_recoil",
+        "beto_panic"
+      ],
+      "mia": [
+        "cheer",
+        "mia_cheer"
+      ]
+    },
+    "hud": [
+      "pop:qm"
+    ],
+    "fx": [
+      "shake"
+    ],
+    "pause_after": 0.14,
+    "editorial_tempo": null
+  },
+  {
+    "id": "B083",
+    "act": 5,
+    "scene": "harbor_cafe",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "direct_dialogue": true,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Voz masculina joven de youtuber carismático contando una historia épica de Roblox con ritmo ágil y natural, nada robótico. Cierre cálido, carismático y directo a cámara invitando a comentar y suscribirse con buena vibra mexicana.",
+    "text": "Y así fue como un poder Rango F de quinientos gramos rompió la Copa de los Cinco Reinos. Si a ti te tocara una habilidad inútil, ¿qué truco roto te inventarías? Cuéntamelo en los comentarios, deja tu like y suscríbete… ¡porque en el próximo episodio nos acaban de banear del servidor!",
+    "highlights": [
+      "quinientos",
+      "comentarios",
+      "like",
+      "suscríbete",
+      "banear"
+    ],
+    "bgm_cue": "outro_happy",
+    "sfx": [
+      "chime",
+      "ui_pop"
+    ],
+    "cam": "outro_cta",
+    "pose": "kiro_outro",
+    "kiro_face": "kiro_smug",
+    "kiro_face2": "kiro_wink",
+    "cast": {
+      "nube": [
+        "cheer",
+        "nube_happy"
+      ],
+      "beto": [
+        "cheer",
+        "beto_laugh"
+      ],
+      "mia": [
+        "cheer",
+        "mia_cheer"
+      ]
+    },
+    "hud": [
+      "cta_sub"
+    ],
+    "fx": [
+      "gold_aura"
+    ],
+    "pause_after": 0.55,
+    "editorial_tempo": null
+  }
+]

@@ -1,0 +1,238 @@
+﻿[
+  {
+    "id": "L01",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "speaking_rate": 1.16,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Voz masculina joven de youtuber carismático contando una historia épica de Roblox con ritmo ágil y energía auténtica, nada robótico. Gancho inicial confiado y pícaro, con pequeña pausa de suspenso antes de rematar con sonrisa triunfal en 'y le gané'.",
+    "text": "Reté a la cazadora rango S siendo el último de trescientos... y le gané.",
+    "highlights": ["s", "trescientos", "gané"],
+    "max_internal_sil": 0.24,
+    "pause_after": 0.14
+  },
+  {
+    "id": "L02",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "speaking_rate": 1.18,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Mismo narrador youtuber joven con ritmo ágil y carismático. Tono intrigante y directo presentando a una rival temible e invicta, marcando con énfasis natural 'cien duelos' y 'diez segundos'.",
+    "text": "Ella es Sora. Invicta en cien duelos. Nadie aguanta diez segundos.",
+    "highlights": ["sora", "cien", "diez"],
+    "pause_after": 0.15
+  },
+  {
+    "id": "L03",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "speaking_rate": 1.14,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Mismo narrador youtuber joven. Tono deadpan seco, irónico y resignado con humor autocrítico al presentarse como 'puesto trescientos' y 'el peor de toda la academia', sin exagerar.",
+    "text": "Yo soy Kiro, puesto trescientos. El peor de toda la academia.",
+    "highlights": ["kiro", "peor"],
+    "pause_after": 0.12
+  },
+  {
+    "id": "L04",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "speaking_rate": 1.18,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Mismo narrador youtuber joven. Tono retador, pícaro y decidido, con una chispa de confianza creciendo hacia el final en 'puede retar a quien quiera'.",
+    "text": "Pero el último tiene una regla: puede retar a quien quiera.",
+    "highlights": ["regla", "quien"],
+    "pause_after": 0.14
+  },
+  {
+    "id": "L05",
+    "speaker": "sora",
+    "voice": "Kore",
+    "speaking_rate": 1.08,
+    "prompt": "Español de México (acento mexicano juvenil natural y limpio). Voz femenina joven, firme, fría, serena y con superioridad desdeñosa. Desprecia al retador con calma cortante, sin gritar, como alguien absolutamente invencible.",
+    "text": "¿Tú? No duras ni cinco segundos.",
+    "highlights": ["cinco"],
+    "max_internal_sil": 0.22,
+    "pause_after": 0.15
+  },
+  {
+    "id": "L06",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "speaking_rate": 1.16,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Mismo narrador youtuber joven. Tono incómodo, seco y ligeramente resignado con toque cómico al mencionar 'una espada de madera'.",
+    "text": "Me dio tres días y una espada de madera.",
+    "highlights": ["tres", "madera"],
+    "pause_after": 0.16
+  },
+  {
+    "id": "L07",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "speaking_rate": 1.20,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Mismo narrador youtuber joven contando su entrenamiento con ritmo ágil y cercano, tono ligeramente burlón en 'el golpe más aburrido' y remate enfático en 'mil veces'.",
+    "text": "Día uno. El conserje me enseñó el golpe más aburrido: subir y bajar derecho. Mil veces.",
+    "highlights": ["día", "aburrido", "mil"],
+    "pause_after": 0.13
+  },
+  {
+    "id": "L08",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "speaking_rate": 1.14,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Mismo narrador youtuber joven. Tono cansado, agotado y quejumbroso con humor natural, como si ya le dolieran los brazos de tanto entrenar.",
+    "text": "Al golpe quinientos, ya ni sentía los brazos.",
+    "highlights": ["quinientos"],
+    "pause_after": 0.14
+  },
+  {
+    "id": "L09",
+    "speaker": "tomi",
+    "voice": "Fenrir",
+    "speaking_rate": 1.18,
+    "prompt": "Español de México (acento mexicano juvenil natural y expresivo). Voz masculina joven intensa, energética y cómica, con nerviosismo y urgencia real advirtiendo a su amigo que está loco por pelear.",
+    "text": "¡Kiro, eso no sirve! Ella congela el piso antes del segundo diez.",
+    "highlights": ["congela", "diez"],
+    "pause_after": 0.14
+  },
+  {
+    "id": "L10",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "speaking_rate": 1.18,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Mismo narrador youtuber joven. Tono de epifanía astuta y brillante, sonando como alguien que acaba de descifrar el truco secreto con sonrisa cómplice y ritmo vivo.",
+    "text": "Ahí lo entendí. Nadie le gana porque todos se resbalan en su hielo.",
+    "highlights": ["resbalan", "hielo"],
+    "pause_after": 0.14
+  },
+  {
+    "id": "L11",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "speaking_rate": 1.16,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Mismo narrador youtuber joven en modo comedia ligera y picardía, contando una idea absurda con ritmo ágil y mini pausa divertida antes de 'y calcetines mojados'.",
+    "text": "Así que Día tres, entrené en el comedor con jabón... y calcetines mojados.",
+    "highlights": ["día", "jabón", "mojados"],
+    "max_internal_sil": 0.22,
+    "pause_after": 0.13
+  },
+  {
+    "id": "L12",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "speaking_rate": 1.18,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Mismo narrador youtuber joven en tono cómico ágil al decir 'Me caí cien veces', cambiando a alegría y alivio genuino en 'por fin me quedé parado'.",
+    "text": "Me caí cien veces. A la ciento uno, por fin me quedé parado.",
+    "highlights": ["cien", "parado"],
+    "pause_after": 0.18
+  },
+  {
+    "id": "L13",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "speaking_rate": 1.18,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Mismo narrador youtuber joven. Tensión narrativa ágil entrando al duelo decisivo, energía enfocada y expectante.",
+    "text": "Llegó el duelo. Todos apostaban cuántos segundos duraba.",
+    "highlights": ["duelo", "segundos"],
+    "pause_after": 0.14
+  },
+  {
+    "id": "L14",
+    "speaker": "sora",
+    "voice": "Kore",
+    "speaking_rate": 0.96,
+    "prompt": "Español de México (acento mexicano juvenil limpio). Misma voz femenina fría de Sora. Palabra única helada, autoritaria, cortante y poderosa, como lanzando un ataque definitivo de hielo en una batalla anime.",
+    "text": "Invierno.",
+    "highlights": ["invierno"],
+    "pause_after": 0.24
+  },
+  {
+    "id": "L15",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "speaking_rate": 1.18,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Mismo narrador youtuber joven. Narración rápida de acción con asombro épico y un leve toque irónico en 'Esperaban verme volar'.",
+    "text": "La arena entera se volvió hielo. Esperaban verme volar.",
+    "highlights": ["hielo", "volar"],
+    "pause_after": 0.12
+  },
+  {
+    "id": "L16",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "speaking_rate": 1.14,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Mismo narrador youtuber joven. Tensión creciente y dramática marcando el conteo 'Segundo nueve. Segundo diez. Segundo once.' y remate tranquilo, confiado y victorioso en 'Yo seguía de pie.'",
+    "text": "Segundo nueve. Segundo diez. Segundo once. Yo seguía de pie.",
+    "highlights": ["nueve", "diez", "once", "pie"],
+    "max_internal_sil": 0.22,
+    "pause_after": 0.14
+  },
+  {
+    "id": "L17",
+    "speaker": "sora",
+    "voice": "Kore",
+    "speaking_rate": 1.16,
+    "prompt": "Español de México (acento mexicano juvenil natural). Misma voz femenina de Sora, pero rompiendo su frialdad por completo: sorpresa y shock genuino, voz agitada e incrédula al ver que su técnica falló.",
+    "text": "¿Qué? ¿Cómo no te caes?",
+    "highlights": ["qué", "caes"],
+    "pause_after": 0.12
+  },
+  {
+    "id": "L18",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "speaking_rate": 1.18,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Mismo narrador youtuber joven. Narración rápida y precisa de acción decisiva, aprovechando el descuido con sonrisa astuta al decir 'mi golpe aburrido'.",
+    "text": "Bajó la vista a mis pies por un segundo. Y lancé mi golpe aburrido.",
+    "highlights": ["pies", "aburrido"],
+    "pause_after": 0.12
+  },
+  {
+    "id": "L19",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "speaking_rate": 1.14,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Mismo narrador youtuber joven. Clímax de victoria brillante, emoción contenida que estalla en satisfacción triunfal y clara al decir 'Gané.'",
+    "text": "Su insignia de cristal se hizo pedazos. Gané.",
+    "highlights": ["pedazos", "gané"],
+    "max_internal_sil": 0.22,
+    "pause_after": 0.22
+  },
+  {
+    "id": "L20",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "speaking_rate": 1.18,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Mismo narrador youtuber joven. Pregunta retórica animada, juguetona y expectante hablando directo a la audiencia.",
+    "text": "¿Y qué puesto me dieron por vencer a la número uno?",
+    "highlights": ["uno"],
+    "pause_after": 0.12
+  },
+  {
+    "id": "L21",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "speaking_rate": 1.12,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Mismo narrador youtuber joven. Tono deadpan completamente seco, decepcionado y gracioso, con pausa cómica antes de soltar sin emoción 'al doscientos noventa y nueve'.",
+    "text": "Subí del trescientos... al doscientos noventa y nueve.",
+    "highlights": ["doscientos", "noventa", "nueve"],
+    "max_internal_sil": 0.26,
+    "pause_after": 0.15
+  },
+  {
+    "id": "L22",
+    "speaker": "tomi",
+    "voice": "Fenrir",
+    "speaking_rate": 1.16,
+    "prompt": "Español de México (acento mexicano juvenil natural y muy expresivo). Misma voz masculina intensa de Tomi, ahora con indignación gritada, dramática y cómica al darse cuenta de que quedó en último lugar.",
+    "text": "¡Oye! ¡Ahora el último soy yo!",
+    "highlights": ["último", "yo"],
+    "pause_after": 0.16
+  },
+  {
+    "id": "L23",
+    "speaker": "kiro",
+    "voice": "Puck",
+    "speaking_rate": 1.16,
+    "prompt": "Español de México (acento mexicano juvenil natural y consistente). Mismo narrador youtuber joven cerrando con tono cálido, amistoso y buena energía, pronunciando claramente cada palabra incluyendo 'tú también la habrías retado', invitando a suscribirse y comentar.",
+    "text": "Suscríbete y comenta: ¿tú también la habrías retado?",
+    "highlights": ["suscríbete", "retado"],
+    "pause_after": 0.38
+  }
+]

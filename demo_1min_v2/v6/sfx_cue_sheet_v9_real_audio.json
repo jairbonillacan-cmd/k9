@@ -1,0 +1,696 @@
+{
+  "mixer": "audio_library/studio_mixer.py",
+  "license_mode": "all",
+  "sample_rate": 48000,
+  "duration_s": 80.6226,
+  "samples": 3869884,
+  "ebur128": {
+    "I": -14.5,
+    "LRA": 3.4,
+    "Peak": -1.5
+  },
+  "comedy_stops": [
+    {
+      "t_stop": 65.184,
+      "t_resume": 70.557,
+      "stop_ramp_ms": 16.0,
+      "resume_ramp_ms": 8.0
+    }
+  ],
+  "bgm_stop_max_abs": 0.0,
+  "bgm_segments": [
+    {
+      "t_start": 0.0,
+      "t_end": 19.6392,
+      "asset_id": "km_sneaky_snitch",
+      "rel_path": "bgm/hook_tension/km_sneaky_snitch.wav",
+      "license": "CC-BY-4.0",
+      "title": "Sneaky Snitch",
+      "author": "Kevin MacLeod (incompetech.com)",
+      "offset_s": 0.0,
+      "gain_db": 0.0,
+      "label": "Act 1: Coliseo Celestial Hook & Dante Boast (B001-B002)"
+    },
+    {
+      "t_start": 19.1792,
+      "t_end": 27.8902,
+      "asset_id": "km_monkeys_spinning_monkeys",
+      "rel_path": "bgm/comedy_quirky/km_monkeys_spinning_monkeys.wav",
+      "license": "CC-BY-4.0",
+      "title": "Monkeys Spinning Monkeys",
+      "author": "Kevin MacLeod (incompetech.com)",
+      "offset_s": 0.0,
+      "gain_db": -0.5,
+      "label": "Act 2: Guild Hall Rank F Comedic Humiliation (B003)"
+    },
+    {
+      "t_start": 27.4302,
+      "t_end": 41.4321,
+      "asset_id": "km_jazz_brunch",
+      "rel_path": "bgm/cafe_cozy/km_jazz_brunch.wav",
+      "license": "CC-BY-4.0",
+      "title": "Jazz Brunch",
+      "author": "Kevin MacLeod (incompetech.com)",
+      "offset_s": 1.2,
+      "gain_db": -0.5,
+      "label": "Act 3: Harbor Cafe Secret 150g Gomita Plan (B004-B005)"
+    },
+    {
+      "t_start": 40.9721,
+      "t_end": 56.6536,
+      "asset_id": "km_volatile_reaction",
+      "rel_path": "bgm/epic_battle/km_volatile_reaction.wav",
+      "license": "CC-BY-4.0",
+      "title": "Volatile Reaction",
+      "author": "Kevin MacLeod (incompetech.com)",
+      "offset_s": 6.0,
+      "gain_db": 0.6,
+      "label": "Act 4: Coliseo Final Climax Swap & Ring-Out (B006-B008)"
+    },
+    {
+      "t_start": 56.1936,
+      "t_end": 65.224,
+      "asset_id": "km_carefree_outro",
+      "rel_path": "bgm/victory_outro/km_carefree_outro.wav",
+      "license": "CC-BY-4.0",
+      "title": "Carefree",
+      "author": "Kevin MacLeod (incompetech.com)",
+      "offset_s": 0.4,
+      "gain_db": 0.5,
+      "label": "Act 5: Coliseo Victory -> Interrupted by Patch 2.0 (B009-B010a)"
+    },
+    {
+      "t_start": 70.549,
+      "t_end": 80.6226,
+      "asset_id": "km_carefree_outro",
+      "rel_path": "bgm/victory_outro/km_carefree_outro.wav",
+      "license": "CC-BY-4.0",
+      "title": "Carefree",
+      "author": "Kevin MacLeod (incompetech.com)",
+      "offset_s": 14.2,
+      "gain_db": 0.6,
+      "label": "Act 6: Cheeky Slam-In & YouTuber CTA Outro (B011b-B012)"
+    }
+  ],
+  "sfx_events": [
+    {
+      "time_s": 0.16,
+      "sfx_name": "crowd_murmur_arena",
+      "gain_db": -14.5,
+      "pan": 0.0,
+      "pitch": 1.0,
+      "real_wav_layers": [
+        "sfx/foley_crowd/crowd_murmur_arena.wav"
+      ]
+    },
+    {
+      "time_s": 0.16,
+      "sfx_name": "ui_pop_clean",
+      "gain_db": -10.0,
+      "pan": -0.25,
+      "pitch": 1.0,
+      "real_wav_layers": [
+        "sfx/transitions_ui/ui_pop_clean.wav"
+      ]
+    },
+    {
+      "time_s": 0.26,
+      "sfx_name": "cloth_rustle_01",
+      "gain_db": -11.0,
+      "pan": -0.22,
+      "pitch": 1.02,
+      "real_wav_layers": [
+        "sfx/foley_crowd/cloth_rustle_01.wav"
+      ]
+    },
+    {
+      "time_s": 2.86,
+      "sfx_name": "whoosh_whip_pan",
+      "gain_db": -8.5,
+      "pan": 0.24,
+      "pitch": 0.96,
+      "real_wav_layers": [
+        "sfx/transitions_ui/whoosh_whip_pan.wav"
+      ]
+    },
+    {
+      "time_s": 4.3,
+      "sfx_name": "sword_unsheathe",
+      "gain_db": -8.0,
+      "pan": 0.3,
+      "pitch": 1.02,
+      "real_wav_layers": [
+        "sfx/combat_anime/sword_unsheathe.wav"
+      ]
+    },
+    {
+      "time_s": 6.84,
+      "sfx_name": "ui_roblox_click",
+      "gain_db": -9.5,
+      "pan": -0.2,
+      "pitch": 0.96,
+      "real_wav_layers": [
+        "sfx/transitions_ui/ui_roblox_click.wav"
+      ]
+    },
+    {
+      "time_s": 7.8500000000000005,
+      "sfx_name": "ui_pop_bubble",
+      "gain_db": -8.5,
+      "pan": -0.26,
+      "pitch": 1.08,
+      "real_wav_layers": [
+        "sfx/transitions_ui/ui_pop_bubble.wav"
+      ]
+    },
+    {
+      "time_s": 9.0473,
+      "sfx_name": "step_stone_01",
+      "gain_db": -10.5,
+      "pan": 0.34,
+      "pitch": 0.94,
+      "real_wav_layers": [
+        "sfx/foley_crowd/step_stone_01.wav"
+      ]
+    },
+    {
+      "time_s": 9.7073,
+      "sfx_name": "solar_blade_cleave",
+      "gain_db": -2.8,
+      "pan": 0.18,
+      "pitch": 1.0,
+      "real_wav_layers": [
+        "sfx/combat_anime/blade_cleave_whoosh.wav",
+        "sfx/combat_anime/sword_heavy_slash.wav",
+        "sfx/combat_anime/sword_metal_clash.wav"
+      ]
+    },
+    {
+      "time_s": 12.247,
+      "sfx_name": "cape_swoosh_flap",
+      "gain_db": -10.0,
+      "pan": 0.3,
+      "pitch": 0.92,
+      "real_wav_layers": [
+        "sfx/foley_crowd/cape_swoosh_flap.wav"
+      ]
+    },
+    {
+      "time_s": 15.747,
+      "sfx_name": "whoosh_fast_02",
+      "gain_db": -10.5,
+      "pan": -0.22,
+      "pitch": 1.04,
+      "real_wav_layers": [
+        "sfx/transitions_ui/whoosh_fast_02.wav"
+      ]
+    },
+    {
+      "time_s": 19.3792,
+      "sfx_name": "whoosh_heavy_01",
+      "gain_db": -7.0,
+      "pan": 0.0,
+      "pitch": 0.98,
+      "real_wav_layers": [
+        "sfx/transitions_ui/whoosh_heavy_01.wav"
+      ]
+    },
+    {
+      "time_s": 19.519199999999998,
+      "sfx_name": "ui_pop_clean",
+      "gain_db": -10.0,
+      "pan": -0.28,
+      "pitch": 1.0,
+      "real_wav_layers": [
+        "sfx/transitions_ui/ui_pop_clean.wav"
+      ]
+    },
+    {
+      "time_s": 20.179199999999998,
+      "sfx_name": "step_stone_02",
+      "gain_db": -10.5,
+      "pan": -0.2,
+      "pitch": 1.0,
+      "real_wav_layers": [
+        "sfx/foley_crowd/step_stone_02.wav"
+      ]
+    },
+    {
+      "time_s": 21.019,
+      "sfx_name": "wheel_tick_stop",
+      "gain_db": -3.2,
+      "pan": 0.0,
+      "pitch": 1.0,
+      "real_wav_layers": [
+        "sfx/transitions_ui/ui_wheel_tick.wav",
+        "sfx/transitions_ui/ui_wheel_tick.wav",
+        "sfx/transitions_ui/ui_wheel_tick.wav",
+        "sfx/transitions_ui/ui_wheel_tick.wav",
+        "sfx/transitions_ui/ui_wheel_tick.wav",
+        "sfx/transitions_ui/ui_wheel_tick.wav",
+        "sfx/transitions_ui/ui_wheel_tick.wav",
+        "sfx/transitions_ui/ui_wheel_tick.wav",
+        "sfx/transitions_ui/ui_wheel_tick.wav",
+        "sfx/transitions_ui/ui_wheel_tick.wav",
+        "sfx/transitions_ui/ui_wheel_tick.wav",
+        "sfx/transitions_ui/ui_wheel_tick.wav",
+        "sfx/transitions_ui/ui_button_tap.wav"
+      ]
+    },
+    {
+      "time_s": 22.499,
+      "sfx_name": "sad_trombone_fail",
+      "gain_db": -9.5,
+      "pan": 0.12,
+      "pitch": 1.02,
+      "real_wav_layers": [
+        "sfx/comedy_reactions/sad_trombone_fail.wav"
+      ]
+    },
+    {
+      "time_s": 22.538999999999998,
+      "sfx_name": "ui_roblox_click",
+      "gain_db": -9.5,
+      "pan": 0.3,
+      "pitch": 0.9,
+      "real_wav_layers": [
+        "sfx/transitions_ui/ui_roblox_click.wav"
+      ]
+    },
+    {
+      "time_s": 23.3525,
+      "sfx_name": "heavy_body_impact",
+      "gain_db": -9.5,
+      "pan": -0.16,
+      "pitch": 0.88,
+      "real_wav_layers": [
+        "sfx/combat_anime/heavy_body_impact.wav"
+      ]
+    },
+    {
+      "time_s": 23.3925,
+      "sfx_name": "cloth_rustle_02",
+      "gain_db": -9.5,
+      "pan": -0.16,
+      "pitch": 0.95,
+      "real_wav_layers": [
+        "sfx/foley_crowd/cloth_rustle_02.wav"
+      ]
+    },
+    {
+      "time_s": 26.619,
+      "sfx_name": "water_tear_splash",
+      "gain_db": -5.5,
+      "pan": -0.1,
+      "pitch": 1.0,
+      "real_wav_layers": [
+        "sfx/foley_crowd/water_tear_splash.wav"
+      ]
+    },
+    {
+      "time_s": 27.630200000000002,
+      "sfx_name": "whoosh_fast_01",
+      "gain_db": -7.5,
+      "pan": 0.0,
+      "pitch": 1.05,
+      "real_wav_layers": [
+        "sfx/transitions_ui/whoosh_fast_01.wav"
+      ]
+    },
+    {
+      "time_s": 27.7802,
+      "sfx_name": "ui_pop_soft",
+      "gain_db": -10.0,
+      "pan": -0.28,
+      "pitch": 1.04,
+      "real_wav_layers": [
+        "sfx/transitions_ui/ui_pop_soft.wav"
+      ]
+    },
+    {
+      "time_s": 28.4602,
+      "sfx_name": "step_wood_01",
+      "gain_db": -9.5,
+      "pan": -0.24,
+      "pitch": 1.0,
+      "real_wav_layers": [
+        "sfx/foley_crowd/step_wood_01.wav"
+      ]
+    },
+    {
+      "time_s": 29.1102,
+      "sfx_name": "step_wood_02",
+      "gain_db": -10.5,
+      "pan": 0.22,
+      "pitch": 0.97,
+      "real_wav_layers": [
+        "sfx/foley_crowd/step_wood_02.wav"
+      ]
+    },
+    {
+      "time_s": 31.91,
+      "sfx_name": "cloth_rustle_01",
+      "gain_db": -8.5,
+      "pan": 0.28,
+      "pitch": 1.06,
+      "real_wav_layers": [
+        "sfx/foley_crowd/cloth_rustle_01.wav"
+      ]
+    },
+    {
+      "time_s": 32.43,
+      "sfx_name": "eureka_ding",
+      "gain_db": -7.5,
+      "pan": 0.22,
+      "pitch": 1.05,
+      "real_wav_layers": [
+        "sfx/comedy_reactions/eureka_ding.wav"
+      ]
+    },
+    {
+      "time_s": 34.751,
+      "sfx_name": "cloth_rustle_02",
+      "gain_db": -10.0,
+      "pan": 0.24,
+      "pitch": 1.04,
+      "real_wav_layers": [
+        "sfx/foley_crowd/cloth_rustle_02.wav"
+      ]
+    },
+    {
+      "time_s": 35.370999999999995,
+      "sfx_name": "ui_roblox_click",
+      "gain_db": -9.0,
+      "pan": 0.22,
+      "pitch": 1.08,
+      "real_wav_layers": [
+        "sfx/transitions_ui/ui_roblox_click.wav"
+      ]
+    },
+    {
+      "time_s": 37.65,
+      "sfx_name": "step_wood_01",
+      "gain_db": -10.2,
+      "pan": -0.22,
+      "pitch": 1.05,
+      "real_wav_layers": [
+        "sfx/foley_crowd/step_wood_01.wav"
+      ]
+    },
+    {
+      "time_s": 39.671,
+      "sfx_name": "gomita_boing_expand",
+      "gain_db": -4.0,
+      "pan": 0.16,
+      "pitch": 1.06,
+      "real_wav_layers": [
+        "sfx/combat_anime/heavy_body_impact.wav",
+        "sfx/comedy_reactions/comedy_boing_elastic.wav"
+      ]
+    },
+    {
+      "time_s": 40.211,
+      "sfx_name": "cape_swoosh_flap",
+      "gain_db": -10.0,
+      "pan": -0.25,
+      "pitch": 1.1,
+      "real_wav_layers": [
+        "sfx/foley_crowd/cape_swoosh_flap.wav"
+      ]
+    },
+    {
+      "time_s": 41.1721,
+      "sfx_name": "whoosh_heavy_01",
+      "gain_db": -6.0,
+      "pan": 0.0,
+      "pitch": 0.94,
+      "real_wav_layers": [
+        "sfx/transitions_ui/whoosh_heavy_01.wav"
+      ]
+    },
+    {
+      "time_s": 41.5021,
+      "sfx_name": "step_stone_01",
+      "gain_db": -8.5,
+      "pan": -0.26,
+      "pitch": 0.9,
+      "real_wav_layers": [
+        "sfx/foley_crowd/step_stone_01.wav"
+      ]
+    },
+    {
+      "time_s": 41.552099999999996,
+      "sfx_name": "cape_swoosh_flap",
+      "gain_db": -9.0,
+      "pan": -0.22,
+      "pitch": 0.96,
+      "real_wav_layers": [
+        "sfx/foley_crowd/cape_swoosh_flap.wav"
+      ]
+    },
+    {
+      "time_s": 44.552,
+      "sfx_name": "crystal_magic_hum",
+      "gain_db": -7.5,
+      "pan": 0.18,
+      "pitch": 1.0,
+      "real_wav_layers": [
+        "sfx/combat_anime/crystal_magic_hum.wav"
+      ]
+    },
+    {
+      "time_s": 45.112,
+      "sfx_name": "anime_shine",
+      "gain_db": -6.5,
+      "pan": 0.22,
+      "pitch": 1.04,
+      "real_wav_layers": [
+        "sfx/combat_anime/anime_shine.wav"
+      ]
+    },
+    {
+      "time_s": 48.3834,
+      "sfx_name": "suspense_riser",
+      "gain_db": -8.5,
+      "pan": 0.0,
+      "pitch": 1.05,
+      "real_wav_layers": [
+        "sfx/transitions_ui/suspense_riser.wav"
+      ]
+    },
+    {
+      "time_s": 48.5434,
+      "sfx_name": "energy_charge_up",
+      "gain_db": -10.5,
+      "pan": -0.18,
+      "pitch": 1.15,
+      "real_wav_layers": [
+        "sfx/combat_anime/energy_charge_up.wav"
+      ]
+    },
+    {
+      "time_s": 49.4028,
+      "sfx_name": "swap_lightning_subdrop",
+      "gain_db": -1.5,
+      "pan": 0.0,
+      "pitch": 1.0,
+      "real_wav_layers": [
+        "sfx/combat_anime/electric_arc_spark.wav",
+        "sfx/combat_anime/thunder_lightning_strike.wav",
+        "sfx/combat_anime/ability_sub_drop.wav"
+      ]
+    },
+    {
+      "time_s": 49.603,
+      "sfx_name": "camera_shutter",
+      "gain_db": -8.0,
+      "pan": 0.0,
+      "pitch": 1.02,
+      "real_wav_layers": [
+        "sfx/transitions_ui/camera_shutter.wav"
+      ]
+    },
+    {
+      "time_s": 51.53,
+      "sfx_name": "gomita_boing_expand",
+      "gain_db": -1.8,
+      "pan": 0.14,
+      "pitch": 0.94,
+      "real_wav_layers": [
+        "sfx/combat_anime/heavy_body_impact.wav",
+        "sfx/comedy_reactions/comedy_boing_elastic.wav"
+      ]
+    },
+    {
+      "time_s": 51.57,
+      "sfx_name": "sky_launch_whistle",
+      "gain_db": -4.5,
+      "pan": 0.12,
+      "pitch": 1.0,
+      "real_wav_layers": [
+        "sfx/comedy_reactions/sky_launch_whistle.wav"
+      ]
+    },
+    {
+      "time_s": 55.455,
+      "sfx_name": "cartoon_slip_fall",
+      "gain_db": -8.5,
+      "pan": 0.38,
+      "pitch": 1.08,
+      "real_wav_layers": [
+        "sfx/comedy_reactions/cartoon_slip_fall.wav"
+      ]
+    },
+    {
+      "time_s": 56.5136,
+      "sfx_name": "confetti_pop_cheer",
+      "gain_db": -3.8,
+      "pan": 0.0,
+      "pitch": 1.0,
+      "real_wav_layers": [
+        "sfx/foley_crowd/confetti_party_pop.wav",
+        "sfx/foley_crowd/crowd_stadium_cheer.wav"
+      ]
+    },
+    {
+      "time_s": 57.093599999999995,
+      "sfx_name": "cloth_rustle_01",
+      "gain_db": -10.5,
+      "pan": -0.26,
+      "pitch": 1.12,
+      "real_wav_layers": [
+        "sfx/foley_crowd/cloth_rustle_01.wav"
+      ]
+    },
+    {
+      "time_s": 59.694,
+      "sfx_name": "confetti_party_pop",
+      "gain_db": -6.5,
+      "pan": 0.2,
+      "pitch": 1.06,
+      "real_wav_layers": [
+        "sfx/foley_crowd/confetti_party_pop.wav"
+      ]
+    },
+    {
+      "time_s": 61.4916,
+      "sfx_name": "whoosh_fast_02",
+      "gain_db": -7.5,
+      "pan": 0.0,
+      "pitch": 1.0,
+      "real_wav_layers": [
+        "sfx/transitions_ui/whoosh_fast_02.wav"
+      ]
+    },
+    {
+      "time_s": 61.651599999999995,
+      "sfx_name": "step_stone_02",
+      "gain_db": -10.0,
+      "pan": 0.0,
+      "pitch": 1.02,
+      "real_wav_layers": [
+        "sfx/foley_crowd/step_stone_02.wav"
+      ]
+    },
+    {
+      "time_s": 65.184,
+      "sfx_name": "record_scratch_01",
+      "gain_db": -4.2,
+      "pan": 0.0,
+      "pitch": 1.0,
+      "real_wav_layers": [
+        "sfx/comedy_reactions/record_scratch_01.wav"
+      ]
+    },
+    {
+      "time_s": 65.244,
+      "sfx_name": "comedy_sub_boom",
+      "gain_db": -6.5,
+      "pan": 0.0,
+      "pitch": 1.0,
+      "real_wav_layers": [
+        "sfx/comedy_reactions/comedy_sub_boom.wav"
+      ]
+    },
+    {
+      "time_s": 65.852,
+      "sfx_name": "ui_admin_alert",
+      "gain_db": -5.5,
+      "pan": 0.0,
+      "pitch": 1.0,
+      "real_wav_layers": [
+        "sfx/transitions_ui/ui_admin_alert.wav"
+      ]
+    },
+    {
+      "time_s": 69.2775,
+      "sfx_name": "cloth_rustle_02",
+      "gain_db": -11.0,
+      "pan": 0.0,
+      "pitch": 0.94,
+      "real_wav_layers": [
+        "sfx/foley_crowd/cloth_rustle_02.wav"
+      ]
+    },
+    {
+      "time_s": 70.557,
+      "sfx_name": "whoosh_whip_pan",
+      "gain_db": -9.0,
+      "pan": 0.08,
+      "pitch": 1.12,
+      "real_wav_layers": [
+        "sfx/transitions_ui/whoosh_whip_pan.wav"
+      ]
+    },
+    {
+      "time_s": 72.717,
+      "sfx_name": "cartoon_bonk",
+      "gain_db": -7.5,
+      "pan": 0.16,
+      "pitch": 1.08,
+      "real_wav_layers": [
+        "sfx/comedy_reactions/cartoon_bonk.wav"
+      ]
+    },
+    {
+      "time_s": 73.3519,
+      "sfx_name": "whoosh_fast_01",
+      "gain_db": -10.0,
+      "pan": 0.0,
+      "pitch": 1.08,
+      "real_wav_layers": [
+        "sfx/transitions_ui/whoosh_fast_01.wav"
+      ]
+    },
+    {
+      "time_s": 77.492,
+      "sfx_name": "eureka_ding",
+      "gain_db": -7.2,
+      "pan": 0.0,
+      "pitch": 1.12,
+      "real_wav_layers": [
+        "sfx/comedy_reactions/eureka_ding.wav"
+      ]
+    },
+    {
+      "time_s": 77.522,
+      "sfx_name": "ui_roblox_click",
+      "gain_db": -7.5,
+      "pan": 0.0,
+      "pitch": 1.1,
+      "real_wav_layers": [
+        "sfx/transitions_ui/ui_roblox_click.wav"
+      ]
+    },
+    {
+      "time_s": 79.192,
+      "sfx_name": "cloth_rustle_01",
+      "gain_db": -10.5,
+      "pan": 0.06,
+      "pitch": 1.08,
+      "real_wav_layers": [
+        "sfx/foley_crowd/cloth_rustle_01.wav"
+      ]
+    }
+  ]
+}

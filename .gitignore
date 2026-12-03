@@ -1,0 +1,31 @@
+# Python & caches
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+.cache_raw/
+
+# Credenciales y variables locales
+.env
+.env.*
+*credentials*.json
+*service_account*.json
+*client_secret*.json
+
+# Videos renderizados y capturas QA pesadas
+*.mp4
+**/qa/
+**/qa_v*/
+referencias/
+
+# WAVs pesados reconstruibles
+audio_library/bgm/**/*.wav
+historia_15min/audio/
+piloto_1min/audio/
+piloto_1min/audio_backup_edge_tts/
+demo_1min_v2/audio/B*.wav
+demo_1min_v2/audio/mix_final.wav
+demo_1min_v2/v6/mix_final*.wav
+demo_1min_v2/v6/sfx_bank/
