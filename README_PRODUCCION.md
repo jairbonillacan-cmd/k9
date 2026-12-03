@@ -13,18 +13,19 @@ Videos Roblox Baam/
 │       ├── audio-gemini-tts.md         # Regla permanente de voces (gemini-3.8-flash-tts 48 kHz + EBU R128)
 │       └── motor-roblox-studio.md      # Regla permanente del motor visual V8 y flujo del canal Kiro Blox
 ├── README_PRODUCCION.md                # Esta guía operativa y benchmarks reales
-├── audio_library/                      # ★ LIBRERÍA PERMANENTE DE AUDIO REAL (48 kHz 16-bit ESTÉREO, CERO SÍNTESIS)
-│   ├── studio_mixer.py                 # Mezclador reutilizable (crossfades BGM, hard-cut cómico, EQ 250Hz-3.8kHz, EBU R128)
-│   ├── curate_download_library.py      # Descargador reanudable, verificador de licencias y auditor técnico ffprobe/espectro
-│   ├── manifest.json                   # Registro completo auditado de los 66 archivos (URL, autor, licencia, pico, RMS)
-│   ├── CREDITOS_DESCRIPCION_YOUTUBE.txt# Créditos oficiales listos para copiar (pistas CC-BY-4.0 de Kevin MacLeod)
-│   ├── bgm/                            # 14 pistas instrumentales reales (7 CC0-1.0 + 7 CC-BY-4.0 Kevin MacLeod, >=60-320 s)
-│   │   ├── hook_tension/               # cc0_battle_theme_tension.wav, km_sneaky_snitch.wav
-│   │   ├── comedy_quirky/              # cc0_acoustic_comedy.wav, km_monkeys_spinning_monkeys.wav, km_scheming_weasel_fast.wav
-│   │   ├── cafe_cozy/                  # cc0_chill_lofi_cafe.wav, cc0_rpg_town_cozy.wav, km_jazz_brunch.wav
-│   │   ├── sad_fail/                   # cc0_somber_piano_snowfall.wav, km_sad_trio.wav
-│   │   ├── epic_battle/                # cc0_symphonic_boss_battle.wav, km_volatile_reaction.wav
-│   │   └── victory_outro/              # cc0_heroic_victory_theme.wav, km_carefree_outro.wav
+├── audio_library/                      # ★ LIBRERÍA ATMOSFÉRICA ANTI-SLOP (48 kHz ESTÉREO, CERO CLICHÉS, CERO ATRIBUCIÓN)
+│   ├── lyria_generator.py              # Generador original Vertex AI Lyria (`lyria-002` + `lyria-3-pro-preview`, cs-project-mooqtiqs)
+│   ├── studio_mixer.py                 # Mezclador V10 (camas atmosféricas, bloqueo de clichés, auto-abastecimiento, EQ vocal, EBU R128)
+│   ├── curate_download_library.py      # Curador reanudable, control de calidez espectral y auditor ffprobe/espectro (68 activos)
+│   ├── manifest.json                   # Registro auditado de 68 activos (16 BGM atmosféricos + 52 SFX CC0, 0 atribución requerida)
+│   ├── CREDITOS_DESCRIPCION_YOUTUBE.txt# Estado de licencias (100 % Original-Lyria-VertexAI + CC0-1.0, libre de Content ID)
+│   ├── bgm/                            # 16 camas atmosféricas cálidas (6 originales Vertex AI Lyria + 10 CC0-1.0 menos mainstream)
+│   │   ├── ambient_tension/            # lyria_dark_tension_pulse, cc0_dark_mystery_pulse, cc0_minimal_synth_doubts
+│   │   ├── ambient_intrigue/           # lyria_indie_rhodes_intrigue, cc0_modern_puzzle_intrigue
+│   │   ├── ambient_lofi_cozy/          # lyria_dusty_nocturnal_lofi, cc0_dusty_cup_of_tea_lofi, cc0_nocturnal_chillhop, cc0_chill_lofi_warm
+│   │   ├── ambient_melancholy/         # lyria_intimate_reverb_piano, cc0_first_light_ambient_piano, cc0_intimate_piano_hope
+│   │   ├── climax_hybrid/              # lyria_dark_cinematic_breakbeat, cc0_hybrid_electronic_breakbeat
+│   │   └── outro_chill_groove/         # lyria_future_chill_outro, cc0_atmospheric_lofi_shinsei
 │   └── sfx/                            # 52 efectos reales 100 % CC0-1.0 (recortados al milisegundo)
 │       ├── transitions_ui/             # 14 SFX (whooshes, whip-pan, pops, clicks Roblox, alerta admin, shutter, suspense_riser)
 │       ├── comedy_reactions/           # 14 SFX (record scratches, sub-boom, boing, slip, slide whistle, sad trombone, crickets, bonk)
@@ -52,7 +53,8 @@ Videos Roblox Baam/
 │   ├── qa_v8_fast/                     # Capturas QA + auditorías visuales 2048 vs 4096 y Antes vs Después
 │   ├── demo_kiro_v8_roblox_ui_baam.mp4 # Entregable V8 línea base aprobada (intacto)
 │   ├── demo_kiro_v8_fast.mp4           # Copia verificada renderizada con el motor V8 optimizado (intacto)
-│   └── demo_kiro_v9_real_audio.mp4     # Demo V8 con mezcla 100 % audio real de audio_library/ (-14.5 LUFS)
+│   ├── demo_kiro_v9_real_audio.mp4     # Demo V8 con mezcla V9 audio real histórico (intacto)
+│   └── demo_kiro_v10_ambient_audio.mp4 # ★ Demo V10 con camas atmosféricas originales Vertex AI Lyria + SFX CC0 (-14.5 LUFS)
 ├── episodios/                          # ★ NUEVOS EPISODIOS (crear una carpeta aislada por episodio)
 │   └── epXX_<slug>/                    # script_epXX.json, audio/, qa/, render_epXX.py, MP4 y miniatura
 ├── historia_15min/                     # Entregable Episodio 1 (15 min) cerrado — NO modificar
@@ -110,25 +112,25 @@ $ffdir = "C:\Users\jairb\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg.Ess
 & "$ffdir\ffmpeg.exe" -nostats -i demo_1min_v2/demo_kiro_v8_fast.mp4 -af ebur128=peak=true -f null -
 ```
 
-### F. Auditoría de librería real, mezcla V9 (`studio_mixer.py`) y mux sin re-renderizar video
+### F. Auditoría de librería atmosférica V10, mezcla `studio_mixer.py` y mux sin re-renderizar video
 ```powershell
-# 1. Auditar integridad 48 kHz PCM, picos y manifiesto de los 66 archivos reales
+# 1. Auditar integridad 48 kHz PCM, picos, centroides y manifiesto de los 68 activos
 python -u audio_library/curate_download_library.py --audit-only
 
-# 2. Generar mezcla maestra real (-14.5 LUFS, True Peak <= -1.5 dBFS) + créditos YouTube
-python -u audio_library/studio_mixer.py --demo-v9
-# (Opcional: 100 % CC0 sin atribución en descripción -> añadir --license-mode cc0_only)
+# 2. Generar mezcla maestra V10 atmosférica (-14.5 LUFS, True Peak <= -1.5 dBFS, 0 atribución requerida)
+python -u audio_library/studio_mixer.py --demo-v10
+# (Opcional: usar las camas CC0 indie/ambient en lugar de Lyria -> añadir --cc0-bgm)
 
-# 3. Unir nueva mezcla real sobre video ya renderizado sin perder calidad de video (-c:v copy)
+# 3. Unir nueva mezcla V10 sobre video ya renderizado sin perder calidad de video (-c:v copy)
 $ffdir = "C:\Users\jairb\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg.Essentials_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-9.0.2-essentials_build\bin"
-& "$ffdir\ffmpeg.exe" -y -i demo_1min_v2/demo_kiro_v8_fast.mp4 -i demo_1min_v2/v6/mix_final_v9_real_audio.wav `
+& "$ffdir\ffmpeg.exe" -y -i demo_1min_v2/demo_kiro_v8_fast.mp4 -i demo_1min_v2/v6/mix_final_v10_ambient.wav `
   -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 256k -ar 48000 -movflags +faststart -shortest `
-  demo_1min_v2/demo_kiro_v9_real_audio.mp4
+  demo_1min_v2/demo_kiro_v10_ambient_audio.mp4
 
-# 4. O renderizar desde GPU pasando directamente el mix de audio real con --audio-mix
+# 4. O renderizar desde GPU pasando directamente el mix atmosférico con --audio-mix
 python -u demo_1min_v2/render_demo_v6.py render `
-  --out demo_kiro_v9_real_audio.mp4 `
-  --audio-mix v6/mix_final_v9_real_audio.wav `
+  --out demo_kiro_v10_ambient_audio.mp4 `
+  --audio-mix v6/mix_final_v10_ambient.wav `
   --shadow-size 2048 --skip-review-clips
 ```
 
@@ -165,8 +167,8 @@ Medidos sobre la secuencia completa V8 (`80.62 s`, `2,419` cuadros generados a `
 
 ## 4. Cómo Iniciar un Episodio Nuevo (`episodios/epXX_<slug>/`)
 
-1. Crea la carpeta `episodios/epXX_<slug>/` con `script_epXX.json`, `build_audio_epXX.py` (siguiendo `.agents/rules/audio-gemini-tts.md` y mezclando música/SFX reales vía `audio_library/studio_mixer.py`) y `render_epXX.py` (importando `DemoV6Engine`, `AsyncFFmpegPBOPipe`, `draw_r6_character_v6`, `roblox_ui_v8` y `cinematography_subs_v6` desde `demo_1min_v2/`).
-2. Genera y audita `audio/voice_master.wav`, `audio/alignment.json`, `audio/mix_final.wav` (`-14.5 LUFS`, `True Peak <= -1.5 dBFS`, 100 % pistas reales de `audio_library/`) y copia en la descripción de YouTube los créditos de `credits_youtube.txt` si usaste pistas `km_*` (`CC-BY-4.0`).
+1. Crea la carpeta `episodios/epXX_<slug>/` con `script_epXX.json`, `build_audio_epXX.py` (siguiendo `.agents/rules/audio-gemini-tts.md`: audita primero el guion contra `audio_library/manifest.json` para auto-abastecer faltantes vía `CC0-1.0` o **Vertex AI Lyria** / *Text-to-SFX* real y mezcla con `audio_library/studio_mixer.py`) y `render_epXX.py` (importando `DemoV6Engine`, `AsyncFFmpegPBOPipe`, `draw_r6_character_v6`, `roblox_ui_v8` y `cinematography_subs_v6` desde `demo_1min_v2/`).
+2. Genera y audita `audio/voice_master.wav`, `audio/alignment.json` y `audio/mix_final.wav` (`-14.5 LUFS`, `True Peak <= -1.5 dBFS`, 100 % camas atmosféricas + SFX reales sin clichés ni atribución obligatoria).
 3. Ejecuta `python -u episodios/epXX_<slug>/render_epXX.py qa` y valida visualmente todas las capturas en `episodios/epXX_<slug>/qa/`.
 4. Ejecuta `python -u episodios/epXX_<slug>/render_epXX.py render --shadow-size 2048 --skip-review-clips`.
 5. Verifica el MP4 con `ffprobe` + `ebur128`, revisa muestras clave y genera la miniatura `1920×1080` con `compose_youtube_thumbnail_v6`.

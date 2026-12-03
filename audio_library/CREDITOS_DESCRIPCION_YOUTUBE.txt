@@ -1,56 +1,13 @@
 ========================================================================
-CRÉDITOS DE MÚSICA PARA DESCRIPCIÓN DE YOUTUBE — CANAL KIRO BLOX
+ESTADO DE LICENCIAS Y MONETIZACIÓN YOUTUBE — CANAL KIRO BLOX (V10 AMBIENT)
 ========================================================================
 
-NOTA DE MONETIZACIÓN SEGURA (100% LIBRE DE CONTENT ID):
-- Pistas y efectos CC0 1.0 Public Domain (59 archivos: todas las
-  pistas `bgm/*/cc0_*.wav` y el 100% de `sfx/*/*.wav`): NO requieren
-  atribución obligatoria y son 100% monetizables sin reclamos.
-- Pistas CC BY 4.0 de Kevin MacLeod (7 pistas `bgm/*/km_*.wav`):
-  100% monetizables en YouTube pegando el bloque de crédito oficial de
-  las canciones usadas en la descripción del video.
+100 % LIBRE DE CONTENT ID Y CERO ATRIBUCIÓN OBLIGATORIA EN EL CATÁLOGO ACTIVO:
+- Camas musicales originales Vertex AI Lyria (cs-project-mooqtiqs): 6 pistas (`bgm/*/lyria_*.wav`).
+- Música ambiental / lo-fi / híbrida CC0 1.0 Public Domain: 10 pistas (`bgm/*/cc0_*.wav`).
+- Efectos de sonido (SFX) reales CC0 1.0 Public Domain: 52 archivos (`sfx/*/*.wav`).
+- Pistas con atribución obligatoria activas: 0.
 
-------------------------------------------------------------------------
-1) BLOQUE COMPACTO (si usaste varias pistas de Kevin MacLeod en el video):
-------------------------------------------------------------------------
-Music: "Sneaky Snitch", "Monkeys Spinning Monkeys", "Scheming Weasel (faster version)", "Jazz Brunch", "Sad Trio", "Volatile Reaction", "Carefree" by Kevin MacLeod (incompetech.com)
-Licensed under Creative Commons: By Attribution 4.0 License
-http://creativecommons.org/licenses/by/4.0/
-
-------------------------------------------------------------------------
-2) BLOQUES INDIVIDUALES (copia solo las pistas usadas en tu episodio):
-------------------------------------------------------------------------
-[hook_tension] km_sneaky_snitch (bgm/hook_tension/km_sneaky_snitch.wav):
-"Sneaky Snitch" Kevin MacLeod (incompetech.com)
-Licensed under Creative Commons: By Attribution 4.0 License
-http://creativecommons.org/licenses/by/4.0/
-
-[comedy_quirky] km_monkeys_spinning_monkeys (bgm/comedy_quirky/km_monkeys_spinning_monkeys.wav):
-"Monkeys Spinning Monkeys" Kevin MacLeod (incompetech.com)
-Licensed under Creative Commons: By Attribution 4.0 License
-http://creativecommons.org/licenses/by/4.0/
-
-[comedy_quirky] km_scheming_weasel_fast (bgm/comedy_quirky/km_scheming_weasel_fast.wav):
-"Scheming Weasel (faster version)" Kevin MacLeod (incompetech.com)
-Licensed under Creative Commons: By Attribution 4.0 License
-http://creativecommons.org/licenses/by/4.0/
-
-[cafe_cozy] km_jazz_brunch (bgm/cafe_cozy/km_jazz_brunch.wav):
-"Jazz Brunch" Kevin MacLeod (incompetech.com)
-Licensed under Creative Commons: By Attribution 4.0 License
-http://creativecommons.org/licenses/by/4.0/
-
-[sad_fail] km_sad_trio (bgm/sad_fail/km_sad_trio.wav):
-"Sad Trio" Kevin MacLeod (incompetech.com)
-Licensed under Creative Commons: By Attribution 4.0 License
-http://creativecommons.org/licenses/by/4.0/
-
-[epic_battle] km_volatile_reaction (bgm/epic_battle/km_volatile_reaction.wav):
-"Volatile Reaction" Kevin MacLeod (incompetech.com)
-Licensed under Creative Commons: By Attribution 4.0 License
-http://creativecommons.org/licenses/by/4.0/
-
-[victory_outro] km_carefree_outro (bgm/victory_outro/km_carefree_outro.wav):
-"Carefree" Kevin MacLeod (incompetech.com)
-Licensed under Creative Commons: By Attribution 4.0 License
-http://creativecommons.org/licenses/by/4.0/
+NOTA: Las pistas clichés mainstream de Kevin MacLeod (CC-BY-4.0) fueron retiradas
+del catálogo activo y movidas a `audio_library/_retired_v9_bgm/`. No es necesario
+pegar créditos de terceros en la descripción de YouTube al usar la paleta V10.

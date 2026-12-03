@@ -22,6 +22,7 @@ referencias/
 
 # WAVs pesados reconstruibles
 audio_library/bgm/**/*.wav
+audio_library/_retired_v9_bgm/
 historia_15min/audio/
 piloto_1min/audio/
 piloto_1min/audio_backup_edge_tts/

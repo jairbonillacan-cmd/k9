@@ -1,15 +1,17 @@
 """
-Motor Roblox Studio — Real-Audio BGM & SFX Studio Mixer (`audio_library/studio_mixer.py`).
+Motor Roblox Studio — Real-Audio & Atmospheric Mood-Bed Studio Mixer (`audio_library/studio_mixer.py`).
 
-Replaces synthetic NumPy oscillator BGM/SFX with 100% real curated audio from `audio_library/`:
-  - Multi-act real BGM switching with equal-power musical crossfades & seamless looping
-  - Editorial comedy music hard-cut (exact 0.0 digital silence on BGM bus) + real vinyl record scratch
-  - Dynamic vocal-pocket EQ (250 Hz - 3.8 kHz) + look-ahead sidechain ducking + impact breath dips
-  - 2-pass linear EBU R128 mastering to -14.5 LUFS (True Peak <= -1.5 dBFS)
-  - Automatic per-episode YouTube credits generation for any CC-BY-4.0 tracks used
-
-Fully compatible with `demo_1min_v2/v6/audio_foley_v6.py` (`SFXEvent`, `alignment.json`, `voice_master.wav`).
-NEVER modifies READ-ONLY `voice_master.wav`, `alignment.json`, `mix_final_v6.wav`, or existing V2..V8 deliverables.
+Kiro Blox V10+ Atmospheric Anti-Slop Standard:
+  - Uses ONLY immersive, non-mainstream atmospheric mood beds (`ambient_tension`, `ambient_intrigue`,
+    `ambient_lofi_cozy`, `ambient_melancholy`, `climax_hybrid`, `outro_chill_groove`) generated with
+    Vertex AI Lyria (`lyria-002` / `lyria-3-pro-preview`) or verified CC0-1.0 indie/ambient recordings.
+  - Explicitly rejects burned-out YouTube/TikTok cliché tracks (Kevin MacLeod circus/ukulele clichés,
+    shrill MIDI brass).
+  - Supports pre-mix auto-provisioning (`audit_and_provision_script_audio`): checks script cues
+    against `manifest.json` and auto-generates missing ambient moods via Vertex AI Lyria (ZERO NumPy synthesis).
+  - Applies equal-power musical crossfades, razor-sharp editorial comedy hard-cuts (exact 0.0 BGM silence
+    + real vinyl record scratch), dynamic vocal-pocket EQ (250 Hz - 3.8 kHz), look-ahead sidechain ducking,
+    and 2-pass linear EBU R128 mastering (-14.5 LUFS, True Peak <= -1.5 dBFS).
 """
 from __future__ import annotations
 
@@ -36,7 +38,7 @@ MANIFEST_PATH = os.path.join(LIB_ROOT, "manifest.json")
 
 DEMO_V2_ROOT = os.path.join(WORKSPACE_ROOT, "demo_1min_v2")
 DEMO_V6_DIR = os.path.join(DEMO_V2_ROOT, "v6")
-for _p in (WORKSPACE_ROOT, DEMO_V2_ROOT, DEMO_V6_DIR):
+for _p in (LIB_ROOT, WORKSPACE_ROOT, DEMO_V2_ROOT, DEMO_V6_DIR):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
@@ -58,6 +60,27 @@ FFMPEG_BIN = (
     else (shutil.which("ffmpeg") or "ffmpeg")
 )
 
+# Retired/banned YouTube/TikTok mainstream cliché tracks (NEVER allow in Kiro Blox episodes!)
+BANNED_CLICHE_BGM_IDS = {
+    "km_monkeys_spinning_monkeys",
+    "km_sneaky_snitch",
+    "km_scheming_weasel_fast",
+    "km_carefree_outro",
+    "km_jazz_brunch",
+    "km_sad_trio",
+    "km_volatile_reaction",
+}
+
+# Backward-compatible mapping from legacy category names -> V10 atmospheric mood-bed categories
+LEGACY_BGM_CATEGORY_ALIAS: Dict[str, str] = {
+    "hook_tension": "ambient_tension",
+    "comedy_quirky": "ambient_intrigue",
+    "cafe_cozy": "ambient_lofi_cozy",
+    "sad_fail": "ambient_melancholy",
+    "epic_battle": "climax_hybrid",
+    "victory_outro": "outro_chill_groove",
+}
+
 
 # ===========================================================================
 # DATA STRUCTURES
@@ -66,11 +89,11 @@ FFMPEG_BIN = (
 class BGMSegment:
     t_start: float
     t_end: float
-    track_or_category: str         # e.g. "km_sneaky_snitch" or "hook_tension"
+    track_or_category: str         # e.g. "lyria_dark_tension_pulse" or "ambient_tension"
     gain_db: float = 0.0
-    offset_s: float = 0.0          # Start offset inside the real BGM track (seconds)
-    fade_in_s: float = 0.50
-    fade_out_s: float = 0.50
+    offset_s: float = 0.0
+    fade_in_s: float = 0.65
+    fade_out_s: float = 0.65
     label: str = ""
 
 
@@ -169,8 +192,7 @@ def _pitch_shift_stereo(st: np.ndarray, pitch: float) -> np.ndarray:
     return np.stack([L, R], axis=1)
 
 
-def _loop_stereo_to_length(st: np.ndarray, needed_samples: int, offset_s: float = 0.0, crossfade_s: float = 1.4) -> np.ndarray:
-    """Extract `needed_samples` starting at `offset_s`, seamlessly equal-power looping if needed."""
+def _loop_stereo_to_length(st: np.ndarray, needed_samples: int, offset_s: float = 0.0, crossfade_s: float = 1.8) -> np.ndarray:
     n_src = len(st)
     if n_src == 0 or needed_samples <= 0:
         return np.zeros((max(0, needed_samples), 2), dtype=np.float32)
@@ -178,10 +200,8 @@ def _loop_stereo_to_length(st: np.ndarray, needed_samples: int, offset_s: float 
     if off + needed_samples <= n_src:
         return st[off : off + needed_samples].copy()
 
-    # Seamlessly wrap/loop with equal-power cosine/sine crossfade
     xf = min(int(round(crossfade_s * SR)), n_src // 6)
-    first_chunk = st[off:]
-    out = first_chunk.copy()
+    out = st[off:].copy()
     while len(out) < needed_samples:
         if xf > 32 and len(out) >= xf and len(st) > xf:
             t_xf = np.linspace(0.0, math.pi * 0.5, xf, dtype=np.float32)[:, None]
@@ -193,12 +213,9 @@ def _loop_stereo_to_length(st: np.ndarray, needed_samples: int, offset_s: float 
 
 
 # ===========================================================================
-# REAL AUDIO CATALOG & SEMANTIC ALIAS RESOLUTION
+# REAL AUDIO CATALOG, ANTI-CLICHÉ GUARD & AUTO-PROVISIONING
 # ===========================================================================
-# Maps both legacy V6/V8 cue names and clean semantic tags to 100% real WAVs in `audio_library/sfx/`.
-# Each value is a list of `(sfx_id, offset_s, rel_gain_db, rel_pitch)` real-sample layers!
 SFX_ALIAS_LAYERS: Dict[str, List[Tuple[str, float, float, float]]] = {
-    # Legacy Demo V6/V8 14 cues -> Real recorded CC0 layers
     "ui_card_tick": [("ui_roblox_click", 0.0, 0.0, 1.0)],
     "cut_soft_whoosh": [("whoosh_fast_01", 0.0, 0.0, 1.0)],
     "cloth_rustle": [("cloth_rustle_01", 0.0, 0.0, 1.0)],
@@ -226,7 +243,6 @@ SFX_ALIAS_LAYERS: Dict[str, List[Tuple[str, float, float, float]]] = {
         ("confetti_party_pop", 0.0, 0.0, 1.0),
         ("crowd_stadium_cheer", 0.04, -2.5, 1.0),
     ],
-    # Common semantic aliases for future scripts
     "record_scratch": [("record_scratch_01", 0.0, 0.0, 1.0)],
     "sub_boom": [("comedy_sub_boom", 0.0, 0.0, 1.0)],
     "vine_boom": [("comedy_sub_boom", 0.0, 0.0, 1.0)],
@@ -255,11 +271,11 @@ SFX_ALIAS_LAYERS: Dict[str, List[Tuple[str, float, float, float]]] = {
 
 
 class AudioLibraryCatalog:
-    """Loads `audio_library/manifest.json`, caches real 48 kHz WAVs, and tracks used credits."""
+    """Loads `audio_library/manifest.json`, enforces anti-cliché policy, caches 48 kHz WAVs."""
 
     def __init__(self, manifest_path: str = MANIFEST_PATH, license_mode: str = "all"):
-        if license_mode not in ("all", "cc0_only"):
-            raise ValueError(f"Unsupported license_mode={license_mode!r}; expected 'all' or 'cc0_only'")
+        if license_mode not in ("all", "cc0_only", "lyria_first"):
+            raise ValueError(f"Unsupported license_mode={license_mode!r}")
         self.license_mode = license_mode
         self.manifest_path = manifest_path
         with open(manifest_path, "r", encoding="utf-8") as f:
@@ -272,6 +288,8 @@ class AudioLibraryCatalog:
         self.used_assets: Dict[str, dict] = {}
 
         for a in self.manifest.get("assets", []):
+            if a["id"] in BANNED_CLICHE_BGM_IDS:
+                continue
             self.by_id[a["id"]] = a
             if a["kind"] == "bgm":
                 self.bgm_by_cat.setdefault(a["category"], []).append(a)
@@ -280,27 +298,31 @@ class AudioLibraryCatalog:
 
     def _allowed(self, asset: dict) -> bool:
         if self.license_mode == "cc0_only":
-            return asset.get("license") == "CC0-1.0"
+            return asset.get("license") in ("CC0-1.0", "Original-Lyria-VertexAI")
         return True
 
     def resolve_bgm(self, track_or_category: str) -> dict:
         key = os.path.splitext(os.path.basename(track_or_category))[0]
+        if key in BANNED_CLICHE_BGM_IDS:
+            raise ValueError(
+                f"Cliché mainstream track '{key}' is retired by Kiro Blox Anti-Slop policy! "
+                "Use an atmospheric mood bed (ambient_tension, ambient_intrigue, ambient_lofi_cozy, "
+                "ambient_melancholy, climax_hybrid, outro_chill_groove)."
+            )
         if key in self.by_id and self.by_id[key]["kind"] == "bgm":
             asset = self.by_id[key]
             if self._allowed(asset):
                 return asset
-            # In cc0_only mode, automatically select the CC0 track from the same category
-            track_or_category = asset["category"]
+            key = asset["category"]
 
-        if track_or_category in self.bgm_by_cat:
-            cands = [a for a in self.bgm_by_cat[track_or_category] if self._allowed(a)]
+        cat = LEGACY_BGM_CATEGORY_ALIAS.get(key, key)
+        if cat in self.bgm_by_cat:
+            cands = [a for a in self.bgm_by_cat[cat] if self._allowed(a)]
             if not cands:
-                raise KeyError(f"No BGM track available in category '{track_or_category}' for mode '{self.license_mode}'")
-            # In 'all' mode prefer Kevin MacLeod (signature storytime) unless caller passed exact cc0_* ID
-            if self.license_mode == "all":
-                km = [a for a in cands if a["id"].startswith("km_")]
-                return km[0] if km else cands[0]
-            return cands[0]
+                raise KeyError(f"No BGM track available in category '{cat}' for mode '{self.license_mode}'")
+            # Prefer original bespoke Kiro Blox Lyria mood beds by default!
+            lyria = [a for a in cands if a["id"].startswith("lyria_")]
+            return lyria[0] if lyria else cands[0]
 
         raise KeyError(f"Unknown BGM track/category: '{track_or_category}'")
 
@@ -315,7 +337,6 @@ class AudioLibraryCatalog:
     def resolve_sfx_layers(self, sfx_name: str) -> List[Tuple[str, float, float, float]]:
         key = os.path.splitext(os.path.basename(sfx_name))[0]
         if key == "wheel_tick_stop":
-            # Decelerating real casino/wheel peg clicks (100% real Kenney CC0 WAV triggers)
             layers: List[Tuple[str, float, float, float]] = []
             pos = 0.0
             dt = 0.042
@@ -327,7 +348,6 @@ class AudioLibraryCatalog:
                 pos += dt
                 dt *= 1.17
                 idx += 1
-            # Final heavy landing peg on Rank F!
             layers.append(("ui_button_tap", round(min(1.48, pos + 0.03), 4), 1.0, 0.78))
             return layers
         if key in self.by_id and self.by_id[key]["kind"] == "sfx":
@@ -338,30 +358,89 @@ class AudioLibraryCatalog:
 
     def format_used_youtube_credits(self) -> str:
         ccby_used = [a for a in self.used_assets.values() if a.get("attribution_required")]
-        cc0_used = [a for a in self.used_assets.values() if not a.get("attribution_required")]
+        lyria_used = [a for a in self.used_assets.values() if a.get("license") == "Original-Lyria-VertexAI"]
+        cc0_used = [a for a in self.used_assets.values() if a.get("license") == "CC0-1.0"]
         lines = [
             "========================================================================",
-            "CRÉDITOS EXACTOS PARA DESCRIPCIÓN DE YOUTUBE (PISTAS USADAS EN ESTA MEZCLA)",
+            "ESTADO DE LICENCIAS Y CRÉDITOS YOUTUBE (PISTAS USADAS EN ESTA MEZCLA)",
             "========================================================================",
             "",
         ]
         if not ccby_used:
-            lines.append("100% CC0 1.0 Public Domain — No se requiere atribución obligatoria.")
+            lines.append("100 % MONETIZABLE SIN ATRIBUCIÓN OBLIGATORIA NI CONTENT ID:")
+            lines.append(f"- Camas musicales originales Kiro Blox (Vertex AI Lyria): {len(lyria_used)} pistas.")
+            for a in lyria_used:
+                lines.append(f"    * [{a['category']}] {a['id']} ({a['rel_path']})")
+            lines.append(f"- Pistas y efectos CC0 1.0 Public Domain usados: {len(cc0_used)} archivos.")
         else:
             titles = ", ".join(f'"{a["title"]}"' for a in ccby_used)
             lines.extend([
-                "--- Bloque compacto listo para copiar ---",
-                f"Music: {titles} by Kevin MacLeod (incompetech.com)",
+                f"Music: {titles}",
                 "Licensed under Creative Commons: By Attribution 4.0 License",
                 "http://creativecommons.org/licenses/by/4.0/",
-                "",
-                "--- Detalle individual ---",
             ])
-            for a in ccby_used:
-                lines.append(a["attribution_text"])
-                lines.append("")
-        lines.append(f"Efectos de sonido y pistas CC0-1.0 usadas sin atribución: {len(cc0_used)} archivos.")
         return "\n".join(lines).rstrip() + "\n"
+
+
+def audit_and_provision_script_audio(
+    required_bgm: Sequence[str],
+    required_sfx: Sequence[str],
+    custom_lyria_prompts: Optional[Dict[str, Tuple[str, str]]] = None,
+) -> dict:
+    """
+    Pre-mix anti-slop gate: checks every BGM mood and SFX requested by an episode script
+    against `audio_library/manifest.json`.
+    - For any missing BGM mood with a prompt in `custom_lyria_prompts={id: (category, prompt)}`,
+      generates it permanently via Vertex AI Lyria (`lyria_generator.py`) and updates `manifest.json`.
+    - Reports any missing SFX that must be fetched from CC0 or generated via Text-to-SFX before mixing.
+    """
+    cat = AudioLibraryCatalog(MANIFEST_PATH)
+    missing_bgm: List[str] = []
+    missing_sfx: List[str] = []
+    provisioned: List[str] = []
+
+    for b in required_bgm:
+        try:
+            cat.resolve_bgm(b)
+        except KeyError:
+            if custom_lyria_prompts and b in custom_lyria_prompts:
+                from lyria_generator import generate_mood_bed
+                from curate_download_library import audit_and_write_manifest
+
+                category, prompt = custom_lyria_prompts[b]
+                fname = f"{b}.wav" if not b.endswith(".wav") else b
+                dst = os.path.join(LIB_ROOT, "bgm", category, fname)
+                info = generate_mood_bed(prompt, dst, engine="lyria-002")
+                with open(MANIFEST_PATH, "r", encoding="utf-8") as f:
+                    man = json.load(f)
+                man["assets"].append({
+                    "id": os.path.splitext(fname)[0],
+                    "rel_path": f"bgm/{category}/{fname}",
+                    "kind": "bgm",
+                    "category": category,
+                    "description": f"Auto-provisioned Lyria mood bed: {prompt[:90]}",
+                    "title": f"Kiro Blox Original - {os.path.splitext(fname)[0]}",
+                    "author": f"Kiro Blox / Google DeepMind Vertex AI ({info['model']})",
+                    "license": "Original-Lyria-VertexAI",
+                    "attribution_required": False,
+                    "attribution_text": "",
+                    "source_url": info["endpoint"],
+                    "source_page_url": "https://cloud.google.com/vertex-ai/generative-ai/docs/music/generate-music",
+                    "prompt": prompt,
+                    "monetization_note": "Pista original generada con Vertex AI Lyria en cs-project-mooqtiqs.",
+                })
+                audit_and_write_manifest(man["assets"])
+                provisioned.append(f"bgm/{category}/{fname}")
+            else:
+                missing_bgm.append(b)
+
+    for s in required_sfx:
+        try:
+            cat.resolve_sfx_layers(s)
+        except KeyError:
+            missing_sfx.append(s)
+
+    return {"missing_bgm": missing_bgm, "missing_sfx": missing_sfx, "provisioned": provisioned}
 
 
 # ===========================================================================
@@ -372,12 +451,8 @@ def render_bgm_timeline(
     catalog: AudioLibraryCatalog,
     segments: Sequence[BGMSegment],
     comedy_stops: Sequence[ComedyStop] = (),
-    base_rms_dbfs: float = -17.0,
+    base_rms_dbfs: float = -17.6,
 ) -> Tuple[np.ndarray, List[dict]]:
-    """
-    Assemble multi-act real stereo BGM with equal-power musical crossfades, per-track loudness
-    matching, and razor-sharp comedy dead-stop masks (0.0 exact digital silence).
-    """
     bus = np.zeros((n_samples, 2), dtype=np.float32)
     used_meta: List[dict] = []
 
@@ -391,14 +466,11 @@ def render_bgm_timeline(
         if seg_n <= 0:
             continue
 
-        clip = _loop_stereo_to_length(raw, seg_n, offset_s=seg.offset_s, crossfade_s=1.4)
-
-        # Level-match each real song cleanly to `base_rms_dbfs` so scene changes never jump in volume
+        clip = _loop_stereo_to_length(raw, seg_n, offset_s=seg.offset_s, crossfade_s=1.8)
         rms = float(np.sqrt(np.mean(clip ** 2) + 1e-12))
         norm_gain = (_db_to_lin(base_rms_dbfs) / rms) * _db_to_lin(seg.gain_db)
         clip = (clip * norm_gain).astype(np.float32)
 
-        # Equal-power fade-in / fade-out (cosine/sine half-period -> zero dip during overlaps!)
         fi = min(seg_n // 3, int(round(max(0.0, seg.fade_in_s) * SR)))
         fo = min(seg_n // 3, int(round(max(0.0, seg.fade_out_s) * SR)))
         if fi > 4:
@@ -420,20 +492,18 @@ def render_bgm_timeline(
             "label": seg.label,
         })
 
-    # Keep sub-bass (<130 Hz) tight & mono-centered
+    # Tight mono sub-bass anchor (<130 Hz) for cinema weight without stereo phase mud
     sub_mono = _sos_lp(0.5 * (bus[:, 0] + bus[:, 1]), 130.0, order=2)
     bus[:, 0] = _sos_hp(bus[:, 0], 130.0, order=2) + sub_mono
     bus[:, 1] = _sos_hp(bus[:, 1], 130.0, order=2) + sub_mono
 
-    # Clean global intro & outro edges
-    g_fi = min(n_samples // 10, int(0.14 * SR))
-    g_fo = min(n_samples // 8, int(0.38 * SR))
+    g_fi = min(n_samples // 10, int(0.18 * SR))
+    g_fo = min(n_samples // 8, int(0.45 * SR))
     if g_fi > 4:
         bus[:g_fi] *= np.linspace(0.0, 1.0, g_fi, dtype=np.float32)[:, None]
     if g_fo > 4:
         bus[-g_fo:] *= (0.5 * (1.0 + np.cos(np.linspace(0.0, math.pi, g_fo, dtype=np.float32))))[:, None]
 
-    # Apply hard comedy music-stop mask (exact 0.0 silence)
     bus = _apply_comedy_stop_mask(bus, comedy_stops)
     return bus.astype(np.float32), used_meta
 
@@ -468,7 +538,6 @@ def render_sfx_bus_real(
     catalog: AudioLibraryCatalog,
     events: Sequence[SFXEvent],
 ) -> Tuple[np.ndarray, List[dict]]:
-    """Render all SFXEvent cues onto a stereo 48 kHz bus using 100% real WAVs from `audio_library/sfx/`."""
     bus = np.zeros((n_samples, 2), dtype=np.float32)
     resolved_log: List[dict] = []
 
@@ -478,8 +547,7 @@ def render_sfx_bus_real(
         for asset_id, off_s, rel_db, rel_pitch in layers:
             st = catalog.load_wav(asset_id)
             layer_files.append(catalog.by_id[asset_id]["rel_path"])
-            pitch_total = float(ev.pitch) * float(rel_pitch)
-            st_p = _pitch_shift_stereo(st, pitch_total)
+            st_p = _pitch_shift_stereo(st, float(ev.pitch) * float(rel_pitch))
             gain = _db_to_lin(float(ev.gain_db) + float(rel_db))
 
             pan = max(-1.0, min(1.0, float(ev.pan)))
@@ -511,11 +579,10 @@ def _compute_sidechain_envelope(
     voice_mono: np.ndarray,
     lookahead_ms: float = 18.0,
     atk_ms: float = 22.0,
-    rel_ms: float = 175.0,
+    rel_ms: float = 185.0,
 ) -> np.ndarray:
-    """Smooth look-ahead speech envelope follower (zero pumping, musical breathing)."""
     n = len(voice_mono)
-    hop = 240  # 5 ms hop at 48 kHz
+    hop = 240
     n_frames = (n + hop - 1) // hop
     pad = n_frames * hop - n
     v_pad = np.pad(voice_mono, (0, pad))
@@ -532,10 +599,7 @@ def _compute_sidechain_envelope(
     cur = 0.0
     for i in range(n_frames):
         x = float(rms_frames[i])
-        if x > cur:
-            cur = c_atk * cur + (1.0 - c_atk) * x
-        else:
-            cur = c_rel * cur + (1.0 - c_rel) * x
+        cur = (c_atk * cur + (1.0 - c_atk) * x) if x > cur else (c_rel * cur + (1.0 - c_rel) * x)
         env_f[i] = cur
 
     x_f = np.arange(n_frames, dtype=np.float32) * hop
@@ -545,25 +609,22 @@ def _compute_sidechain_envelope(
 
 def _apply_dynamic_vocal_pocket_eq(bgm: np.ndarray, speech_amt: np.ndarray) -> np.ndarray:
     """
-    Carve a studio vocal pocket across 250 Hz - 3.8 kHz on the BGM bus dynamically when speech
-    is present so Kiro & cast dialogue stays crystal-clear up front while pauses stay rich and full.
+    Carve a crystal-clear studio vocal pocket across 250 Hz - 3.8 kHz on the atmospheric mood bed
+    dynamically whenever speech is active so dialogue sits cleanly up front.
     """
     pocket = np.empty_like(bgm)
     for ch in range(2):
         s = bgm[:, ch]
-        # 3 complementary broad bell cuts spanning 250 Hz .. 3.8 kHz
-        s = _peaking_eq(s, f0=360.0, gain_db=-2.4, q=1.0)     # ~250..550 Hz warmth clarity
-        s = _peaking_eq(s, f0=1550.0, gain_db=-4.5, q=0.80)   # ~800..2600 Hz vocal fundamental/presence
-        s = _peaking_eq(s, f0=3100.0, gain_db=-3.6, q=1.05)   # ~2200..3800 Hz consonant intelligibility
+        s = _peaking_eq(s, f0=360.0, gain_db=-2.6, q=1.0)
+        s = _peaking_eq(s, f0=1550.0, gain_db=-4.8, q=0.80)
+        s = _peaking_eq(s, f0=3100.0, gain_db=-3.8, q=1.05)
         pocket[:, ch] = s
 
-    # Always keep a subtle 20% static pocket + ramp up to 100% pocket when voice is active
-    w = (0.20 + 0.80 * speech_amt).astype(np.float32)[:, None]
+    w = (0.25 + 0.75 * speech_amt).astype(np.float32)[:, None]
     return ((1.0 - w) * bgm + w * pocket).astype(np.float32)
 
 
 def _impact_duck_mask(n_samples: int, events: Sequence[SFXEvent]) -> np.ndarray:
-    """Brief cinematic -3.5 to -5 dB BGM dip right on signature heavy combat/comedy impacts."""
     mask = np.ones(n_samples, dtype=np.float32)
     heavy = {
         "solar_blade_cleave", "swap_lightning_subdrop", "gomita_boing_expand",
@@ -576,7 +637,7 @@ def _impact_duck_mask(n_samples: int, events: Sequence[SFXEvent]) -> np.ndarray:
         i0 = max(0, int(round((ev.time_s - 0.012) * SR)))
         i_dip = min(n_samples, i0 + int(round(0.024 * SR)))
         i_end = min(n_samples, i_dip + int(round(0.24 * SR)))
-        depth = 0.55 if "subdrop" in ev.sfx_name or "boom" in ev.sfx_name else 0.68
+        depth = 0.54 if "subdrop" in ev.sfx_name or "boom" in ev.sfx_name else 0.66
         if i_dip > i0:
             mask[i0:i_dip] = np.minimum(mask[i0:i_dip], np.linspace(1.0, depth, i_dip - i0, dtype=np.float32))
         if i_end > i_dip:
@@ -587,9 +648,7 @@ def _impact_duck_mask(n_samples: int, events: Sequence[SFXEvent]) -> np.ndarray:
 def measure_ebur128(audio_path: str) -> dict:
     p = subprocess.run(
         [FFMPEG_BIN, "-hide_banner", "-nostats", "-i", audio_path, "-af", "ebur128=peak=true", "-f", "null", "-"],
-        capture_output=True,
-        text=True,
-        check=True,
+        capture_output=True, text=True, check=True,
     )
     txt = p.stderr
     m_i = re.search(r"Integrated loudness:\s*\n\s*I:\s*([-\d.]+)\s*LUFS", txt)
@@ -610,30 +669,23 @@ def mix_and_master_real(
     events: Sequence[SFXEvent],
     out_wav: str,
     comedy_stops: Sequence[ComedyStop] = (),
-    voice_gain: float = 0.80,
-    bgm_pause_gain: float = 0.46,
-    bgm_speech_gain: float = 0.19,
+    voice_gain: float = 0.82,
+    bgm_pause_gain: float = 0.42,
+    bgm_speech_gain: float = 0.16,
     sfx_gain: float = 0.56,
     target_lufs: float = -14.5,
     target_tp: float = -1.5,
 ) -> dict:
-    """
-    Combine clean `voice_mono` + vocal-pocket-EQ & sidechain-ducked real BGM + real SFX bus,
-    enforce zero BGM leak inside comedy hard-stops, and master with 2-pass linear EBU R128.
-    """
     n_samples = len(voice_mono)
     assert len(bgm_stereo) == n_samples and len(sfx_stereo) == n_samples
 
-    # 1. Look-ahead speech envelope -> smooth sidechain ducking + dynamic 250 Hz - 3.8 kHz vocal pocket EQ
-    env = _compute_sidechain_envelope(voice_mono, lookahead_ms=18.0, atk_ms=22.0, rel_ms=175.0)
+    env = _compute_sidechain_envelope(voice_mono, lookahead_ms=18.0, atk_ms=22.0, rel_ms=185.0)
     speech_amt = np.clip((env - 0.012) / 0.058, 0.0, 1.0)
     bgm_pocketed = _apply_dynamic_vocal_pocket_eq(bgm_stereo, speech_amt)
 
     duck_gain = (bgm_pause_gain - (bgm_pause_gain - bgm_speech_gain) * speech_amt).astype(np.float32)
     duck_gain *= _impact_duck_mask(n_samples, events)
     bgm_ducked = bgm_pocketed * duck_gain[:, None]
-
-    # Re-enforce exact 0.0 digital silence on BGM bus AFTER EQ & ducking so filter tails never leak!
     bgm_ducked = _apply_comedy_stop_mask(bgm_ducked, comedy_stops)
 
     bgm_stop_max = 0.0
@@ -645,38 +697,32 @@ def mix_and_master_real(
             bgm_stop_max = max(bgm_stop_max, leak)
             assert leak == 0.0, f"BGM leaked inside comedy dead-stop [{cs.t_stop}..{cs.t_resume}]: max={leak}"
 
-    # 2. Stem sum with transparent studio soft-knee headroom before 2-pass linear loudnorm
     v_st = np.stack([voice_mono, voice_mono], axis=1) * voice_gain
     mix = (v_st + bgm_ducked + sfx_stereo * sfx_gain).astype(np.float32)
 
-    # Soft-knee ceiling at 0.78 so 2-pass loudnorm always executes in linear mode with TP <= -1.5 dBFS
     mag = np.abs(mix)
     over = mag > 0.78
     if np.any(over):
         mix = np.where(over, np.sign(mix) * (0.78 + 0.15 * np.tanh((mag - 0.78) / 0.15)), mix).astype(np.float32)
 
-    with tempfile.TemporaryDirectory(prefix="kiro_real_master_") as tmpdir:
+    with tempfile.TemporaryDirectory(prefix="kiro_ambient_master_") as tmpdir:
         raw_path = os.path.join(tmpdir, "mix_raw.wav")
         tmp_norm = os.path.join(tmpdir, "mix_norm.wav")
         write_wav_stereo(raw_path, mix)
 
-        # Pass 1: Measure loudness
         p1 = subprocess.run(
             [
                 FFMPEG_BIN, "-y", "-i", raw_path,
                 "-af", f"loudnorm=I={target_lufs}:TP={target_tp}:LRA=7:print_format=json",
                 "-f", "null", "-",
             ],
-            capture_output=True,
-            text=True,
-            check=True,
+            capture_output=True, text=True, check=True,
         )
         m = re.search(r"\{[^{}]*\"input_i\"[^{}]*\}", p1.stderr, re.S)
         if not m:
             raise RuntimeError(f"Failed parsing FFmpeg loudnorm Pass 1 JSON:\n{p1.stderr[-600:]}")
         st = json.loads(m.group(0))
 
-        # Pass 2: Linear EBU R128 mastering + true-peak guard
         af = (
             f"loudnorm=I={target_lufs}:TP={target_tp}:LRA=7:linear=true"
             f":measured_I={st['input_i']}:measured_TP={st['input_tp']}"
@@ -684,18 +730,10 @@ def mix_and_master_real(
             f":offset={st['target_offset']}"
         )
         subprocess.run(
-            [
-                FFMPEG_BIN, "-y", "-i", raw_path,
-                "-af", af,
-                "-ar", str(SR), "-ac", "2", "-c:a", "pcm_s16le",
-                tmp_norm,
-            ],
-            check=True,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
+            [FFMPEG_BIN, "-y", "-i", raw_path, "-af", af, "-ar", str(SR), "-ac", "2", "-c:a", "pcm_s16le", tmp_norm],
+            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
         )
 
-        # Exact sample count matching `voice_master.wav`
         mastered = read_wav_stereo(tmp_norm)
         if len(mastered) > n_samples:
             mastered = mastered[:n_samples]
@@ -704,11 +742,9 @@ def mix_and_master_real(
         write_wav_stereo(out_wav, mastered)
 
     stats = measure_ebur128(out_wav)
-    # If linear loudnorm true peak edged slightly above target_tp (e.g. -1.4 dBFS), apply gentle exact gain trim
     if stats["Peak"] is not None and stats["Peak"] > target_tp:
         trim_db = (target_tp - 0.1) - stats["Peak"]
-        m_wav = read_wav_stereo(out_wav) * _db_to_lin(trim_db)
-        write_wav_stereo(out_wav, m_wav)
+        write_wav_stereo(out_wav, read_wav_stereo(out_wav) * _db_to_lin(trim_db))
         stats = measure_ebur128(out_wav)
 
     stats["samples"] = n_samples
@@ -717,9 +753,6 @@ def mix_and_master_real(
     return stats
 
 
-# ===========================================================================
-# HIGH-LEVEL EPISODE MIXER (FROM `voice_master.wav` + `alignment.json`)
-# ===========================================================================
 def mix_episode_real_audio(
     voice_master_wav: str,
     alignment_json: str,
@@ -731,7 +764,6 @@ def mix_episode_real_audio(
     out_cue_sheet_json: Optional[str] = None,
     out_credits_txt: Optional[str] = None,
 ) -> dict:
-    """General-purpose entry point for mixing any 1-30 min Kiro Blox episode with real audio."""
     voice_mono = read_wav_mono(voice_master_wav)
     n_samples = len(voice_mono)
     catalog = AudioLibraryCatalog(MANIFEST_PATH, license_mode=license_mode)
@@ -756,7 +788,7 @@ def mix_episode_real_audio(
     if out_cue_sheet_json:
         os.makedirs(os.path.dirname(os.path.abspath(out_cue_sheet_json)), exist_ok=True)
         payload = {
-            "mixer": "audio_library/studio_mixer.py",
+            "mixer": "audio_library/studio_mixer.py (V10 Ambient Mood-Bed)",
             "license_mode": license_mode,
             "sample_rate": SR,
             "duration_s": stats["duration_s"],
@@ -774,7 +806,7 @@ def mix_episode_real_audio(
 
 
 # ===========================================================================
-# DEMO V9 REAL-AUDIO MIX BUILDER (USES READ-ONLY V8 VOICE + ALIGNMENT)
+# DEMO V10 ATMOSPHERIC MOOD-BED MIX BUILDER (ALL 6 NEW CATEGORIES)
 # ===========================================================================
 def _find_word_start(words: List[dict], line_id: str, needle: str, fallback: float) -> float:
     n_low = needle.lower()
@@ -784,18 +816,19 @@ def _find_word_start(words: List[dict], line_id: str, needle: str, fallback: flo
     return fallback
 
 
-def build_demo_v9_real_audio(license_mode: str = "all") -> dict:
+def build_demo_v10_ambient_audio(prefer_cc0_only: bool = False) -> dict:
     """
-    Generate `demo_1min_v2/v6/mix_final_v9_real_audio.wav` using 100% real BGM & SFX from `audio_library/`
-    on top of READ-ONLY `demo_1min_v2/audio/voice_master.wav` & `alignment.json`.
-    Leaves `mix_final_v6.wav` and all V8 files completely untouched!
+    Generate `demo_1min_v2/v6/mix_final_v10_ambient.wav` showcasing ALL 6 new atmospheric mood-bed
+    categories (Vertex AI Lyria originals by default, or non-mainstream CC0 indie beds with --cc0-bgm)
+    over READ-ONLY `demo_1min_v2/audio/voice_master.wav` & `alignment.json`.
+    Leaves `mix_final_v6.wav`, `mix_final_v9_real_audio.wav`, and V2..V9 MP4s completely untouched!
     """
     t0 = time.time()
     voice_path = os.path.join(DEMO_V2_ROOT, "audio", "voice_master.wav")
     align_path = os.path.join(DEMO_V2_ROOT, "audio", "alignment.json")
-    out_wav = os.path.join(DEMO_V6_DIR, "mix_final_v9_real_audio.wav")
-    out_sheet = os.path.join(DEMO_V6_DIR, "sfx_cue_sheet_v9_real_audio.json")
-    out_credits = os.path.join(DEMO_V6_DIR, "credits_v9_youtube.txt")
+    out_wav = os.path.join(DEMO_V6_DIR, "mix_final_v10_ambient.wav")
+    out_sheet = os.path.join(DEMO_V6_DIR, "sfx_cue_sheet_v10_ambient.json")
+    out_credits = os.path.join(DEMO_V6_DIR, "credits_v10_youtube.txt")
 
     with open(align_path, "r", encoding="utf-8") as f:
         align = json.load(f)
@@ -823,55 +856,58 @@ def build_demo_v9_real_audio(license_mode: str = "all") -> dict:
     b11_s, _, _ = blk("B011")
     b12_s, _, _ = blk("B012")
 
-    # Exact Patch 2.0 Comedy Music-Stop timestamps matching B010 visual freeze (p=0.48) & B011 slam-in!
     t_stop = round(b10_s + (b10_e - b10_s) * 0.48, 4)
     t_resume = round(_find_word_start(words, "B011", "con", 70.5570), 4)
 
-    # Multi-act real BGM segments with musical equal-power crossfades across scene changes!
-    # Offsets are tuned so each song opens right on an energetic musical phrase (zero sleepy intros!).
+    # All 6 atmospheric mood-bed acts (zero Kevin MacLeod / zero circus / zero shrill MIDI!)
     bgm_segments = [
         BGMSegment(
-            t_start=0.0, t_end=b3_s + 0.18,
-            track_or_category="cc0_battle_theme_tension" if license_mode == "cc0_only" else "km_sneaky_snitch",
-            gain_db=0.0, offset_s=0.0, fade_in_s=0.18, fade_out_s=0.55,
-            label="Act 1: Coliseo Celestial Hook & Dante Boast (B001-B002)",
+            t_start=0.0, t_end=b3_s + 0.30,
+            track_or_category="cc0_dark_mystery_pulse" if prefer_cc0_only else "lyria_dark_tension_pulse",
+            gain_db=0.4, offset_s=2.0, fade_in_s=0.22, fade_out_s=0.70,
+            label="Act 1: Coliseo Celestial Dark Tension Pulse (B001-B002)",
         ),
         BGMSegment(
-            t_start=b3_s - 0.28, t_end=b4_s + 0.18,
-            track_or_category="cc0_acoustic_comedy" if license_mode == "cc0_only" else "km_monkeys_spinning_monkeys",
-            gain_db=-0.5, offset_s=0.0, fade_in_s=0.55, fade_out_s=0.55,
-            label="Act 2: Guild Hall Rank F Comedic Humiliation (B003)",
+            t_start=b3_s - 0.35, t_end=b4_s + 0.30,
+            track_or_category="cc0_first_light_ambient_piano" if prefer_cc0_only else "lyria_intimate_reverb_piano",
+            gain_db=0.2, offset_s=1.0, fade_in_s=0.70, fade_out_s=0.70,
+            label="Act 2: Guild Hall Rank F Intimate Reverb Piano (B003)",
         ),
         BGMSegment(
-            t_start=b4_s - 0.28, t_end=b6_s + 0.18,
-            track_or_category="cc0_chill_lofi_cafe" if license_mode == "cc0_only" else "km_jazz_brunch",
-            gain_db=-0.5, offset_s=1.2, fade_in_s=0.55, fade_out_s=0.55,
-            label="Act 3: Harbor Cafe Secret 150g Gomita Plan (B004-B005)",
+            t_start=b4_s - 0.35, t_end=b5_s + 0.35,
+            track_or_category="cc0_dusty_cup_of_tea_lofi" if prefer_cc0_only else "lyria_dusty_nocturnal_lofi",
+            gain_db=-0.2, offset_s=3.5, fade_in_s=0.65, fade_out_s=0.70,
+            label="Act 3a: Harbor Cafe Dusty Nocturnal Lo-Fi (B004)",
         ),
         BGMSegment(
-            t_start=b6_s - 0.28, t_end=b9_s + 0.18,
-            track_or_category="cc0_symphonic_boss_battle" if license_mode == "cc0_only" else "km_volatile_reaction",
-            gain_db=0.6, offset_s=6.0 if license_mode != "cc0_only" else 2.0, fade_in_s=0.50, fade_out_s=0.55,
-            label="Act 4: Coliseo Final Climax Swap & Ring-Out (B006-B008)",
+            t_start=b5_s - 0.35, t_end=b6_s + 0.30,
+            track_or_category="cc0_modern_puzzle_intrigue" if prefer_cc0_only else "lyria_indie_rhodes_intrigue",
+            gain_db=0.0, offset_s=2.5, fade_in_s=0.70, fade_out_s=0.65,
+            label="Act 3b: Beto's 150g Gomita Indie Rhodes Intrigue (B005)",
         ),
         BGMSegment(
-            t_start=b9_s - 0.28, t_end=t_stop + 0.04,
-            track_or_category="cc0_heroic_victory_theme" if license_mode == "cc0_only" else "km_carefree_outro",
-            gain_db=0.5, offset_s=0.4, fade_in_s=0.50, fade_out_s=0.02,
-            label="Act 5: Coliseo Victory -> Interrupted by Patch 2.0 (B009-B010a)",
+            t_start=b6_s - 0.30, t_end=b9_s + 0.30,
+            track_or_category="cc0_hybrid_electronic_breakbeat" if prefer_cc0_only else "lyria_dark_cinematic_breakbeat",
+            gain_db=0.9, offset_s=4.0, fade_in_s=0.55, fade_out_s=0.65,
+            label="Act 4: Coliseo Climax Dark Hybrid Breakbeat (B006-B008)",
         ),
-        # 65.1840s .. 70.5570s = 100% DEAD SILENT COMEDY STOP!
+        BGMSegment(
+            t_start=b9_s - 0.30, t_end=t_stop + 0.04,
+            track_or_category="cc0_atmospheric_lofi_shinsei" if prefer_cc0_only else "lyria_future_chill_outro",
+            gain_db=0.6, offset_s=2.0, fade_in_s=0.55, fade_out_s=0.02,
+            label="Act 5: Coliseo Victory Future-Chill -> Patch 2.0 Hard Cut (B009-B010a)",
+        ),
+        # 65.1840s .. 70.5570s = 100.000% DEAD SILENT COMEDY STOP!
         BGMSegment(
             t_start=t_resume - 0.008, t_end=dur_s,
-            track_or_category="cc0_heroic_victory_theme" if license_mode == "cc0_only" else "km_carefree_outro",
-            gain_db=0.6, offset_s=14.2 if license_mode != "cc0_only" else 12.0, fade_in_s=0.012, fade_out_s=0.42,
-            label="Act 6: Cheeky Slam-In & YouTuber CTA Outro (B011b-B012)",
+            track_or_category="cc0_atmospheric_lofi_shinsei" if prefer_cc0_only else "lyria_future_chill_outro",
+            gain_db=0.8, offset_s=18.5, fade_in_s=0.012, fade_out_s=0.45,
+            label="Act 6: Future-Chill Groove Slam-In & Creator CTA (B011b-B012)",
         ),
     ]
 
     comedy_stops = [ComedyStop(t_stop=t_stop, t_resume=t_resume, stop_ramp_ms=16.0, resume_ramp_ms=8.0)]
 
-    # Exact word-anchored timestamps for Demo V9 real SFX cue sheet (enhanced Baam-style reactions!)
     t_b1_dante = _find_word_start(words, "B001", "dante", 2.86)
     t_b1_espada = _find_word_start(words, "B001", "espada", 4.30)
     t_b1_rango = _find_word_start(words, "B001", "rango", 6.84)
@@ -910,7 +946,7 @@ def build_demo_v9_real_audio(license_mode: str = "all") -> dict:
 
     events = [
         # --- B001: Coliseo Celestial Hook ---
-        SFXEvent(b1_s,               "crowd_murmur_arena",     -14.5,  0.00, 1.00),
+        SFXEvent(b1_s,               "crowd_murmur_arena",     -15.0,  0.00, 1.00),
         SFXEvent(b1_s,               "ui_pop_clean",           -10.0, -0.25, 1.00),
         SFXEvent(b1_s + 0.10,        "cloth_rustle_01",        -11.0, -0.22, 1.02),
         SFXEvent(t_b1_dante,         "whoosh_whip_pan",         -8.5,  0.24, 0.96),
@@ -920,16 +956,16 @@ def build_demo_v9_real_audio(license_mode: str = "all") -> dict:
 
         # --- B002: Dante Boast & Diagonal Solar Cleave ---
         SFXEvent(b2_s + 0.02,        "step_stone_01",          -10.5,  0.34, 0.94),
-        SFXEvent(t_b2_cleave,        "solar_blade_cleave",      -2.8,  0.18, 1.00),
+        SFXEvent(t_b2_cleave,        "solar_blade_cleave",      -2.6,  0.18, 1.00),
         SFXEvent(t_b2_armadura,      "cape_swoosh_flap",       -10.0,  0.30, 0.92),
         SFXEvent(t_b2_basura,        "whoosh_fast_02",         -10.5, -0.22, 1.04),
 
-        # --- B003: Guild Hall Flashback & Rank F Fail ---
+        # --- B003: Guild Hall Flashback & Rank F ---
         SFXEvent(b3_s - 0.08,        "whoosh_heavy_01",         -7.0,  0.00, 0.98),
         SFXEvent(b3_s + 0.06,        "ui_pop_clean",           -10.0, -0.28, 1.00),
         SFXEvent(b3_s + 0.72,        "step_stone_02",          -10.5, -0.20, 1.00),
         SFXEvent(t_b3_wheel,         "wheel_tick_stop",         -3.2,  0.00, 1.00),
-        SFXEvent(t_b3_wheel + 1.48,  "sad_trombone_fail",       -9.5,  0.12, 1.02),
+        SFXEvent(t_b3_wheel + 1.50,  "comedy_sub_boom",        -10.0,  0.00, 0.92),
         SFXEvent(t_b3_wheel + 1.52,  "ui_roblox_click",         -9.5,  0.30, 0.90),
         SFXEvent(t_b3_kneel,         "heavy_body_impact",       -9.5, -0.16, 0.88),
         SFXEvent(t_b3_kneel + 0.04,  "cloth_rustle_02",         -9.5, -0.16, 0.95),
@@ -958,9 +994,9 @@ def build_demo_v9_real_audio(license_mode: str = "all") -> dict:
         SFXEvent(t_b6_cristal,       "anime_shine",             -6.5,  0.22, 1.04),
 
         # --- B007: Kiro Swap Snap Impact Frame! ---
-        SFXEvent(b7_s - 0.12,        "suspense_riser",          -8.5,  0.00, 1.05),
+        SFXEvent(b7_s - 0.12,        "suspense_riser",          -8.0,  0.00, 1.05),
         SFXEvent(b7_s + 0.04,        "energy_charge_up",       -10.5, -0.18, 1.15),
-        SFXEvent(t_b7_zap,           "swap_lightning_subdrop",  -1.5,  0.00, 1.00),
+        SFXEvent(t_b7_zap,           "swap_lightning_subdrop",  -1.4,  0.00, 1.00),
         SFXEvent(t_b7_intercambio,   "camera_shutter",          -8.0,  0.00, 1.02),
 
         # --- B008: Dante Gomita Slam + Sky Launch! ---
@@ -976,16 +1012,16 @@ def build_demo_v9_real_audio(license_mode: str = "all") -> dict:
         # --- B010: Guild Hall Trophy -> PATCH 2.0 COMEDY HARD MUSIC-STOP! ---
         SFXEvent(b10_s - 0.08,       "whoosh_fast_02",          -7.5,  0.00, 1.00),
         SFXEvent(b10_s + 0.08,       "step_stone_02",          -10.0,  0.00, 1.02),
-        SFXEvent(t_stop,             "record_scratch_01",       -4.2,  0.00, 1.00),
-        SFXEvent(t_stop + 0.06,      "comedy_sub_boom",         -6.5,  0.00, 1.00),
+        SFXEvent(t_stop,             "record_scratch_01",       -4.0,  0.00, 1.00),
+        SFXEvent(t_stop + 0.06,      "comedy_sub_boom",         -6.2,  0.00, 1.00),
         SFXEvent(t_b10_parche,       "ui_admin_alert",          -5.5,  0.00, 1.00),
 
-        # --- B011: Deadpan Silence -> Cheeky Outro Slam-In! ---
+        # --- B011: Deadpan Silence -> Future-Chill Slam-In! ---
         SFXEvent(b11_s + 0.04,       "cloth_rustle_02",        -11.0,  0.00, 0.94),
         SFXEvent(t_resume,           "whoosh_whip_pan",         -9.0,  0.08, 1.12),
         SFXEvent(t_b11_clip,         "cartoon_bonk",            -7.5,  0.16, 1.08),
 
-        # --- B012: YouTuber Host Outro & CTA ---
+        # --- B012: Host Outro & CTA ---
         SFXEvent(b12_s + 0.04,       "whoosh_fast_01",         -10.0,  0.00, 1.08),
         SFXEvent(t_b12_sub,          "eureka_ding",             -7.2,  0.00, 1.12),
         SFXEvent(t_b12_sub + 0.03,   "ui_roblox_click",         -7.5,  0.00, 1.10),
@@ -1000,39 +1036,35 @@ def build_demo_v9_real_audio(license_mode: str = "all") -> dict:
         bgm_segments=bgm_segments,
         sfx_events=events,
         comedy_stops=comedy_stops,
-        license_mode=license_mode,
+        license_mode="all",
         out_cue_sheet_json=out_sheet,
         out_credits_txt=out_credits,
     )
     st = res["stats"]
     print(
-        f"[Studio Mixer V9] DONE in {time.time() - t0:.2f}s! Output: {out_wav}\n"
-        f"  License mode: {license_mode} | BGM acts: {len(res['bgm_meta'])} | SFX cues: {res['sfx_count']}\n"
+        f"[Studio Mixer V10 Ambient] DONE in {time.time() - t0:.2f}s! Output: {out_wav}\n"
+        f"  Palette: {'CC0 Indie/Ambient' if prefer_cc0_only else 'Original Vertex AI Lyria Mood Beds'} | "
+        f"BGM acts: {len(res['bgm_meta'])} | SFX cues: {res['sfx_count']}\n"
         f"  Duration: {st['duration_s']:.4f}s ({st['samples']} samples @ {SR} Hz stereo)\n"
         f"  EBU R128: I={st['I']} LUFS | LRA={st['LRA']} LU | True Peak={st['Peak']} dBFS\n"
         f"  Comedy Music-Stop ({t_stop:.4f}s -> {t_resume:.4f}s) BGM floor check: max_abs={st['bgm_stop_max_abs']:.6f}\n"
         f"  Cue sheet: {out_sheet}\n"
-        f"  YouTube credits: {out_credits}",
+        f"  License note: {out_credits}",
         flush=True,
     )
     return res
 
 
 def _parse_cli(argv: Optional[List[str]] = None) -> argparse.Namespace:
-    p = argparse.ArgumentParser(description="Kiro Blox Studio Mixer (Real Audio Library BGM/SFX + EBU R128).")
-    p.add_argument("--demo-v9", action="store_true", help="Build demo_1min_v2/v6/mix_final_v9_real_audio.wav.")
-    p.add_argument(
-        "--license-mode",
-        choices=("all", "cc0_only"),
-        default="all",
-        help="BGM license pool: 'all' (CC0 + Kevin MacLeod CC-BY-4.0 with credits) or 'cc0_only' (zero attribution).",
-    )
+    p = argparse.ArgumentParser(description="Kiro Blox Studio Mixer V10 (Atmospheric Mood-Beds + Real SFX + EBU R128).")
+    p.add_argument("--demo-v10", action="store_true", help="Build demo_1min_v2/v6/mix_final_v10_ambient.wav.")
+    p.add_argument("--cc0-bgm", action="store_true", help="Use curated CC0 ambient tracks instead of Lyria originals.")
     return p.parse_args(argv)
 
 
 if __name__ == "__main__":
     args = _parse_cli()
-    if args.demo_v9:
-        build_demo_v9_real_audio(license_mode=args.license_mode)
+    if args.demo_v10:
+        build_demo_v10_ambient_audio(prefer_cc0_only=args.cc0_bgm)
     else:
-        print("Usage: python -u audio_library/studio_mixer.py --demo-v9 [--license-mode all|cc0_only]")
+        print("Usage: python -u audio_library/studio_mixer.py --demo-v10 [--cc0-bgm]")

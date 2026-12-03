@@ -1,0 +1,13 @@
+========================================================================
+ESTADO DE LICENCIAS Y CRÉDITOS YOUTUBE (PISTAS USADAS EN ESTA MEZCLA)
+========================================================================
+
+100 % MONETIZABLE SIN ATRIBUCIÓN OBLIGATORIA NI CONTENT ID:
+- Camas musicales originales Kiro Blox (Vertex AI Lyria): 6 pistas.
+    * [ambient_tension] lyria_dark_tension_pulse (bgm/ambient_tension/lyria_dark_tension_pulse.wav)
+    * [ambient_melancholy] lyria_intimate_reverb_piano (bgm/ambient_melancholy/lyria_intimate_reverb_piano.wav)
+    * [ambient_lofi_cozy] lyria_dusty_nocturnal_lofi (bgm/ambient_lofi_cozy/lyria_dusty_nocturnal_lofi.wav)
+    * [ambient_intrigue] lyria_indie_rhodes_intrigue (bgm/ambient_intrigue/lyria_indie_rhodes_intrigue.wav)
+    * [climax_hybrid] lyria_dark_cinematic_breakbeat (bgm/climax_hybrid/lyria_dark_cinematic_breakbeat.wav)
+    * [outro_chill_groove] lyria_future_chill_outro (bgm/outro_chill_groove/lyria_future_chill_outro.wav)
+- Pistas y efectos CC0 1.0 Public Domain usados: 42 archivos.
