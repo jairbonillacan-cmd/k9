@@ -1,0 +1,552 @@
+{
+  "schema_version": "1.0",
+  "sources": [
+    "https://rolimons.com/roblox-catalog",
+    "https://www.roblox.com/catalog"
+  ],
+  "total_items": 32,
+  "items": [
+    {
+      "asset_id": 94269665968408,
+      "name": "Classic Fedora",
+      "category": "Hat",
+      "character_usage": [
+        "kiro"
+      ],
+      "creator": "dont miss this ugc",
+      "rolimons_url": "https://www.rolimons.com/item/94269665968408",
+      "roblox_url": "https://www.roblox.com/catalog/94269665968408",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-2df0dc159ba1a1444265454936847c72/420/420/Hat/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/94269665968408.png",
+      "local_mesh": "demo_1min_v2/built_in:fedora+fedora_band",
+      "status": "mesh_ready_offline"
+    },
+    {
+      "asset_id": 110736533649681,
+      "name": "Red Classic Roblox Scarf",
+      "category": "NeckAccessory",
+      "character_usage": [
+        "kiro"
+      ],
+      "creator": "Classic Limiteds",
+      "rolimons_url": "https://www.rolimons.com/item/110736533649681",
+      "roblox_url": "https://www.roblox.com/catalog/110736533649681",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-6d1453975d9659758e7c2479503113de/420/420/NeckAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/110736533649681.png",
+      "local_mesh": "demo_1min_v2/built_in:red_scarf",
+      "status": "mesh_ready_offline"
+    },
+    {
+      "asset_id": 81388577239570,
+      "name": "Black suit with black shirt",
+      "category": "Clothing/SuitTop",
+      "character_usage": [
+        "kiro"
+      ],
+      "creator": "CG Noob",
+      "rolimons_url": "https://www.rolimons.com/item/81388577239570",
+      "roblox_url": "https://www.roblox.com/catalog/81388577239570",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-f5fb0428cbecdcbe4d33ead65c3c3e49/420/420/ShirtAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/81388577239570.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export"
+    },
+    {
+      "asset_id": 94026718274657,
+      "name": "Black Pleated tailored suit pants",
+      "category": "Clothing/SuitPants",
+      "character_usage": [
+        "kiro"
+      ],
+      "creator": "Blue infinity studios",
+      "rolimons_url": "https://www.rolimons.com/item/94026718274657",
+      "roblox_url": "https://www.roblox.com/catalog/94026718274657",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-b170fbf583a7223129c583cf99c9e5a7/420/420/PantsAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/94026718274657.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export"
+    },
+    {
+      "asset_id": 95582615129040,
+      "name": "Wavy Black Long Hair W Bangs",
+      "category": "HairAccessory",
+      "character_usage": [
+        "mia"
+      ],
+      "creator": "Butterfly Affects",
+      "rolimons_url": "https://www.rolimons.com/item/95582615129040",
+      "roblox_url": "https://www.roblox.com/catalog/95582615129040",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-7b0e48f50dbd7f3c0ce777b835b9f818/420/420/HairAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/95582615129040.png",
+      "local_mesh": "assets_roblox_catalog/meshes/cat_95582615129040_mia_wavy_hair.obj",
+      "status": "mesh_ready_offline"
+    },
+    {
+      "asset_id": 103775102214248,
+      "name": "Spiked Star Headphones [Black]",
+      "category": "Hat",
+      "character_usage": [
+        "mia"
+      ],
+      "creator": "Chinatown dumpster",
+      "rolimons_url": "https://www.rolimons.com/item/103775102214248",
+      "roblox_url": "https://www.roblox.com/catalog/103775102214248",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-345ac42b3dab55a2b0b3a04ec8e59476/420/420/Hat/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/103775102214248.png",
+      "local_mesh": "assets_roblox_catalog/meshes/cat_103775102214248_spiked_star_headphones.obj",
+      "status": "layered_ugc_split_rig_ready_offline"
+    },
+    {
+      "asset_id": 16100575937,
+      "name": "School Blazer Jacket Black",
+      "category": "Clothing/Jacket",
+      "character_usage": [
+        "mia"
+      ],
+      "creator": "Roblox Catalog",
+      "rolimons_url": "https://www.rolimons.com/item/16100575937",
+      "roblox_url": "https://www.roblox.com/catalog/16100575937",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-5fd85320cca3dd26df3e593e66569bab/420/420/JacketAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/16100575937.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export"
+    },
+    {
+      "asset_id": 86492323695005,
+      "name": "R6 1.0 Girl Black High Waist Pleated Skirt",
+      "category": "Waist/Skirt",
+      "character_usage": [
+        "mia"
+      ],
+      "creator": "Orca 1.0 UGC Official",
+      "rolimons_url": "https://www.rolimons.com/item/86492323695005",
+      "roblox_url": "https://www.roblox.com/catalog/86492323695005",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-a00f851786e4c39a4dca543459a376d4/420/420/FrontAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/86492323695005.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export"
+    },
+    {
+      "asset_id": 18778185050,
+      "name": "Cute Blush Anime Face",
+      "category": "FaceAccessory",
+      "character_usage": [
+        "mia"
+      ],
+      "creator": "Strawberry addicted UGC",
+      "rolimons_url": "https://www.rolimons.com/item/18778185050",
+      "roblox_url": "https://www.roblox.com/catalog/18778185050",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-2ab6b292ba531d5995f83c97c4a532a4/420/420/FaceAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/18778185050.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export"
+    },
+    {
+      "asset_id": 123111688858933,
+      "name": "kawaii school randoseru backpack in black white",
+      "category": "BackAccessory",
+      "character_usage": [
+        "mia"
+      ],
+      "creator": "my lullaby",
+      "rolimons_url": "https://www.rolimons.com/item/123111688858933",
+      "roblox_url": "https://www.roblox.com/catalog/123111688858933",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-60a30883eb1f9ffcbf782cef39f61491/420/420/BackAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/123111688858933.png",
+      "local_mesh": "assets_roblox_catalog/meshes/cat_123111688858933_randoseru_bag.obj",
+      "status": "mesh_ready_offline"
+    },
+    {
+      "asset_id": 18142979329,
+      "name": "Blue Spiky Hair",
+      "category": "HairAccessory",
+      "character_usage": [
+        "dante"
+      ],
+      "creator": "PartyPop",
+      "rolimons_url": "https://www.rolimons.com/item/18142979329",
+      "roblox_url": "https://www.roblox.com/catalog/18142979329",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-5df386c9002e5aa9e044b135b9dff78c/420/420/HairAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/18142979329.png",
+      "local_mesh": "assets_roblox_catalog/meshes/cat_18142979329_dante_blue_spiky_hair.obj",
+      "status": "mesh_ready_offline"
+    },
+    {
+      "asset_id": 120841221828488,
+      "name": "silver cuban chain",
+      "category": "NeckAccessory",
+      "character_usage": [
+        "dante"
+      ],
+      "creator": "ung.",
+      "rolimons_url": "https://www.rolimons.com/item/120841221828488",
+      "roblox_url": "https://www.roblox.com/catalog/120841221828488",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-2c3ab68916483f193863b910d3ca3c9d/420/420/NeckAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/120841221828488.png",
+      "local_mesh": "assets_roblox_catalog/meshes/cat_120841221828488_silver_cuban_chain.obj",
+      "status": "mesh_ready_offline"
+    },
+    {
+      "asset_id": 110663766501572,
+      "name": "Y2K Oversized Open Hoodie (Black N Red)",
+      "category": "Clothing/Hoodie",
+      "character_usage": [
+        "dante"
+      ],
+      "creator": "CSTAR!",
+      "rolimons_url": "https://www.rolimons.com/item/110663766501572",
+      "roblox_url": "https://www.roblox.com/catalog/110663766501572",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-ec32b74390f3c3d4259fab0222105088/420/420/JacketAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/110663766501572.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export"
+    },
+    {
+      "asset_id": 85127345129414,
+      "name": "Wolfcut Messy Short Hair (Brown)",
+      "category": "HairAccessory",
+      "character_usage": [
+        "mama"
+      ],
+      "creator": "loveanwgel",
+      "rolimons_url": "https://www.rolimons.com/item/85127345129414",
+      "roblox_url": "https://www.roblox.com/catalog/85127345129414",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-6c51e7b036ad2fd3b1bf3afdb5ca990b/420/420/HairAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/85127345129414.png",
+      "local_mesh": "assets_roblox_catalog/meshes/cat_85127345129414_mama_wolfcut_hair.obj",
+      "status": "mesh_ready_offline"
+    },
+    {
+      "asset_id": 87514376857332,
+      "name": "Colorful Cutesy Beads Necklace",
+      "category": "NeckAccessory",
+      "character_usage": [
+        "mama"
+      ],
+      "creator": "StyledDolls",
+      "rolimons_url": "https://www.rolimons.com/item/87514376857332",
+      "roblox_url": "https://www.roblox.com/catalog/87514376857332",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-d5ce73f36544b4c988496c731cfe6ffd/420/420/NeckAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/87514376857332.png",
+      "local_mesh": "assets_roblox_catalog/meshes/cat_87514376857332_colorful_beads_necklace.obj",
+      "status": "mesh_ready_offline"
+    },
+    {
+      "asset_id": 10246299716,
+      "name": "Lilac Sweater",
+      "category": "ClassicShirt",
+      "character_usage": [
+        "mama"
+      ],
+      "creator": "Xhrissy's CLoset",
+      "rolimons_url": "https://www.rolimons.com/item/10246299716",
+      "roblox_url": "https://www.roblox.com/catalog/10246299716",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-9ad2d71acfbbd7aec931029c781d1a11/420/420/Shirt/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/10246299716.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export"
+    },
+    {
+      "asset_id": 7855160231,
+      "name": "Spiky White Anime Hair",
+      "category": "HairAccessory",
+      "character_usage": [
+        "rocco"
+      ],
+      "creator": "ICENODE",
+      "rolimons_url": "https://www.rolimons.com/item/7855160231",
+      "roblox_url": "https://www.roblox.com/catalog/7855160231",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-ce3fe15e7205051147f24330ef621f66/420/420/HairAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/7855160231.png",
+      "local_mesh": "demo_1min_v2/v6/meshes_obj/v6_hair_rocco.obj",
+      "status": "mesh_ready_offline"
+    },
+    {
+      "asset_id": 111985120463289,
+      "name": "Round Glasses",
+      "category": "FaceAccessory",
+      "character_usage": [
+        "rocco"
+      ],
+      "creator": "M|V",
+      "rolimons_url": "https://www.rolimons.com/item/111985120463289",
+      "roblox_url": "https://www.roblox.com/catalog/111985120463289",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-6288fb4e15c8b558b18592cacb24068e/420/420/FaceAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/111985120463289.png",
+      "local_mesh": "assets_roblox_catalog/meshes/cat_111985120463289_round_glasses.obj",
+      "status": "mesh_ready_offline"
+    },
+    {
+      "asset_id": 131393381149939,
+      "name": "Old man Grey mustache",
+      "category": "FaceAccessory",
+      "character_usage": [
+        "rocco"
+      ],
+      "creator": "Tim's other workshop",
+      "rolimons_url": "https://www.rolimons.com/item/131393381149939",
+      "roblox_url": "https://www.roblox.com/catalog/131393381149939",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-83c1465599efb9d842cdfefb5d84cfc9/420/420/FaceAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/131393381149939.png",
+      "local_mesh": "demo_1min_v2/v6/meshes_obj/v6_mustache_rocco.obj",
+      "status": "mesh_ready_offline"
+    },
+    {
+      "asset_id": 121583115242994,
+      "name": "Brown Suit Vest w/ Tie 1.0",
+      "category": "Front/Clothing",
+      "character_usage": [
+        "rocco"
+      ],
+      "creator": "Fijis UGC",
+      "rolimons_url": "https://www.rolimons.com/item/121583115242994",
+      "roblox_url": "https://www.roblox.com/catalog/121583115242994",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-cc1d61d7d0f5b512fd5f44088cd93bb9/420/420/FrontAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/121583115242994.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export"
+    },
+    {
+      "asset_id": 14692064695,
+      "name": "Grey Suit Pants",
+      "category": "ClassicPants",
+      "character_usage": [
+        "rocco"
+      ],
+      "creator": "Erdeblox Smart",
+      "rolimons_url": "https://www.rolimons.com/item/14692064695",
+      "roblox_url": "https://www.roblox.com/catalog/14692064695",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-be1c57b26543c534a57cc6c5a10f7848/420/420/Pants/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/14692064695.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export"
+    },
+    {
+      "asset_id": 113320278187007,
+      "name": "moe princess long wavy hair brown",
+      "category": "HairAccessory",
+      "trending_female_library": true,
+      "character_usage": [
+        "crush",
+        "classmate_girl"
+      ],
+      "creator": "Roblox Catalog UGC",
+      "rolimons_url": "https://www.rolimons.com/item/113320278187007",
+      "roblox_url": "https://www.roblox.com/es/catalog/113320278187007/moe-princess-long-wavy-hair-brown",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-82ba6270170458e00336e13e52d86956/420/420/HairAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/113320278187007.png",
+      "assetdelivery_public_http": "401_auth_required",
+      "local_mesh": "assets_roblox_catalog/meshes/cat_80925007114760_moe_princess_black.obj",
+      "status": "layered_ugc_split_rig_ready_offline"
+    },
+    {
+      "asset_id": 92665221022756,
+      "name": "Voluminous Layered Blowout Brown",
+      "category": "HairAccessory",
+      "trending_female_library": true,
+      "character_usage": [
+        "mama",
+        "teacher"
+      ],
+      "creator": "Roblox Catalog UGC",
+      "rolimons_url": "https://www.rolimons.com/item/92665221022756",
+      "roblox_url": "https://www.roblox.com/es/catalog/92665221022756/Voluminous-Layered-Blowout-Brown",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-7950d61eaf8277086d3a64aa48a4532a/420/420/HairAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/92665221022756.png",
+      "assetdelivery_public_http": "401_auth_required",
+      "local_mesh": "assets_roblox_catalog/meshes/cat_92665221022756_blowout_brown.obj",
+      "status": "layered_ugc_split_rig_ready_offline"
+    },
+    {
+      "asset_id": 106930030080665,
+      "name": "Curly Wet Salon Hair Doll Blonde",
+      "category": "HairAccessory",
+      "trending_female_library": true,
+      "character_usage": [
+        "classmate_girl_1",
+        "popular",
+        "karen"
+      ],
+      "creator": "Roblox Catalog UGC",
+      "rolimons_url": "https://www.rolimons.com/item/106930030080665",
+      "roblox_url": "https://www.roblox.com/es/catalog/106930030080665/Curly-Wet-Salon-Hair-Doll-Blonde",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-ad694a9b22fcca8caa6c570cb6c47195/420/420/HairAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/106930030080665.png",
+      "assetdelivery_public_http": "401_auth_required",
+      "local_mesh": "assets_roblox_catalog/meshes/cat_106930030080665_curly_doll_blonde.obj",
+      "status": "layered_ugc_split_rig_ready_offline"
+    },
+    {
+      "asset_id": 75899827898381,
+      "name": "Baddie Long Wavy Hair Brown w/ Highlights",
+      "category": "HairAccessory",
+      "trending_female_library": true,
+      "character_usage": [
+        "classmate_girl_2",
+        "popular"
+      ],
+      "creator": "Roblox Catalog UGC",
+      "rolimons_url": "https://www.rolimons.com/item/75899827898381",
+      "roblox_url": "https://www.roblox.com/es/catalog/75899827898381/Baddie-Long-Wavy-Hair-Brown-w-Highlights",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-20ef7522f5f199ba87ba1ff12471601b/420/420/HairAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/75899827898381.png",
+      "assetdelivery_public_http": "401_auth_required",
+      "local_mesh": "assets_roblox_catalog/meshes/cat_75899827898381_baddie_wavy_brown.obj",
+      "status": "layered_ugc_split_rig_ready_offline"
+    },
+    {
+      "asset_id": 80925007114760,
+      "name": "moe princess long wavy hair black",
+      "category": "HairAccessory",
+      "trending_female_library": true,
+      "character_usage": [
+        "mia",
+        "crush"
+      ],
+      "creator": "Roblox Catalog UGC",
+      "rolimons_url": "https://www.rolimons.com/item/80925007114760",
+      "roblox_url": "https://www.roblox.com/es/catalog/80925007114760/moe-princess-long-wavy-hair-black",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-8bfa101bc4fbc7995872850b2c063ae1/420/420/HairAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/80925007114760.png",
+      "assetdelivery_public_http": "401_auth_required",
+      "local_mesh": "assets_roblox_catalog/meshes/cat_80925007114760_moe_princess_black.obj",
+      "status": "layered_ugc_split_rig_ready_offline"
+    },
+    {
+      "asset_id": 120326139004957,
+      "name": "Cute Anime Girl Hair w/ Moon Clips Black White",
+      "category": "HairAccessory",
+      "trending_female_library": true,
+      "character_usage": [
+        "mia_alt",
+        "classmate_girl_4"
+      ],
+      "creator": "Roblox Catalog UGC",
+      "rolimons_url": "https://www.rolimons.com/item/120326139004957",
+      "roblox_url": "https://www.roblox.com/es/catalog/120326139004957/Cute-Anime-Girl-Hair-w-Moon-Clips-Black-White",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-f33dbc35a79019598da038e3acab565d/420/420/HairAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/120326139004957.png",
+      "assetdelivery_public_http": "401_auth_required",
+      "local_mesh": "assets_roblox_catalog/meshes/cat_120326139004957_anime_moon_clips.obj",
+      "status": "layered_ugc_split_rig_ready_offline"
+    },
+    {
+      "asset_id": 13251161977,
+      "name": "Braided Ponytail Brown",
+      "category": "HairAccessory",
+      "trending_female_library": true,
+      "character_usage": [
+        "classmate_girl_3",
+        "teacher"
+      ],
+      "creator": "Roblox Catalog UGC",
+      "rolimons_url": "https://www.rolimons.com/item/13251161977",
+      "roblox_url": "https://www.roblox.com/es/catalog/13251161977/Braided-Ponytail-Brown",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-5230d8629415ad9d5d21a1ab6e334c9c/420/420/HairAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/13251161977.png",
+      "assetdelivery_public_http": "401_auth_required",
+      "local_mesh": "assets_roblox_catalog/meshes/cat_13251161977_braided_ponytail_brown.obj",
+      "status": "layered_ugc_split_rig_ready_offline"
+    },
+    {
+      "asset_id": 132992913696734,
+      "name": "Curly Fashionable Girly Waves Brown",
+      "category": "HairAccessory",
+      "trending_female_library": true,
+      "character_usage": [
+        "classmate_girl_5"
+      ],
+      "creator": "Roblox Catalog UGC",
+      "rolimons_url": "https://www.rolimons.com/item/132992913696734",
+      "roblox_url": "https://www.roblox.com/es/catalog/132992913696734/Curly-Fashionable-Girly-Waves-Brown",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-e15058eec7ce174656f6448fb71a3455/420/420/HairAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/132992913696734.png",
+      "assetdelivery_public_http": "401_auth_required",
+      "local_mesh": "assets_roblox_catalog/meshes/cat_75899827898381_baddie_wavy_brown.obj",
+      "status": "layered_ugc_split_rig_ready_offline"
+    },
+    {
+      "asset_id": 100726750622646,
+      "name": "cute long swirly wavy hair dark brown",
+      "category": "HairAccessory",
+      "trending_female_library": true,
+      "character_usage": [
+        "classmate_girl_6"
+      ],
+      "creator": "Roblox Catalog UGC",
+      "rolimons_url": "https://www.rolimons.com/item/100726750622646",
+      "roblox_url": "https://www.roblox.com/es/catalog/100726750622646/cute-long-swirly-wavy-hair-dark-brown",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-6d13555ac5beaf144bcf41f172a1b47f/420/420/HairAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/100726750622646.png",
+      "assetdelivery_public_http": "401_auth_required",
+      "local_mesh": "assets_roblox_catalog/meshes/cat_100726750622646_swirly_dark_brown.obj",
+      "status": "layered_ugc_split_rig_ready_offline"
+    },
+    {
+      "asset_id": 102984879476409,
+      "name": "long dreamy wavy flowy hairstyle in brown",
+      "category": "HairAccessory",
+      "trending_female_library": true,
+      "character_usage": [
+        "classmate_girl_7"
+      ],
+      "creator": "Roblox Catalog UGC",
+      "rolimons_url": "https://www.rolimons.com/item/102984879476409",
+      "roblox_url": "https://www.roblox.com/es/catalog/102984879476409/long-dreamy-wavy-flowy-hairstyle-in-brown",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-e809654c5c19408c55c56107860cd043/420/420/HairAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/102984879476409.png",
+      "assetdelivery_public_http": "401_auth_required",
+      "local_mesh": "assets_roblox_catalog/meshes/cat_92665221022756_blowout_brown.obj",
+      "status": "layered_ugc_split_rig_ready_offline"
+    },
+    {
+      "asset_id": 132261591718352,
+      "name": "Curly Wet Salon Hair Black",
+      "category": "HairAccessory",
+      "trending_female_library": true,
+      "character_usage": [
+        "classmate_girl_8"
+      ],
+      "creator": "Roblox Catalog UGC",
+      "rolimons_url": "https://www.rolimons.com/item/132261591718352",
+      "roblox_url": "https://www.roblox.com/es/catalog/132261591718352/Curly-Wet-Salon-Hair-Black",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-a7dc8577bc98378cad708b3aa2f1c8dc/420/420/HairAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/132261591718352.png",
+      "assetdelivery_public_http": "401_auth_required",
+      "local_mesh": "assets_roblox_catalog/meshes/cat_106930030080665_curly_doll_blonde.obj",
+      "status": "layered_ugc_split_rig_ready_offline"
+    }
+  ]
+}

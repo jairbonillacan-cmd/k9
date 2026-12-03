@@ -1,11 +1,11 @@
 ---
-trigger: model_decision
-description: "Regla estándar de audio y síntesis de voces para todos los próximos videos y episodios del proyecto: Google Cloud gemini-3.8-flash-tts (Vertex AI v1beta1 en cs-project-mooqtiqs con ADC de gcloud, fallback automático a gemini-2.5-pro-tts), PCM sin compresión a 48 kHz, es-419 mexicano juvenil consistente, etiquetas expresivas (<laugh>, <sigh>, <short pause>), reparto fijo y mezcla editorial EBU R128. Aplicar siempre al producir audio de nuevos episodios."
+trigger: always_on
+description: "Regla indispensable permanente (always_on) de audio y síntesis de voces para todos los videos, Shorts y episodios del canal Kiro Blox: Google Cloud gemini-3.8-flash-tts (Vertex AI v1beta1 en cs-project-mooqtiqs con ADC de gcloud, fallback automático a gemini-2.5-pro-tts), PCM sin compresión a 48 kHz, es-419 mexicano juvenil consistente, etiquetas expresivas (<laugh>, <sigh>, <short pause>), reparto fijo, sonido gancho 0:00 (shorts_scroll_hook) y mezcla editorial EBU R128."
 ---
 
 # Regla de Síntesis de Voces y Audio Editorial (`gemini-3.8-flash-tts`)
 
-Aplica esta configuración estándar a **todos los próximos videos y episodios nuevos** de este workspace. **No regrabes ni sobrescribas** los audios ya finalizados de `piloto_1min/` ni de `historia_15min/` (Episodio 1) salvo que el usuario lo pida explícitamente.
+**Regla Indispensable Permanente (`always_on`) del proyecto `Kiro Blox`.** Aplica de forma obligatoria a **todos los próximos YouTube Shorts (`9:16`) y episodios largos (`16:9`)** de este workspace. **No regrabes ni sobrescribas** los audios ya finalizados de `piloto_1min/` ni de `historia_15min/` (Episodio 1) salvo que el usuario lo pida explícitamente.
 
 ---
 
@@ -118,4 +118,8 @@ Mantén siempre la misma voz y *prompt* base para personajes recurrentes (y defi
      2. **Fallback obligatorio de generación IA de alta fidelidad (Cero Slop) si no se encuentra un `CC0` con la calidad exacta:**
         - **Para Música / Ambientes / Stingers:** Generarlo a medida **100 % instrumental (sin voces)** con **Vertex AI Lyria** en **`cs-project-mooqtiqs`** vía `audio_library/lyria_generator.py` (`lyria-002` en `us-central1` `:predict` con `negative_prompt` y WAV 48 kHz sin pérdida, o `lyria-3-pro-preview` / `lyria-3-clip-preview` en `global` `v1beta1:generateContent` con `responseModalities: ["TEXT", "AUDIO"]`), convertir a WAV `48 kHz` estéreo y registrarlo en `manifest.json`.
         - **Para Efectos de Sonido (SFX):** Generarlo con un modelo *Text-to-SFX* real de alta fidelidad (`TangoFlux` / `Stable Audio Open` en GPU local o Cloud Run GPU en `cs-project-mooqtiqs`) o mediante *sound design* multicapa combinando grabaciones foley reales de `audio_library/sfx/` (nunca ondas puras).
+   - **Sonido Gancho Firma Obligatorio en `0:00` para TODOS los YouTube Shorts (`shorts_scroll_hook`):**
+     - Todo YouTube Short vertical (`9:16`, bajo `shorts/shXX_<slug>/`) **debe abrir siempre en el segundo exacto `0.00 s`** con el activo oficial fijo **`shorts_scroll_hook`** (`audio_library/sfx/transitions_ui/shorts_scroll_hook.wav`, WAV `48 kHz` 16-bit estéreo `100 % CC0-1.0`, cero síntesis NumPy), registrado en `audio_library/manifest.json` y en `SFX_ALIAS_LAYERS` de `audio_library/studio_mixer.py`.
+     - **Separación espectral en 3 bandas (`0.34 s`):** (a) transiente táctil + destello brillante `> 4.1 kHz` en `0.000 s` para cortar el *scroll* en bocinas de celular, (b) *whip-whoosh* rápido en `~0.018 s` con recorte de medios acompañando el *zoom-in* inicial y (c) *sub-punch* mono limpio estrictamente `< 140 Hz`, manteniendo libre la banda vocal **`250 Hz – 3.8 kHz`** cuando entra la primera palabra hablada de Kiro en `t ≈ 0.12 s`.
+     - **Automatización obligatoria en el mezclador:** `mix_episode_real_audio(..., include_shorts_hook=True)` (además auto-activado cuando detecta rutas bajo `/shorts/`) ejecuta `ensure_shorts_scroll_hook()`, inyecta `SFXEvent(0.00, "shorts_scroll_hook", ...)` con *ducking* inicial de BGM y bloquea *whooshes* de apertura duplicados en `0.00–0.22 s`, manteniendo **`-14.5 LUFS`** y **`True Peak <= -1.5 dBFS`**.
    - **Monetización 100 % limpia y procesamiento de mezcla:** El catálogo activo (`Original-Lyria-VertexAI` + `CC0-1.0`) requiere **cero atribución obligatoria** y es **100 % libre de Content ID**. `studio_mixer.py` aplica *crossfades* musicales de potencia constante, cortes cómicos en seco (`0.0` exacto en el bus BGM + *record scratch* real), hueco dinámico de EQ vocal en **`250 Hz – 3.8 kHz`**, *sidechain ducking* adelantado y masterización doble pasada lineal EBU R128 a **`-14.5 LUFS`** (`True Peak <= -1.5 dBFS` en WAV, `<= -1.2 dBFS` en MP4 AAC) verificada con `ffmpeg -af ebur128=peak=true`.

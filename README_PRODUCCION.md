@@ -8,16 +8,25 @@ Documentación operativa del motor 3D GPU local (**Python + ModernGL OpenGL 3.3 
 
 ```text
 Videos Roblox Baam/
+├── AGENTS.md                           # Índice raíz siempre activo de las 4 reglas indispensables y política Git/local
 ├── .agents/
-│   └── rules/
-│       ├── audio-gemini-tts.md         # Regla permanente de voces (gemini-3.8-flash-tts 48 kHz + EBU R128)
-│       └── motor-roblox-studio.md      # Regla permanente del motor visual V8 y flujo del canal Kiro Blox
+│   └── rules/                          # ★ TODAS LAS REGLAS MARCADAS COMO `trigger: always_on` (INDISPENSABLES)
+│       ├── audio-gemini-tts.md         # Voces gemini-3.8-flash-tts 48 kHz, shorts_scroll_hook 0:00, Lyria/CC0 y EBU R128
+│       ├── catalogo-assets-roblox.md   # Catálogo real Roblox, R6 100%, 11 peinados femeninos UGC 2-piezas y caras 2D de estudio
+│       ├── motor-roblox-studio.md      # Motor visual V8, identidad Kiro, anti-colisión/anti-oclusión y flujo en 5 fases
+│       └── shorts-kiro-baam.md         # Shorts 9:16 estilo @Baamcito, gancho 0:00, continuidad props y entrega/portadas locales
 ├── README_PRODUCCION.md                # Esta guía operativa y benchmarks reales
+├── assets_roblox_catalog/              # ★ CATÁLOGO REAL ROBLOX (manifiesto, builder UGC 2-piezas y decals faciales 512x512)
+│   ├── manifest.json                   # Asset IDs reales verificados en rolimons.com y roblox.com/catalog
+│   ├── build_female_hairs_ugc.py       # Generador determinista de mallas UGC 2-piezas (_head + _drape) + texturas 1024x1024
+│   ├── fetch_11_female_hairs.py        # Descargador oficial de vistas previas 420x420 para los 11 peinados femeninos
+│   └── faces/                          # Decals faciales 2D de estudio sin halos (cero PIL.ImageDraw)
 ├── audio_library/                      # ★ LIBRERÍA ATMOSFÉRICA ANTI-SLOP (48 kHz ESTÉREO, CERO CLICHÉS, CERO ATRIBUCIÓN)
 │   ├── lyria_generator.py              # Generador original Vertex AI Lyria (`lyria-002` + `lyria-3-pro-preview`, cs-project-mooqtiqs)
-│   ├── studio_mixer.py                 # Mezclador V10 (camas atmosféricas, bloqueo de clichés, auto-abastecimiento, EQ vocal, EBU R128)
-│   ├── curate_download_library.py      # Curador reanudable, control de calidez espectral y auditor ffprobe/espectro (68 activos)
-│   ├── manifest.json                   # Registro auditado de 68 activos (16 BGM atmosféricos + 52 SFX CC0, 0 atribución requerida)
+│   ├── studio_mixer.py                 # Mezclador V10 (camas atmosféricas, shorts_scroll_hook automático 0:00, EQ vocal, EBU R128)
+│   ├── build_shorts_scroll_hook.py     # Constructor CC0-1.0 del sonido gancho firma `shorts_scroll_hook.wav` (0.34 s)
+│   ├── curate_download_library.py      # Curador reanudable, control de calidez espectral y auditor ffprobe/espectro (69 activos)
+│   ├── manifest.json                   # Registro auditado de 69 activos (16 BGM atmosféricos + 53 SFX CC0, 0 atribución requerida)
 │   ├── CREDITOS_DESCRIPCION_YOUTUBE.txt# Estado de licencias (100 % Original-Lyria-VertexAI + CC0-1.0, libre de Content ID)
 │   ├── bgm/                            # 16 camas atmosféricas cálidas (6 originales Vertex AI Lyria + 10 CC0-1.0 menos mainstream)
 │   │   ├── ambient_tension/            # lyria_dark_tension_pulse, cc0_dark_mystery_pulse, cc0_minimal_synth_doubts
@@ -26,8 +35,8 @@ Videos Roblox Baam/
 │   │   ├── ambient_melancholy/         # lyria_intimate_reverb_piano, cc0_first_light_ambient_piano, cc0_intimate_piano_hope
 │   │   ├── climax_hybrid/              # lyria_dark_cinematic_breakbeat, cc0_hybrid_electronic_breakbeat
 │   │   └── outro_chill_groove/         # lyria_future_chill_outro, cc0_atmospheric_lofi_shinsei
-│   └── sfx/                            # 52 efectos reales 100 % CC0-1.0 (recortados al milisegundo)
-│       ├── transitions_ui/             # 14 SFX (whooshes, whip-pan, pops, clicks Roblox, alerta admin, shutter, suspense_riser)
+│   └── sfx/                            # 53 efectos reales 100 % CC0-1.0 (incl. `shorts_scroll_hook.wav` obligatorio en Shorts 0:00)
+│       ├── transitions_ui/             # 15 SFX (shorts_scroll_hook, whooshes, whip-pan, pops, clicks Roblox, alerta admin, shutter, riser)
 │       ├── comedy_reactions/           # 14 SFX (record scratches, sub-boom, boing, slip, slide whistle, sad trombone, crickets, bonk)
 │       ├── combat_anime/               # 13 SFX (espada, metal clash, carga eléctrica, rayo/trueno, sub-drop, golpes, anime_shine)
 │       └── foley_crowd/                # 11 SFX (pasos piedra/madera, ropa/capa, agua lágrimas, murmullo, ovación estadio, confeti)
@@ -55,8 +64,12 @@ Videos Roblox Baam/
 │   ├── demo_kiro_v8_fast.mp4           # Copia verificada renderizada con el motor V8 optimizado (intacto)
 │   ├── demo_kiro_v9_real_audio.mp4     # Demo V8 con mezcla V9 audio real histórico (intacto)
 │   └── demo_kiro_v10_ambient_audio.mp4 # ★ Demo V10 con camas atmosféricas originales Vertex AI Lyria + SFX CC0 (-14.5 LUFS)
-├── episodios/                          # ★ NUEVOS EPISODIOS (crear una carpeta aislada por episodio)
+├── episodios/                          # ★ NUEVOS EPISODIOS LARGOS (solo local vía .gitignore)
 │   └── epXX_<slug>/                    # script_epXX.json, audio/, qa/, render_epXX.py, MP4 y miniatura
+├── shorts/                             # ★ YOUTUBE SHORTS 9:16 Y CARPETAS DE ENTREGA (solo local vía .gitignore)
+│   ├── shXX_<slug>/                    # Producción técnica del Short (script, audio, qa, render_shXX.py, MP4)
+│   └── Short_XX_<Nombre>/              # Carpeta limpia de publicación (MP4 hardlink, portadas 9:16/16:9, título y descripción)
+├── canal_youtube/                      # Branding local del canal (perfil, portada/banner y descripción — solo local vía .gitignore)
 ├── historia_15min/                     # Entregable Episodio 1 (15 min) cerrado — NO modificar
 ├── piloto_1min/                        # Entregables piloto históricos cerrados — NO modificar
 └── referencias/                        # Referencias visuales de dirección de arte

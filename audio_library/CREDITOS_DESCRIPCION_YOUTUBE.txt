@@ -5,7 +5,7 @@ ESTADO DE LICENCIAS Y MONETIZACIÓN YOUTUBE — CANAL KIRO BLOX (V10 AMBIENT)
 100 % LIBRE DE CONTENT ID Y CERO ATRIBUCIÓN OBLIGATORIA EN EL CATÁLOGO ACTIVO:
 - Camas musicales originales Vertex AI Lyria (cs-project-mooqtiqs): 6 pistas (`bgm/*/lyria_*.wav`).
 - Música ambiental / lo-fi / híbrida CC0 1.0 Public Domain: 10 pistas (`bgm/*/cc0_*.wav`).
-- Efectos de sonido (SFX) reales CC0 1.0 Public Domain: 52 archivos (`sfx/*/*.wav`).
+- Efectos de sonido (SFX) reales CC0 1.0 Public Domain: 53 archivos (`sfx/*/*.wav`).
 - Pistas con atribución obligatoria activas: 0.
 
 NOTA: Las pistas clichés mainstream de Kevin MacLeod (CC-BY-4.0) fueron retiradas

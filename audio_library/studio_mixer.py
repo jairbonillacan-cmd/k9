@@ -215,7 +215,11 @@ def _loop_stereo_to_length(st: np.ndarray, needed_samples: int, offset_s: float 
 # ===========================================================================
 # REAL AUDIO CATALOG, ANTI-CLICHÉ GUARD & AUTO-PROVISIONING
 # ===========================================================================
+DEFAULT_SHORTS_HOOK_GAIN_DB: float = 3.2
+
 SFX_ALIAS_LAYERS: Dict[str, List[Tuple[str, float, float, float]]] = {
+    "shorts_scroll_hook": [("shorts_scroll_hook", 0.0, 0.0, 1.0)],
+    "scroll_stopper_hook": [("shorts_scroll_hook", 0.0, 0.0, 1.0)],
     "ui_card_tick": [("ui_roblox_click", 0.0, 0.0, 1.0)],
     "cut_soft_whoosh": [("whoosh_fast_01", 0.0, 0.0, 1.0)],
     "cloth_rustle": [("cloth_rustle_01", 0.0, 0.0, 1.0)],
@@ -627,22 +631,68 @@ def _apply_dynamic_vocal_pocket_eq(bgm: np.ndarray, speech_amt: np.ndarray) -> n
 def _impact_duck_mask(n_samples: int, events: Sequence[SFXEvent]) -> np.ndarray:
     mask = np.ones(n_samples, dtype=np.float32)
     heavy = {
+        "shorts_scroll_hook", "scroll_stopper_hook",
         "solar_blade_cleave", "swap_lightning_subdrop", "gomita_boing_expand",
         "comedy_sub_boom", "cinematic_impact_boom", "thunder_lightning_strike",
         "ability_sub_drop", "magic_explosion_burst", "heavy_body_impact",
     }
     for ev in events:
-        if ev.sfx_name not in heavy or ev.gain_db < -4.0:
+        if ev.sfx_name not in heavy or ev.gain_db < -4.5:
             continue
         i0 = max(0, int(round((ev.time_s - 0.012) * SR)))
         i_dip = min(n_samples, i0 + int(round(0.024 * SR)))
         i_end = min(n_samples, i_dip + int(round(0.24 * SR)))
-        depth = 0.54 if "subdrop" in ev.sfx_name or "boom" in ev.sfx_name else 0.66
+        if ev.sfx_name in ("shorts_scroll_hook", "scroll_stopper_hook"):
+            depth = 0.52
+        elif "subdrop" in ev.sfx_name or "boom" in ev.sfx_name:
+            depth = 0.54
+        else:
+            depth = 0.66
         if i_dip > i0:
             mask[i0:i_dip] = np.minimum(mask[i0:i_dip], np.linspace(1.0, depth, i_dip - i0, dtype=np.float32))
         if i_end > i_dip:
             mask[i_dip:i_end] = np.minimum(mask[i_dip:i_end], np.linspace(depth, 1.0, i_end - i_dip, dtype=np.float32))
     return mask
+
+
+def ensure_shorts_scroll_hook(
+    events: Sequence[SFXEvent],
+    gain_db: float = DEFAULT_SHORTS_HOOK_GAIN_DB,
+) -> List[SFXEvent]:
+    """
+    Guarantee every YouTube Short opens at exact t = 0.00 s with `shorts_scroll_hook`.
+    Suppresses redundant opening plain whooshes in 0.00..0.22 s so they never double-flam
+    against the hook's built-in whip-whoosh layer.
+    """
+    opening_whoosh_names = {
+        "whoosh_whip_pan", "whoosh_fast_01", "whoosh_fast_02",
+        "cut_soft_whoosh", "whip_pan", "whoosh",
+    }
+    filtered: List[SFXEvent] = []
+    has_hook = False
+    for ev in events:
+        if ev.sfx_name in opening_whoosh_names and 0.0 <= float(ev.time_s) <= 0.22:
+            continue
+        if ev.sfx_name in ("shorts_scroll_hook", "scroll_stopper_hook") and float(ev.time_s) <= 0.05:
+            if not has_hook:
+                filtered.append(
+                    SFXEvent(
+                        time_s=0.0,
+                        sfx_name="shorts_scroll_hook",
+                        gain_db=max(float(ev.gain_db), -2.0),
+                        pan=float(ev.pan),
+                        pitch=float(ev.pitch),
+                    )
+                )
+                has_hook = True
+            continue
+        filtered.append(ev)
+
+    if not has_hook:
+        filtered.insert(0, SFXEvent(0.0, "shorts_scroll_hook", float(gain_db), 0.0, 1.0))
+
+    filtered.sort(key=lambda e: float(e.time_s))
+    return filtered
 
 
 def measure_ebur128(audio_path: str) -> dict:
@@ -763,18 +813,36 @@ def mix_episode_real_audio(
     license_mode: str = "all",
     out_cue_sheet_json: Optional[str] = None,
     out_credits_txt: Optional[str] = None,
+    include_shorts_hook: Optional[bool] = None,
+    shorts_hook_gain_db: float = DEFAULT_SHORTS_HOOK_GAIN_DB,
 ) -> dict:
     voice_mono = read_wav_mono(voice_master_wav)
     n_samples = len(voice_mono)
     catalog = AudioLibraryCatalog(MANIFEST_PATH, license_mode=license_mode)
 
+    if include_shorts_hook is None:
+        norm_paths = [
+            os.path.abspath(p).replace("\\", "/").lower()
+            for p in (out_wav, voice_master_wav, alignment_json, out_cue_sheet_json or "")
+            if p
+        ]
+        use_shorts_hook = any("/shorts/" in p for p in norm_paths)
+    else:
+        use_shorts_hook = bool(include_shorts_hook)
+
+    final_sfx_events: List[SFXEvent] = (
+        ensure_shorts_scroll_hook(sfx_events, gain_db=shorts_hook_gain_db)
+        if use_shorts_hook
+        else list(sfx_events)
+    )
+
     bgm_bus, bgm_meta = render_bgm_timeline(n_samples, catalog, bgm_segments, comedy_stops=comedy_stops)
-    sfx_bus, sfx_meta = render_sfx_bus_real(n_samples, catalog, sfx_events)
+    sfx_bus, sfx_meta = render_sfx_bus_real(n_samples, catalog, final_sfx_events)
     stats = mix_and_master_real(
         voice_mono=voice_mono,
         bgm_stereo=bgm_bus,
         sfx_stereo=sfx_bus,
-        events=sfx_events,
+        events=final_sfx_events,
         out_wav=out_wav,
         comedy_stops=comedy_stops,
     )
@@ -790,6 +858,7 @@ def mix_episode_real_audio(
         payload = {
             "mixer": "audio_library/studio_mixer.py (V10 Ambient Mood-Bed)",
             "license_mode": license_mode,
+            "shorts_scroll_hook_enforced": bool(use_shorts_hook),
             "sample_rate": SR,
             "duration_s": stats["duration_s"],
             "samples": stats["samples"],
@@ -802,7 +871,13 @@ def mix_episode_real_audio(
         with open(out_cue_sheet_json, "w", encoding="utf-8") as f:
             json.dump(payload, f, ensure_ascii=False, indent=2)
 
-    return {"stats": stats, "bgm_meta": bgm_meta, "sfx_count": len(sfx_meta), "credits": credits_txt}
+    return {
+        "stats": stats,
+        "bgm_meta": bgm_meta,
+        "sfx_count": len(sfx_meta),
+        "credits": credits_txt,
+        "shorts_scroll_hook_enforced": bool(use_shorts_hook),
+    }
 
 
 # ===========================================================================

@@ -18,6 +18,7 @@ venv/
 *.mp4
 **/qa/
 **/qa_v*/
+**/_qa_*.png
 referencias/
 
 # WAVs pesados reconstruibles
@@ -30,3 +31,18 @@ demo_1min_v2/audio/B*.wav
 demo_1min_v2/audio/mix_final.wav
 demo_1min_v2/v6/mix_final*.wav
 demo_1min_v2/v6/sfx_bank/
+
+# Entregables locales de Shorts, Episodios, Portadas y Branding de Canal (NO subir a GitHub)
+shorts/
+episodios/
+canal_youtube/
+**/portada_*.png
+**/portada_*.jpg
+**/portada_*.jpeg
+**/thumbnail_*.png
+**/thumbnail_*.jpg
+**/thumbnail_*.jpeg
+
+# Cachés pesados reconstruibles del catálogo Roblox (mallas .obj generadas por script y previews web)
+assets_roblox_catalog/meshes/
+assets_roblox_catalog/thumbnails/

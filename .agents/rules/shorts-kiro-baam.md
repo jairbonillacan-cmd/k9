@@ -1,11 +1,11 @@
 ---
-trigger: model_decision
-description: "Regla oficial para idear, escribir guiones, diseñar escenas, actuar expresiones y renderizar YouTube Shorts verticales (9:16, 1080x1920) de Kiro Blox al estilo @Baamcito: duraciones óptimas (55s y 95-120s), las 5 categorías virales de historias, estructura oración por oración, encuadre 9:16, props literales, ambientación mexicana, subtítulos de 1 palabra y CTA de comentarios. Aplicar siempre que se planee, escriba o produzca un Short."
+trigger: always_on
+description: "Regla indispensable permanente (always_on) para idear, escribir guiones, diseñar escenas, actuar expresiones, renderizar YouTube Shorts verticales (9:16, 1080x1920) de Kiro Blox al estilo @Baamcito, validar colisiones/oclusiones/continuidad y generar su portada GPU + paquete local de publicación."
 ---
 
 # Regla Oficial de YouTube Shorts (`9:16`) de `Kiro Blox` — Estilo `@Baamcito`
 
-Esta regla define el estándar editorial, narrativo y técnico para **todos los YouTube Shorts verticales (`1080×1920`, `9:16`)** del canal `Kiro Blox`. Trabaja junto con `.agents/rules/catalogo-assets-roblox.md`, `.agents/rules/motor-roblox-studio.md` y `.agents/rules/audio-gemini-tts.md`.
+**Regla Indispensable Permanente (`always_on`) del proyecto `Kiro Blox`.** Define el estándar editorial, narrativo, visual, sonoro y de entrega local para **todos los YouTube Shorts verticales (`1080×1920`, `9:16`)**. Trabaja junto con `.agents/rules/catalogo-assets-roblox.md`, `.agents/rules/motor-roblox-studio.md` y `.agents/rules/audio-gemini-tts.md`.
 
 ---
 
@@ -36,7 +36,8 @@ Todo guion de Short debe encajar en una de estas 5 fórmulas probadas:
 
 ## 3. Estructura Exacta del Guion y Estilo de Escritura (`es-419` Mexicano)
 
-1. **`0:00 – 0:03` — Gancho literal inmediato (cero saludos, cero relleno):**
+1. **`0:00 – 0:03` — Gancho literal inmediato + Sonido Gancho Firma en `0.00 s` (cero saludos, cero relleno):**
+   - **Sonido gancho firma obligatorio en el cuadro 0 (`t = 0.00 s`):** **TODOS** los YouTube Shorts del canal (`sh01`, `sh02`, `sh03` y todos los futuros) **deben abrir obligatoriamente en el segundo exacto `0.00 s`** con el activo fijo **`shorts_scroll_hook`** (`audio_library/sfx/transitions_ui/shorts_scroll_hook.wav`, registrado en `audio_library/manifest.json` y `SFX_ALIAS_LAYERS` de `audio_library/studio_mixer.py`), sincronizado con el *zoom-in* / *motion blur* radial inicial. Es un diseño multicapa **100 % real `CC0-1.0` (cero síntesis NumPy)** de `0.34 s` compuesto por: (a) transiente táctil + destello brillante `> 4.1 kHz` en `0.000 s` que corta el *scroll* en bocinas de celular, (b) *whip-whoosh* rápido en `~0.018 s` acompañando el zoom de cámara y (c) *sub-punch* limpio `< 140 Hz` con hueco espectral que deja intacta la banda vocal (`250 Hz – 3.8 kHz`) cuando entra la primera palabra hablada de Kiro en `t ≈ 0.12 s`. Jamás omitirlo: usar siempre `SFXEvent(0.00, "shorts_scroll_hook", ...)` + `include_shorts_hook=True` en `studio_mixer.py` (que además lo valida automáticamente para cualquier ruta bajo `shorts/`).
    - La primera oración hablada plantea de golpe el conflicto del título en primera persona:
      - *"Me caí de la patineta y me rompí la pierna. Llegó la ambulancia por mí, pero una señora se metió corriendo primero."*
      - *"La laptop de mi maestra seguía conectada al proyector durante el examen y ella no tenía ni idea."*
@@ -56,17 +57,24 @@ Todo guion de Short debe encajar en una de estas 5 fórmulas probadas:
 
 ## 4. Dirección Visual `9:16` (`1080×1920`), Props Literales y Zonas Seguras
 
-### A. Especificaciones de Render y Cámara
+### A. Especificaciones de Render, Cámara, Iluminación y Anti-Colisión
 - **Formato de video:** `1080×1920` vertical (`9:16`), **`30 fps` exactos**, `h264_amf` (`CQP 18`, `yuv420p`, `High`, `+faststart`, `AAC 256 kbps 48 kHz`), masterizado con `audio_library/studio_mixer.py` a **`-14.5 LUFS`** (`True Peak <= -1.5 dBFS` en WAV / `<= -1.2 dBFS` en MP4).
-- **Cámara vertical dinámica:** abrir `0:00` y los golpes cómicos con *zoom* / **motion blur radial**; priorizar **planos medios-cortos y primeros planos** (pecho a cabeza) con cortes plano/contraplano cada `2–4 s` para que las expresiones 2D llenen la pantalla.
+- **Cámara vertical dinámica `3/4` (PROHIBIDOS los frontales planos a `0°`):** abrir `0:00` y los golpes cómicos con *zoom* / **motion blur radial**; usar ángulos dinámicos `3/4` (`20°–35°`), *over-the-shoulder*, picados suaves y contrapicados con cortes cada `2–4 s` y poses asimétricas *Moon Animator* (`moon_poses_v6.py`).
+- **Iluminación cálida V8 (*Roblox Future Lighting*):** prohibidas las paredes grises planas de consultorio; iluminar interiores con ventanas laterales cálidas, rayos de sol (`v6_godray`), separación por *rim light* y *bokeh* suave igual que `demo_1min_v2`.
+- **Estándar visual estricto (`catalogo-assets-roblox.md` + `motor-roblox-studio.md`):**
+  - **Caras 2D:** prohibido `PIL.ImageDraw`; usar únicamente `faces_ugc_v5/` y láminas `3×3` de estudio (`image-generator` sobre `#F5CBA7` extraídas sin halos).
+  - **Cabello y Ropa:** usar los 11 peinados femeninos icónicos en tendencia con **láminas fluidas Blender UGC de 2 piezas (`_head` + `_drape`) + textura sedosa anisotrópica `1024×1024`** (cero "tubos/salchichas"); Kiro usa siempre su traje HD, Fedora y bufanda `R` exactos de `ugc_meshes_clothing_v6.py`, y el elenco secundario usa el mismo motor textil HD `1024×1024`.
+  - **Consistencia 100 % por personaje y continuidad lógica de props:** prohibido cambiar el peinado o perder el accesorio firma de un personaje entre planos de un mismo Short (ej. Mía conserva su mismo peinado UGC 2-piezas y audífonos `103775102214248` en todas sus apariciones). Prohibido mostrar un prop en su estado "después" antes de que ocurra la acción física en pantalla (ej. el tupper entra liso sin nota, manos reales lo abren y pegan la notita antes del plano de lectura).
+  - **Doble compuerta automática obligatoria antes de QA/render (`verify_no_collisions` + `verify_no_camera_occlusions`):** validar distancia entre personajes `>= 2.15 u.` (cero *clipping* de Fedora, sillas o pupitres) y auditar por frustum inicio (`5 %`), mitad (`50 %`) y fin (`95 %`) de todos los planos `scene` garantizando `z_cam >= 1.85 u.` y cero geometría o personajes tapando la cámara o al sujeto principal.
 
-### B. Props Literales y Ambientación Mexicana
+### B. Props Héroe Esculpidos con Animación Propia y Ambientación Mexicana
+- **Props esculpidos y animados (nivel Espada Solar / Gomita — CERO esferas o cajas crudas):** todo objeto destacado debe modelarse con curvas suaves (`_loft_grid_smooth` / torneados), materiales PBR (`METAL`/`GLASS_JELLY`/`NEON`), **sujeción real al `Grip` de las manos** (`l_hand_m`/`r_hand_m`) y **animación propia por cuadro** (ej. araña con 8 patas articuladas rebotando, celular con ondas acústicas 3D y vibración, tupper `GLASS_JELLY` con tapa abriéndose + vapor `GPUParticleSystem` + notita con curvatura real de papel, cuaderno con hojas curvadas + espiral 3D + lápiz trazando en mano).
 - **Props gigantes que cuentan el chiste de un vistazo:**
-  - Celular 3D en primer plano con UI minimalista súper legible (llamada entrante o burbujas de chat grandes).
-  - Cuadernos abiertos en el piso mostrando dibujos infantiles hechos a mano (muñequitos de palitos + corazones).
+  - Celular 3D en primer plano con UI minimalista súper legible (llamada entrante, traductor o burbujas de chat grandes).
+  - Cuadernos abiertos mostrando dibujos hechos a mano (muñequitos de palitos + corazones).
   - Pizarrones/proyectores recreando pantallas de juego con chat, marcador (`MaestraPro 0 | Hermanita 99`) y texto gigante (`NOOB`).
   - Yesos de pierna o momificación completa con ranura para ojos enojados, ondas amarillas concéntricas saliendo de micrófonos y nubes blancas de pelea con onomatopeyas (`¡FUA!`, `CRACK!`).
-- **Sabor cotidiano mexicano en sets limpios:** letreros en español nítidos (`ABARROTES`, `ESCUELA`, `ESCUELA 2 CUADRAS`, `DIRECCIÓN`, `COCINA`, `SALIDA`, carteles `A B C`), colores vivos y cero desorden visual.
+- **Sabor cotidiano mexicano en sets limpios:** letreros en español nítidos (`ABARROTES`, `ESCUELA`, `ESCUELA 2 CUADRAS`, `DIRECCIÓN`, `COCINA`, `SALIDA`, carteles `A B C`), mobiliario escolar real (libreros, tablero de avisos, ventanas con sol), colores cálidos vivos y cero desorden visual.
 
 ### C. Zonas Seguras de Interfaz en YouTube Shorts (`1080×1920`)
 - **Personajes y caras:** centrados en **`y = 220..1180 px`**, evitando colocar información crítica en el margen derecho inferior (`x > 900 px`, `y > 950 px`) donde YouTube superpone los íconos de Like, Comentarios y Compartir.
@@ -78,7 +86,12 @@ Todo guion de Short debe encajar en una de estas 5 fórmulas probadas:
 ## 5. Flujo Obligatorio en 5 Fases por Short (`shorts/shXX_<slug>/`)
 
 1. **Fase 1 — Guion declarativo (`script_shXX.json`):** historia, etiquetas TTS (`<laugh>`, `<sigh>`, `<short pause>`), palabras `highlights` en rojo, `direct_dialogue`, catálogo de `Asset ID`s usados (`catalogo-assets-roblox.md`), expresión 2D por corte y lista de props.
-2. **Fase 2 — Audio real, auto-abastecimiento Anti-Slop y alineación:** voces `gemini-3.8-flash-tts` (`es-419` mexicano, 48 kHz PCM) → `voice_master.wav` → `faster-whisper` (`alignment.json`) → auditar el guion contra `audio_library/manifest.json` (auto-abasteciendo cualquier ambiente o SFX faltante en `CC0-1.0` o vía **Vertex AI Lyria** `audio_library/lyria_generator.py` / *Text-to-SFX* real, cero clichés quemados y cero síntesis NumPy) → mezcla con `audio_library/studio_mixer.py` (`-14.5 LUFS`, `True Peak <= -1.5 dBFS`, cero atribución obligatoria).
-3. **Fase 3 — Capturas QA `1080×1920` (`qa/`):** exportar 10–14 fotogramas clave (gancho `0:00`, todas las expresiones de Kiro, mujeres y secundarios, props legibles, subtítulos blanco/rojo y cierre `SUSCRÍBETE`) e inspeccionarlos visualmente antes del render final.
+2. **Fase 2 — Audio real, sonido gancho `0:00` obligatorio, auto-abastecimiento Anti-Slop y alineación:** voces `gemini-3.8-flash-tts` (`es-419` mexicano, 48 kHz PCM) → `voice_master.wav` → `faster-whisper` (`alignment.json`) → auditar el guion contra `audio_library/manifest.json` (auto-abasteciendo cualquier ambiente o SFX faltante en `CC0-1.0` o vía **Vertex AI Lyria** `audio_library/lyria_generator.py` / *Text-to-SFX* real, cero clichés quemados y cero síntesis NumPy) → **abrir obligatoriamente en `t = 0.00 s` con `shorts_scroll_hook`** (declarado en `script_shXX.json` y aplicado con `include_shorts_hook=True` / auto-validación `shorts/` en `audio_library/studio_mixer.py`, verificado en `sfx_cue_sheet.json`) → mezcla final a **`-14.5 LUFS`**, **`True Peak <= -1.5 dBFS`**, cero atribución obligatoria.
+3. **Fase 3 — Capturas QA `1080×1920` (`qa/`) y validación comparativa rigurosa:** exportar 14–18 fotogramas clave (gancho `0:00`, todas las expresiones de Kiro, mujeres y secundarios, props esculpidos/animados legibles, subtítulos blanco/rojo y cierre `SUSCRÍBETE`), verificar `0 colisiones` y **compararlas visualmente** contra `demo_1min_v2/qa_v8/` y capturas reales de `@Baamcito`. Corregir cualquier rostro, cabello, prenda, prop o *clipping* antes de lanzar el render completo.
 4. **Fase 4 — Render GPU `1080×1920 @ 30 fps`:** usar `DemoV6Engine` / `AsyncFFmpegPBOPipe` con batching estático de sets y `--shadow-size 2048`.
-5. **Fase 5 — Verificación obligatoria:** validar el MP4 con `ffprobe` (`1080×1920`, `30/1` fps, conteo de cuadros, H.264/AAC) y `ffmpeg -af ebur128=peak=true` (`~-14.5 LUFS`, `TP <= -1.2 dBFS`).
+5. **Fase 5 — Verificación obligatoria, Portada GPU Ultra y Carpeta Limpia Local (`shorts/Short_XX_<Nombre>/`):**
+   - Validar el MP4 con `ffprobe` (`1080×1920`, `30/1` fps, conteo exacto de cuadros, H.264/AAC) y `ffmpeg -af ebur128=peak=true` (`~-14.5 LUFS`, `TP <= -1.2 dBFS`).
+   - Generar en local (excluido de Git vía `.gitignore`) una carpeta limpia de entrega **`shorts/Short_XX_<Nombre>/`** sin scripts `.py` ni temporales que incluya:
+     1. **`Short_XX_<Nombre>.mp4`**: *hardlink* NTFS al MP4 final (`0 MB` extra en disco).
+     2. **Portada vertical oficial `9:16` (`1080×1920`, sombras `4096`, `PNG` + `JPG < 2 MB`)** y respaldo horizontal `16:9` (`1920×1080`, `JPG < 2 MB`): cero *speedlines* cruzando caras (solo perímetro exterior), titular 3D sticker despejado `>= 24 px` arriba de sombreros/cabellos (verificado con `project_world_to_px`), poses de brazos que no apunten directo al lente y zona inferior `y >= 1520 px` libre para la UI de YouTube Shorts.
+     3. **`TITULO_Y_DESCRIPCION_SHORT_XX.md`** y **`TITULO_Y_DESCRIPCION_COPIAR_PEGAR.txt`**: título principal de alto CTR + opciones A/B, descripción lista para pegar, comentario fijado y etiquetas de YouTube Studio.
