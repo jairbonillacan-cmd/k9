@@ -14,7 +14,7 @@ Videos Roblox Baam/
 │       ├── audio-gemini-tts.md         # Voces gemini-3.8-flash-tts 48 kHz, shorts_scroll_hook 0:00, Lyria/CC0 y EBU R128
 │       ├── catalogo-assets-roblox.md   # Catálogo real Roblox, R6 100%, 11 peinados femeninos UGC 2-piezas y caras 2D de estudio
 │       ├── motor-roblox-studio.md      # Motor visual V8, identidad Kiro, anti-colisión/anti-oclusión y flujo en 5 fases
-│       └── shorts-kiro-baam.md         # Shorts 9:16 estilo @Baamcito, gancho 0:00, continuidad props y entrega/portadas locales
+│       └── shorts-kiro-baam.md         # Shorts 9:16 en 3 secciones (@Baamcito + @CusterkBloxy + @SoyGelo narrativa V8), gancho 0:00 y entrega local
 ├── README_PRODUCCION.md                # Esta guía operativa y benchmarks reales
 ├── assets_roblox_catalog/              # ★ CATÁLOGO REAL ROBLOX (manifiesto, builder UGC 2-piezas y decals faciales 512x512)
 │   ├── manifest.json                   # Asset IDs reales verificados en rolimons.com y roblox.com/catalog
@@ -121,7 +121,7 @@ $ffdir = "C:\Users\jairb\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg.Ess
   -show_entries stream=index,codec_type,codec_name,profile,width,height,pix_fmt,r_frame_rate,avg_frame_rate,nb_frames,sample_rate,channels:format=duration,size `
   -of default=noprint_wrappers=1 demo_1min_v2/demo_kiro_v8_fast.mp4
 
-# 2. Validar sonoridad EBU R128 (~ -14.5 LUFS, True Peak <= -1.2 dBFS)
+# 2. Validar sonoridad EBU R128 (-14.5 ± 0.5 LUFS, True Peak <= -1.5 dBFS)
 & "$ffdir\ffmpeg.exe" -nostats -i demo_1min_v2/demo_kiro_v8_fast.mp4 -af ebur128=peak=true -f null -
 ```
 

@@ -4,7 +4,7 @@
     "https://rolimons.com/roblox-catalog",
     "https://www.roblox.com/catalog"
   ],
-  "total_items": 32,
+  "total_items": 60,
   "items": [
     {
       "asset_id": 94269665968408,
@@ -547,6 +547,462 @@
       "assetdelivery_public_http": "401_auth_required",
       "local_mesh": "assets_roblox_catalog/meshes/cat_106930030080665_curly_doll_blonde.obj",
       "status": "layered_ugc_split_rig_ready_offline"
+    },
+    {
+      "asset_id": 16913471017,
+      "name": "Black Umbrella",
+      "category": "BackAccessory",
+      "character_usage": [
+        "kiro",
+        "mia"
+      ],
+      "creator": "Grandeur's Games",
+      "rolimons_url": "https://www.rolimons.com/item/16913471017",
+      "roblox_url": "https://www.roblox.com/catalog/16913471017",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-8c7ebbb299b172d9265ffa091bd50b58/420/420/BackAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/16913471017.png",
+      "local_mesh": "shorts/sh03_no_pises_mi_sombra/meshes/sh03_black_umbrella.obj",
+      "status": "mesh_ready_offline"
+    },
+    {
+      "asset_id": 13515971665,
+      "name": "Purple Halo",
+      "category": "Hat",
+      "character_usage": [
+        "beto",
+        "mia",
+        "dante",
+        "controlled_student"
+      ],
+      "creator": "koob85",
+      "rolimons_url": "https://www.rolimons.com/item/13515971665",
+      "roblox_url": "https://www.roblox.com/catalog/13515971665",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-53ab9b39dad2659fef09369d8de1d73b/420/420/Hat/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/13515971665.png",
+      "local_mesh": "shorts/sh03_no_pises_mi_sombra/meshes/sh03_purple_halo.obj",
+      "status": "mesh_ready_offline"
+    },
+    {
+      "asset_id": 1028606,
+      "name": "Red Baseball Cap",
+      "category": "Hat",
+      "character_usage": [
+        "beto"
+      ],
+      "creator": "Roblox",
+      "rolimons_url": "https://www.rolimons.com/item/1028606",
+      "roblox_url": "https://www.roblox.com/catalog/1028606",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-36bcd9cb2fecabb4e4dd264b13a01abf/420/420/Hat/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/1028606.png",
+      "local_mesh": "demo_1min_v2/v6/meshes_obj/v6_cap_beto.obj",
+      "status": "mesh_ready_offline"
+    },
+    {
+      "asset_id": 13000318250,
+      "name": "Green Hoodie",
+      "category": "Clothing/Sweater",
+      "character_usage": [
+        "beto"
+      ],
+      "creator": "Eternos Digital",
+      "rolimons_url": "https://www.rolimons.com/item/13000318250",
+      "roblox_url": "https://www.roblox.com/catalog/13000318250",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-d7267e5643cd2a69f9625ed8d41c8bcc/420/420/SweaterAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/13000318250.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export"
+    },
+    {
+      "asset_id": 71933546021443,
+      "name": "Black Backpack",
+      "category": "BackAccessory",
+      "character_usage": [
+        "beto",
+        "dante"
+      ],
+      "creator": "SWXLD",
+      "rolimons_url": "https://www.rolimons.com/item/71933546021443",
+      "roblox_url": "https://www.roblox.com/catalog/71933546021443",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-454bf6eb915f64ff5b7d9365c658d6c1/420/420/BackAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/71933546021443.png",
+      "local_mesh": "shorts/sh03_no_pises_mi_sombra/meshes/sh03_black_backpack.obj",
+      "status": "mesh_ready_offline"
+    },
+    {
+      "asset_id": 77104755581855,
+      "name": "Black Glasses",
+      "category": "FaceAccessory",
+      "character_usage": [
+        "maestra_clara"
+      ],
+      "creator": "miouw",
+      "rolimons_url": "https://www.rolimons.com/item/77104755581855",
+      "roblox_url": "https://www.roblox.com/catalog/77104755581855",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-261f3fc804fc0815ea82c5aba5f5e9a5/420/420/FaceAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/77104755581855.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export"
+    },
+    {
+      "asset_id": 15067443567,
+      "name": "Beige Cardigan",
+      "category": "Clothing/Jacket",
+      "character_usage": [
+        "maestra_clara"
+      ],
+      "creator": "Wonky Wardrobe",
+      "rolimons_url": "https://www.rolimons.com/item/15067443567",
+      "roblox_url": "https://www.roblox.com/catalog/15067443567",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-3afa564c03bdc510915c6cd3603d363a/420/420/JacketAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/15067443567.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export"
+    },
+    {
+      "asset_id": 13936850155,
+      "name": "Star Hair Clip",
+      "category": "Hat",
+      "character_usage": [
+        "sofi"
+      ],
+      "creator": "eeeeeeeeeeeeeebuh",
+      "rolimons_url": "https://www.rolimons.com/item/13936850155",
+      "roblox_url": "https://www.roblox.com/catalog/13936850155",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-7816bb41e7a1ae998a23a4317735e731/420/420/Hat/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/13936850155.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export"
+    },
+    {
+      "asset_id": 14567913015,
+      "name": "🎀 Pink Overall Dress 🎀",
+      "category": "Clothing/DressSkirt",
+      "character_usage": [
+        "sofi"
+      ],
+      "creator": "Headpets",
+      "rolimons_url": "https://www.rolimons.com/item/14567913015",
+      "roblox_url": "https://www.roblox.com/catalog/14567913015",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-aef2d6832bc27a8765cdcdea7ec825be/420/420/DressSkirtAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/14567913015.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export"
+    },
+    {
+      "asset_id": 12326959807,
+      "name": "Orange Beanie",
+      "category": "Hat",
+      "character_usage": [
+        "nube"
+      ],
+      "creator": "wonderforge",
+      "rolimons_url": "https://www.rolimons.com/item/12326959807",
+      "roblox_url": "https://www.roblox.com/catalog/12326959807",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-c0250b74efda22f1ed3bc0cb5e8dc0a4/420/420/Hat/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/12326959807.png",
+      "local_mesh": "demo_1min_v2/v6/meshes_obj:v6_beanie_nube",
+      "status": "mesh_ready_offline"
+    },
+    {
+      "asset_id": 13000309910,
+      "name": "Orange Hoodie",
+      "category": "Clothing/Sweater",
+      "character_usage": [
+        "nube"
+      ],
+      "creator": "Eternos Digital",
+      "rolimons_url": "https://www.rolimons.com/item/13000309910",
+      "roblox_url": "https://www.roblox.com/catalog/13000309910",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-710362ce9d3001bdc29515e671a448b6/420/420/SweaterAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/13000309910.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export"
+    },
+    {
+      "asset_id": 15005901687,
+      "name": "Blonde Spiky Anime Hair",
+      "category": "HairAccessory",
+      "character_usage": [
+        "dante"
+      ],
+      "creator": "Crazay UGC",
+      "rolimons_url": "https://www.rolimons.com/item/15005901687",
+      "roblox_url": "https://www.roblox.com/catalog/15005901687",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-17609a4b818b0073a4e2ec815600f6dd/420/420/HairAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/15005901687.png",
+      "local_mesh": "demo_1min_v2/v6/meshes_obj:v6_hair_dante",
+      "status": "mesh_ready_offline"
+    },
+    {
+      "asset_id": 16051380100,
+      "name": "Gold royal knight armor",
+      "category": "Clothing/ArmorTop",
+      "character_usage": [
+        "dante"
+      ],
+      "creator": "Blue infinity studios",
+      "rolimons_url": "https://www.rolimons.com/item/16051380100",
+      "roblox_url": "https://www.roblox.com/catalog/16051380100",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-4d90b67a18e37b6a5b559d044306206b/420/420/JacketAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/16051380100.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export"
+    },
+    {
+      "asset_id": 73475860075960,
+      "name": "Gold Royal Cape",
+      "category": "BackAccessory",
+      "character_usage": [
+        "dante"
+      ],
+      "creator": "Voxq Studios",
+      "rolimons_url": "https://www.rolimons.com/item/73475860075960",
+      "roblox_url": "https://www.roblox.com/catalog/73475860075960",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-268f15e1aeba983c54c6fec4ae1a8dc1/420/420/BackAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/73475860075960.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export"
+    },
+    {
+      "asset_id": 80952387370159,
+      "name": "Green Messy Anime Hair",
+      "category": "HairAccessory",
+      "character_usage": [
+        "vex"
+      ],
+      "creator": "Mane Attraction",
+      "rolimons_url": "https://www.rolimons.com/item/80952387370159",
+      "roblox_url": "https://www.roblox.com/catalog/80952387370159",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-a95c279a344acf6b43749617aea02811/420/420/HairAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/80952387370159.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export"
+    },
+    {
+      "asset_id": 74165203905873,
+      "name": "⚡ Glitching Purple2 Cyber Visor",
+      "category": "FaceAccessory",
+      "character_usage": [
+        "vex"
+      ],
+      "creator": "Four_T",
+      "rolimons_url": "https://www.rolimons.com/item/74165203905873",
+      "roblox_url": "https://www.roblox.com/catalog/74165203905873",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-24630dc23c85b834405af94a02d6de19/420/420/FaceAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/74165203905873.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export"
+    },
+    {
+      "asset_id": 16092759754,
+      "name": "Purple Hoodie",
+      "category": "Clothing/Jacket",
+      "character_usage": [
+        "vex"
+      ],
+      "creator": "vstar*",
+      "rolimons_url": "https://www.rolimons.com/item/16092759754",
+      "roblox_url": "https://www.roblox.com/catalog/16092759754",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-1b34dfb09367c5ba479dcb3ca809ccf9/420/420/JacketAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/16092759754.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export"
+    },
+    {
+      "asset_id": 82119221967062,
+      "name": "Purple Techwear Cargo Pants Y2K Streetwear Graphic",
+      "category": "Clothing/Pants",
+      "character_usage": [
+        "vex"
+      ],
+      "creator": "Jo.",
+      "rolimons_url": "https://www.rolimons.com/item/82119221967062",
+      "roblox_url": "https://www.roblox.com/catalog/82119221967062",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-a57566bd275cbfc3348083a33bf841e8/420/420/PantsAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/82119221967062.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export"
+    },
+    {
+      "asset_id": 18906934466,
+      "name": "Large Cute Pink Anime Ribbon Bow",
+      "category": "Hat",
+      "character_usage": [
+        "valeria"
+      ],
+      "creator": "Benere's Fabulous UGC",
+      "rolimons_url": "https://www.rolimons.com/item/18906934466",
+      "roblox_url": "https://www.roblox.com/catalog/18906934466",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-da84e04b6ce47d2bc10ed0fb056ed901/420/420/Hat/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/18906934466.png",
+      "local_mesh": "episodios/ep03_chica_millonaria_escuela/meshes/ep03_pink_ribbon_bow.obj",
+      "status": "mesh_ready_offline"
+    },
+    {
+      "asset_id": 13336443855,
+      "name": "Diamond Princess Tiara Crown 💎",
+      "category": "Hat",
+      "character_usage": [
+        "valeria"
+      ],
+      "creator": "Alquo",
+      "rolimons_url": "https://www.rolimons.com/item/13336443855",
+      "roblox_url": "https://www.roblox.com/catalog/13336443855",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-c7771826c6946a84427e4dd8b8c850dc/420/420/Hat/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/13336443855.png",
+      "local_mesh": "episodios/ep03_chica_millonaria_escuela/meshes/ep03_diamond_tiara.obj",
+      "status": "mesh_ready_offline"
+    },
+    {
+      "asset_id": 91567946772561,
+      "name": "white school sailor top with tie",
+      "category": "Clothing/Top",
+      "character_usage": [
+        "valeria"
+      ],
+      "creator": "marumo",
+      "rolimons_url": "https://www.rolimons.com/item/91567946772561",
+      "roblox_url": "https://www.roblox.com/catalog/91567946772561",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-6094aeec6c524f6a5c5d97a63a91c500/420/420/FrontAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/91567946772561.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export"
+    },
+    {
+      "asset_id": 107290235486426,
+      "name": "White Sparkle Party Dress",
+      "category": "Clothing/Dress",
+      "character_usage": [
+        "valeria"
+      ],
+      "creator": "Blizzei",
+      "rolimons_url": "https://www.rolimons.com/item/107290235486426",
+      "roblox_url": "https://www.roblox.com/catalog/107290235486426",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-f439322bebb70bf43a4cf10e82646271/420/420/DressSkirtAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/107290235486426.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export"
+    },
+    {
+      "asset_id": 82679221941383,
+      "name": "3.0 Vintage Leather Luxury Pink City Bag 2000's",
+      "category": "Accessory/Bag",
+      "character_usage": [
+        "valeria"
+      ],
+      "creator": "galleriá",
+      "rolimons_url": "https://www.rolimons.com/item/82679221941383",
+      "roblox_url": "https://www.roblox.com/catalog/82679221941383",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-e1862106bfe646904796c07d799188d4/420/420/FrontAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/82679221941383.png",
+      "local_mesh": "episodios/ep03_chica_millonaria_escuela/meshes/ep03_pink_luxury_bag.obj",
+      "status": "mesh_ready_offline"
+    },
+    {
+      "asset_id": 76547265210634,
+      "name": "Silver Elegant Anime Slick Back Hair",
+      "category": "HairAccessory",
+      "character_usage": [
+        "hector"
+      ],
+      "creator": "cosmicfall",
+      "rolimons_url": "https://www.rolimons.com/item/76547265210634",
+      "roblox_url": "https://www.roblox.com/catalog/76547265210634",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-565924053b2000f332480381f2f7ae24/420/420/HairAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/76547265210634.png",
+      "local_mesh": "episodios/ep03_chica_millonaria_escuela/meshes/ep03_silver_slick_hair.obj",
+      "status": "mesh_ready_offline"
+    },
+    {
+      "asset_id": 12542274014,
+      "name": "[1.0] Black Tuxedo Suit Red Tie",
+      "category": "Clothing/Suit",
+      "character_usage": [
+        "hector",
+        "guardia"
+      ],
+      "creator": "SKAFFA",
+      "rolimons_url": "https://www.rolimons.com/item/12542274014",
+      "roblox_url": "https://www.roblox.com/catalog/12542274014",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-f9ecd97b7b56b40a7f27fe8d0bd4c628/420/420/ShirtAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/12542274014.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export"
+    },
+    {
+      "asset_id": 98767787323849,
+      "name": "24 Carat Gold Luxury Watch",
+      "category": "Accessory/Watch",
+      "character_usage": [
+        "hector",
+        "prop_reloj_1976"
+      ],
+      "creator": "MIKE UGC",
+      "rolimons_url": "https://www.rolimons.com/item/98767787323849",
+      "roblox_url": "https://www.roblox.com/catalog/98767787323849",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-6b7263b10faf166b4e74e7b2c04b6721/420/420/JacketAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/98767787323849.png",
+      "local_mesh": "episodios/ep03_chica_millonaria_escuela/meshes/ep03_gold_founder_watch.obj",
+      "status": "mesh_ready_offline"
+    },
+    {
+      "asset_id": 75678724375625,
+      "name": "Navy Blue Blazer",
+      "category": "Clothing/Blazer",
+      "character_usage": [
+        "julian"
+      ],
+      "creator": "ANGVLI",
+      "rolimons_url": "https://www.rolimons.com/item/75678724375625",
+      "roblox_url": "https://www.roblox.com/catalog/75678724375625",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-5abbb920ae6cc2907b7c77c2cc25350c/420/420/JacketAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/75678724375625.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export"
+    },
+    {
+      "asset_id": 14194050464,
+      "name": "Juicy Black Sunglasses",
+      "category": "FaceAccessory",
+      "character_usage": [
+        "guardia",
+        "chofer"
+      ],
+      "creator": "VELURE UGC",
+      "rolimons_url": "https://www.rolimons.com/item/14194050464",
+      "roblox_url": "https://www.roblox.com/catalog/14194050464",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-7c93022e7ef2ae8cef08db54ee45a6fa/420/420/FaceAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/14194050464.png",
+      "local_mesh": "episodios/ep03_chica_millonaria_escuela/meshes/ep03_sunglasses_guard.obj",
+      "status": "mesh_ready_offline"
     }
   ]
 }

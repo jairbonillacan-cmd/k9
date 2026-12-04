@@ -1,11 +1,11 @@
 ---
 trigger: always_on
-description: "Regla indispensable permanente (always_on) para idear, escribir guiones, diseñar escenas, actuar expresiones, renderizar YouTube Shorts verticales (9:16, 1080x1920) de Kiro Blox al estilo @Baamcito, validar colisiones/oclusiones/continuidad y generar su portada GPU + paquete local de publicación."
+description: "Regla indispensable permanente (always_on) de YouTube Shorts verticales (9:16, 1080x1920) de Kiro Blox en 3 secciones oficiales: Sección 1 (Historias cotidianas estilo @Baamcito), Sección 2 (Premisas adictivas high-concept y vacíos legales estilo @CusterkBloxy) y Sección 3 (Mundos con regla imposible + excepción secreta estilo @SoyGelo), todas con calidad visual/sonora superior V8, gancho shorts_scroll_hook 0:00, validación anti-colisión/anti-oclusión y paquete local de entrega."
 ---
 
-# Regla Oficial de YouTube Shorts (`9:16`) de `Kiro Blox` — Estilo `@Baamcito`
+# Regla Oficial de YouTube Shorts (`9:16`) de `Kiro Blox` — 3 Secciones Editoriales (`@Baamcito` + `@CusterkBloxy` + `@SoyGelo` V8)
 
-**Regla Indispensable Permanente (`always_on`) del proyecto `Kiro Blox`.** Define el estándar editorial, narrativo, visual, sonoro y de entrega local para **todos los YouTube Shorts verticales (`1080×1920`, `9:16`)**. Trabaja junto con `.agents/rules/catalogo-assets-roblox.md`, `.agents/rules/motor-roblox-studio.md` y `.agents/rules/audio-gemini-tts.md`.
+**Regla Indispensable Permanente (`always_on`) del proyecto `Kiro Blox`.** Define el estándar editorial, narrativo, visual, sonoro y de entrega local para **todos los YouTube Shorts verticales (`1080×1920`, `9:16`)**, divididos oficialmente en **3 Secciones Editoriales** producidas siempre con nuestra máxima calidad técnica V8. Trabaja junto con `.agents/rules/catalogo-assets-roblox.md`, `.agents/rules/motor-roblox-studio.md` y `.agents/rules/audio-gemini-tts.md`.
 
 ---
 
@@ -13,24 +13,65 @@ description: "Regla indispensable permanente (always_on) para idear, escribir gu
 
 - **Dos duraciones validadas (evitar chistes vacíos de 15 s):**
   1. **Short Rápido de 1 Escena (`50–60 s`, `~145–175 palabras`):** 1 locación principal (camión escolar, calle/ambulancia, fila, salón) + 3 escaladas rápidas + remate + pregunta de comentario.
-  2. **Short Storytime Completo (`95–120 s`, `~270–350 palabras`):** Micro-episodio con 4–5 escenas escaladas por días o momentos + clímax + doble remate cómico + pregunta de comentario.
+  2. **Short Storytime / High-Concept Completo (`95–145 s`, `~270–430 palabras`):** Micro-episodio con escalada en 3–5 golpes por horas/días o contador en pantalla + clímax + doble remate cómico (o embudo opcional a video largo) + pregunta de comentario.
 - **Roblox Studio como "teatro" universal:** ~85 % de los Shorts son historias cotidianas, escolares, familiares, de crush inocente o premisas *high-concept* en primera persona actuadas con avatares R6; solo ~15 % transcurren directamente dentro de partidas de Roblox.
 - **Aislamiento estricto por Short:** cada Short nuevo vive en su propia carpeta:
-  `shorts/shXX_<slug>/` (por ejemplo `shorts/sh01_maestra_proyector/`) con `script_shXX.json`, `audio/`, `qa/`, `render_shXX.py` y `shXX_<slug>.mp4`, importando el motor compartido desde `demo_1min_v2/` y el mezclador real desde `audio_library/studio_mixer.py`.
+  `shorts/shXX_<slug>/` (por ejemplo `shorts/sh01_fingi_no_hablar_espanol/`, `shorts/sh03_no_pises_mi_sombra/`) con `script_shXX.json`, `audio/`, `qa/`, `render_shXX.py` y `shXX_<slug>.mp4`, importando el motor compartido desde `demo_1min_v2/` y el mezclador real desde `audio_library/studio_mixer.py`.
 
 ---
 
-## 2. Las 5 Categorías Virales de Historias (Adaptadas al Elenco de `Kiro Blox`)
+## 2. Las 3 Secciones Editoriales Oficiales de Shorts (`Kiro Blox`)
 
-Todo guion de Short debe encajar en una de estas 5 fórmulas probadas:
+Todo Short nuevo del canal pertenece explícitamente a la **Sección 1**, **Sección 2** o **Sección 3** (declarado en `script_shXX.json`):
 
-| # | Categoría viral | Mecánica narrativa | Reparto sugerido (`Kiro Blox`) |
+> [!IMPORTANT]
+> **Elenco:** solo **Kiro** es indispensable. Los nombres de Beto, Mía, Dante, Rocco, Nube o Vex en esta regla son **ejemplos de reparto, no obligaciones**: si el papel no encaja con un recurrente, crea un personaje nuevo con el mismo estándar V8 y declara su look y voz en el `cast` (ver *Política de Elenco* en `motor-roblox-studio.md`).
+
+### Sección 1 — Historias Cotidianas y Escolares Estilo `@Baamcito`
+Storytimes cercanos en primera persona sobre la escuela, familia mexicana, crushes inocentes, bullies y "Karens" con karma poético. Cubre 5 categorías probadas:
+
+| # | Categoría viral (Sección 1) | Mecánica narrativa | Reparto sugerido (opcional salvo Kiro) |
 | :-: | :--- | :--- | :--- |
 | 1 | **"Karens" / Adultos abusivos + Karma poético** | Kiro está herido o en desventaja → una adulta egoísta exige quitarle su lugar/objeto por una ridiculez → Kiro le sigue la corriente con malicia cómica → justicia poética exagerada. | **Kiro** (`Puck`), **Karen** (`Kore`), **Rocco** como paramédico/gerente/chofer (`Orus`). |
 | 2 | **Crush escolar / Tradiciones curiosas / Romance inocente** | Regla curiosa (curita con nombre, botón, borrador) o proximidad incómoda (dormirse en su hombro 4 horas) → Kiro protege el secreto o se queda tieso → giro tierno/cómico al final. | **Kiro**, **Mía/Sora** (`Kore`) o **Nube** (`Leda`), **Beto** (`Fenrir`). |
 | 3 | **El Bully ("el que me molesta") + Secreto o Empatía** | Humillación pública recurrente frente a todo el salón o la crush → ironía dramática conocida solo por la audiencia (su papá es chofer/alumno de Kiro, o Kiro lo cuida) → revelación o pacto empático que desarma al bully. | **Kiro**, **Dante** o **Vex** como bully (`Charon`/`Orus`), **Rocco** como papá/director, **Mía**. |
 | 4 | **Caos escolar, familia mexicana y Roblox IRL** | Situación escolar silenciosa que escala al absurdo (ej. proyector conectado mientras la maestra juega un obby y muere 23 veces) → involucra a todo el salón/director → **giro familiar sorpresa** (era mamá jugando en la cuenta de la hermanita). | **Kiro**, **Maestra/Mamá** (`Kore`), **Hermanita** (`Leda`), **Rocco** como director, **Beto**. |
-| 5 | **Superpoder con "maldición" o Parodia *High-Concept*** | Premisa fantástica en primera persona con desventaja cómica diaria (visión de rayos X que no se apaga, parar el tiempo, cada mentira se cumple, volar con 10 extintores y romper el cielo pintado estilo *El Show de Kiro*). | **Kiro**, **Beto**, **Nube**, **Dante**, **Rocco**. |
+| 5 | **Superpoder con "maldición" o Parodia *High-Concept* cotidiana** | Premisa fantástica ligera con desventaja cómica diaria (visión de rayos X que no se apaga, parar el tiempo, cada mentira se cumple). | **Kiro**, **Beto**, **Nube**, **Dante**, **Rocco**. |
+
+---
+
+### Sección 2 — Premisas Adictivas *High-Concept* y Vacíos Legales Estilo `@CusterkBloxy` (Calidad V8 `Kiro Blox`)
+
+> [!CAUTION]
+> **PROHIBICIÓN ESTRICTA DE REBAJAR LA CALIDAD VISUAL:** Queda **100 % prohibido** imitar la estética visual, las caras simples, la iluminación plana o la animación básica de `@CusterkBloxy`. De `@CusterkBloxy` se adopta **exclusivamente su ingeniería narrativa de retención viral**. Toda historia de **Sección 2** debe producirse **100 % con nuestro estándar visual y sonoro superior V8**: Kiro inmutable (Fedora carbón + cinta carmesí + bufanda `R` + traje grafito HD), elenco (opcional salvo Kiro) 100 % `Blocky R6` con `Asset ID`s reales del catálogo de Roblox, caras 2D de estudio (**cero `PIL.ImageDraw`**), peinados femeninos UGC en 2 piezas (`_head` + `_drape`), props héroe esculpidos y animados en `Grip`, triple compuerta `verify_no_collisions` + `verify_no_camera_occlusions` + `verify_hero_facing_camera`, sonido gancho `shorts_scroll_hook` en `0.00 s`, voces expresivas `gemini-3.8-flash-tts` y alta densidad de SFX reales `CC0-1.0` a `-14.5 LUFS`.
+
+Los 7 pilares obligatorios de ingeniería narrativa de **Sección 2** (extraídos de los Shorts de `22M–35.8M` de vistas):
+1. **Gancho `0:00–0:02` de Regla del Mundo + Amenaza Personal Inmediata:** Cero saludos ni introducción. La oración 1 plantea una regla física o paradoja instantáneamente visualizable (*"En mi escuela, si alguien pisa tu sombra, tienes que obedecerlo todo el día"* / *"En este pueblo cada escalón que subes cuesta un peso"*); la oración 2 fija la amenaza urgente o límite personal, abriendo siempre en `0.00 s` con `shorts_scroll_hook` + zoom/motion-blur radial.
+2. **Contador / Marcador Numérico Vivo en Pantalla:** Incluir un marcador 3D en el escenario y/o contador visual que cambia con cada golpe narrativo (`ALUMNOS LIBRES: 30 → 29 → 2 → 1 → 30`, reloj `09:00 → 12:00 → 18:00`, saldo `$1 → $10,000`) para generar urgencia visual imposible de ignorar al hacer *scroll*.
+3. **Antagonista Monopolista / Abusador de la Regla:** Un villano arrogante (**Dante**, **Vex**, un adulto con poder o un antagonista nuevo creado para la historia) explota una herramienta o monopolio injusto (reflector gigante `SOL-3000`, elevador único, pintura total) para someter a todos.
+4. **Escalada en 3 Intentos Fallidos con Reloj / Días (`15 % – 55 %`):** Tres soluciones de sentido común en golpes rápidos de `6–8 s` que fracasan cómicamente mientras se cierra el reloj y caen los aliados (recurrentes como **Beto**/**Mía** o personajes nuevos), elevando la presión hasta dejar a Kiro solo (`LIBRES: 1`).
+5. **Giro de Ingenio "Vacío Legal 200 IQ" (`55 % – 78 %`):** En el punto más desesperado, Kiro aprovecha la letra exacta o la física real de la regla sin romper ninguna norma (ej. a las `12:00 PM` del mediodía la sombra cabe bajo sus propios tenis + usar una charola metálica espejo para rebotar el reflector y estirar la sombra del villano hasta su zapato).
+6. **Contraataque + Reversión Kármica + Doble Remate / Embudo Opcional (`78 % – 97 %`):** El villano queda atrapado dentro de su propia regla (con *Impact Frame* B/N de 2 cuadros y *ComedyStop* exacto `0.0`), seguido por un segundo giro cómico en los últimos 4–5 s (ej. el Director Rocco prende faroles LED 24 horas justo antes del atardecer) y el cierre CTA de comentarios (o embudo explícito a un episodio largo cuando la historia forme parte de una saga).
+7. **Fórmula Dual de Títulos CTR (A/B):** Combinar un titular principal en primera persona con 1–2 palabras clave en `MAYÚSCULAS` + `💀` + emoji temático (`En Mi Escuela Si Pisan Tu SOMBRA Te Controlan... Y Trajeron Un REFLECTOR 💀🔦`) con una variante A/B imperativa corta estilo `@CusterkBloxy` (`NO DEJES QUE PISEN TU SOMBRA 😭🔦`).
+
+---
+
+### Sección 3 — Mundos con Regla Imposible + Excepción Secreta Estilo `@SoyGelo` (Calidad V8 `Kiro Blox`)
+
+> [!CAUTION]
+> Igual que en la Sección 2, de `@SoyGelo` se adopta **exclusivamente la estructura narrativa y el formato de título**. Queda prohibido copiar sus historias, personajes, escenarios o estética: cada premisa debe ser **original** y producirse **100 % con el estándar visual y sonoro V8** de `Kiro Blox` (Kiro inmutable, elenco `Blocky R6` con `Asset ID`s reales, caras 2D de estudio, triple compuerta anti-colisión/anti-oclusión/mirada a cámara, `shorts_scroll_hook` en `0.00 s`, `gemini-3.8-flash-tts` y `-14.5 LUFS`). Short de referencia: `sh10_nadie_puede_saltar` ("AQUÍ NADIE PUEDE SALTAR!!!").
+
+**Diferencia con la Sección 2:** en la Sección 2 Kiro gana con un **vacío legal** (lee la regla mejor que nadie); en la Sección 3 Kiro es **la única excepción secreta** a una ley de todo el mundo (pueblo, servidor, escuela) y el conflicto es **esconderla vs. usarla para salvar a todos**.
+
+Los 6 pilares obligatorios de la **Sección 3**:
+1. **Gancho `0:00–0:03` "En este [lugar] NADIE puede [acción básica de Roblox]":** la regla prohíbe una mecánica universal y reconocible del juego (saltar, correr, hablar en el chat, usar emotes, quitarse el accesorio). Oración 2 = consecuencia/castigo (*"el que salte, se va del pueblo"*), dicha por una autoridad (ej. **Rocco** como alcalde/admin/director, o un personaje nuevo).
+2. **La excepción secreta de Kiro (`5 % – 25 %`):** Kiro revela solo a la audiencia que él sí puede hacerlo y lo esconde (salto secreto a escondidas, casi lo descubren, un aliado o la crush sospecha). Ironía dramática desde el primer cuarto del Short.
+3. **HUD con UI real de Roblox que cuenta la regla:** el elemento de interfaz de la mecánica prohibida aparece en pantalla y cambia de estado con la historia (ej. botón de saltar con candado `SALTAR: BLOQUEADO → SOLO KIRO → DESBLOQUEADO`). Cumple el rol del contador vivo de la Sección 2.
+4. **Abusador de la regla + crisis que la vuelve mortal (`25 % – 60 %`):** El villano (ej. **Dante** o un personaje nuevo) lucra con la prohibición (peaje, rampa, elevador, monopolio) y luego un desastre visual (tormenta, inundación, incendio, lava) hace que la regla atrape a todos y destruye el monopolio del villano.
+5. **Clímax de revelación pública (`60 % – 80 %`):** la crush o un aliado le da el permiso emocional en 1–2 palabras (*"Kiro… salta."*) → Kiro usa su excepción a la vista de todos con *Impact Frame* B/N + `ComedyStop` → rescata al pueblo **incluyendo al villano**.
+6. **Veredicto de la autoridad + remate kármico del villano (`80 % – 100 %`):** la autoridad cambia la regla para todos y el villano, al usar por primera vez la libertad que antes explotaba, sufre un remate absurdo (*"saltó tan alto… que nunca volvió a bajar"*) cerrado por la autoridad con una línea seca que explica la regla (*"Por eso estaba prohibido."*). Después, pregunta CTA *"¿Y tú qué harías si en tu pueblo nadie pudiera [acción]?"*.
+
+**Títulos de la Sección 3:** principal **corto, gritado y casi todo en `MAYÚSCULAS`** con signos múltiples + 2 emojis (`AQUÍ NADIE PUEDE SALTAR!!! 😱🚫`), con A/B en primera persona que delata la excepción (`En Este Pueblo De Roblox NADIE PUEDE SALTAR... Menos Yo 😳`) o el giro emocional (`Mi Botón De SALTAR Era Un Secreto... Hasta Que El Río Se Desbordó 😭🌊`). En la portada: la regla como titular (`NADIE PUEDE SALTAR!!!`) + cinta con la excepción (`...MENOS YO`) y Kiro usando su excepción mientras los demás no pueden.
 
 ---
 
@@ -58,14 +99,14 @@ Todo guion de Short debe encajar en una de estas 5 fórmulas probadas:
 ## 4. Dirección Visual `9:16` (`1080×1920`), Props Literales y Zonas Seguras
 
 ### A. Especificaciones de Render, Cámara, Iluminación y Anti-Colisión
-- **Formato de video:** `1080×1920` vertical (`9:16`), **`30 fps` exactos**, `h264_amf` (`CQP 18`, `yuv420p`, `High`, `+faststart`, `AAC 256 kbps 48 kHz`), masterizado con `audio_library/studio_mixer.py` a **`-14.5 LUFS`** (`True Peak <= -1.5 dBFS` en WAV / `<= -1.2 dBFS` en MP4).
+- **Formato de video:** `1080×1920` vertical (`9:16`), **`30 fps` exactos**, `h264_amf` (`CQP 18`, `yuv420p`, `High`, `+faststart`, `AAC 256 kbps 48 kHz`), masterizado con `audio_library/studio_mixer.py` a **`-14.5 ± 0.5 LUFS`** (`True Peak <= -1.5 dBFS` en WAV y en MP4).
 - **Cámara vertical dinámica `3/4` (PROHIBIDOS los frontales planos a `0°`):** abrir `0:00` y los golpes cómicos con *zoom* / **motion blur radial**; usar ángulos dinámicos `3/4` (`20°–35°`), *over-the-shoulder*, picados suaves y contrapicados con cortes cada `2–4 s` y poses asimétricas *Moon Animator* (`moon_poses_v6.py`).
 - **Iluminación cálida V8 (*Roblox Future Lighting*):** prohibidas las paredes grises planas de consultorio; iluminar interiores con ventanas laterales cálidas, rayos de sol (`v6_godray`), separación por *rim light* y *bokeh* suave igual que `demo_1min_v2`.
 - **Estándar visual estricto (`catalogo-assets-roblox.md` + `motor-roblox-studio.md`):**
   - **Caras 2D:** prohibido `PIL.ImageDraw`; usar únicamente `faces_ugc_v5/` y láminas `3×3` de estudio (`image-generator` sobre `#F5CBA7` extraídas sin halos).
   - **Cabello y Ropa:** usar los 11 peinados femeninos icónicos en tendencia con **láminas fluidas Blender UGC de 2 piezas (`_head` + `_drape`) + textura sedosa anisotrópica `1024×1024`** (cero "tubos/salchichas"); Kiro usa siempre su traje HD, Fedora y bufanda `R` exactos de `ugc_meshes_clothing_v6.py`, y el elenco secundario usa el mismo motor textil HD `1024×1024`.
   - **Consistencia 100 % por personaje y continuidad lógica de props:** prohibido cambiar el peinado o perder el accesorio firma de un personaje entre planos de un mismo Short (ej. Mía conserva su mismo peinado UGC 2-piezas y audífonos `103775102214248` en todas sus apariciones). Prohibido mostrar un prop en su estado "después" antes de que ocurra la acción física en pantalla (ej. el tupper entra liso sin nota, manos reales lo abren y pegan la notita antes del plano de lectura).
-  - **Doble compuerta automática obligatoria antes de QA/render (`verify_no_collisions` + `verify_no_camera_occlusions`):** validar distancia entre personajes `>= 2.15 u.` (cero *clipping* de Fedora, sillas o pupitres) y auditar por frustum inicio (`5 %`), mitad (`50 %`) y fin (`95 %`) de todos los planos `scene` garantizando `z_cam >= 1.85 u.` y cero geometría o personajes tapando la cámara o al sujeto principal.
+  - **Triple compuerta automática obligatoria antes de QA/render (`verify_no_collisions` + `verify_no_camera_occlusions` + `verify_hero_facing_camera`):** validar distancia horizontal entre personajes `>= 2.15 u.` cuando su diferencia de altura es `< 6 u.` (cero *clipping* de Fedora, sillas o pupitres; salvo contacto deliberado), auditar por frustum inicio (`5 %`), mitad (`50 %`) y fin (`95 %`) de todos los planos `scene` garantizando `z_cam >= 1.85 u.` y cero geometría o personajes tapando la cámara o al sujeto principal, y confirmar que el sujeto principal de cada plano mira a cámara (`cos >= 0.45`) salvo planos de espalda deliberados.
 
 ### B. Props Héroe Esculpidos con Animación Propia y Ambientación Mexicana
 - **Props esculpidos y animados (nivel Espada Solar / Gomita — CERO esferas o cajas crudas):** todo objeto destacado debe modelarse con curvas suaves (`_loft_grid_smooth` / torneados), materiales PBR (`METAL`/`GLASS_JELLY`/`NEON`), **sujeción real al `Grip` de las manos** (`l_hand_m`/`r_hand_m`) y **animación propia por cuadro** (ej. araña con 8 patas articuladas rebotando, celular con ondas acústicas 3D y vibración, tupper `GLASS_JELLY` con tapa abriéndose + vapor `GPUParticleSystem` + notita con curvatura real de papel, cuaderno con hojas curvadas + espiral 3D + lápiz trazando en mano).
@@ -90,7 +131,7 @@ Todo guion de Short debe encajar en una de estas 5 fórmulas probadas:
 3. **Fase 3 — Capturas QA `1080×1920` (`qa/`) y validación comparativa rigurosa:** exportar 14–18 fotogramas clave (gancho `0:00`, todas las expresiones de Kiro, mujeres y secundarios, props esculpidos/animados legibles, subtítulos blanco/rojo y cierre `SUSCRÍBETE`), verificar `0 colisiones` y **compararlas visualmente** contra `demo_1min_v2/qa_v8/` y capturas reales de `@Baamcito`. Corregir cualquier rostro, cabello, prenda, prop o *clipping* antes de lanzar el render completo.
 4. **Fase 4 — Render GPU `1080×1920 @ 30 fps`:** usar `DemoV6Engine` / `AsyncFFmpegPBOPipe` con batching estático de sets y `--shadow-size 2048`.
 5. **Fase 5 — Verificación obligatoria, Portada GPU Ultra y Carpeta Limpia Local (`shorts/Short_XX_<Nombre>/`):**
-   - Validar el MP4 con `ffprobe` (`1080×1920`, `30/1` fps, conteo exacto de cuadros, H.264/AAC) y `ffmpeg -af ebur128=peak=true` (`~-14.5 LUFS`, `TP <= -1.2 dBFS`).
+   - Validar el MP4 con `ffprobe` (`1080×1920`, `30/1` fps, conteo exacto de cuadros, H.264/AAC) y `ffmpeg -af ebur128=peak=true` (`-14.5 ± 0.5 LUFS`, `TP <= -1.5 dBFS`; si el AAC sube el pico, aplicar un limitador suave en el remux).
    - Generar en local (excluido de Git vía `.gitignore`) una carpeta limpia de entrega **`shorts/Short_XX_<Nombre>/`** sin scripts `.py` ni temporales que incluya:
      1. **`Short_XX_<Nombre>.mp4`**: *hardlink* NTFS al MP4 final (`0 MB` extra en disco).
      2. **Portada vertical oficial `9:16` (`1080×1920`, sombras `4096`, `PNG` + `JPG < 2 MB`)** y respaldo horizontal `16:9` (`1920×1080`, `JPG < 2 MB`): cero *speedlines* cruzando caras (solo perímetro exterior), titular 3D sticker despejado `>= 24 px` arriba de sombreros/cabellos (verificado con `project_world_to_px`), poses de brazos que no apunten directo al lente y zona inferior `y >= 1520 px` libre para la UI de YouTube Shorts.

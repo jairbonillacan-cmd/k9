@@ -6,10 +6,10 @@ description: "Regla estándar permanente de producción visual y motor 3D GPU de
 # Regla del Motor Roblox Studio V8 y Producción del Canal `Kiro Blox`
 
 Esta regla es el estándar permanente de producción visual y técnica para **todos los próximos episodios y videos del canal `Kiro Blox`** (formatos de **1, 10, 15 o 30 minutos**). Trabaja en conjunto con:
-- **Audio y voces:** `.agents/rules/audio-gemini-tts.md` (`gemini-3.8-flash-tts`, Vertex AI `v1beta1`, `es-419` mexicano juvenil, 48 kHz PCM, reparto fijo y EBU R128).
+- **Audio y voces:** `.agents/rules/audio-gemini-tts.md` (`gemini-3.8-flash-tts`, Vertex AI `v1beta1`, `es-419` mexicano juvenil, 48 kHz PCM, voz fija por personaje y EBU R128).
 - **Render GPU local:** regla global `video-render-gpu.md` (ModernGL OpenGL 3.3 Core + FFmpeg `h264_amf` / `hevc_amf`).
 - **Catálogo real de Roblox, diseño R6 femenino/secundario y expresiones 2D:** `.agents/rules/catalogo-assets-roblox.md` (`https://rolimons.com/roblox-catalog` y `https://roblox.com/catalog`).
-- **YouTube Shorts verticales (`9:16`, `1080×1920`):** `.agents/rules/shorts-kiro-baam.md` (estructura narrativa estilo `@Baamcito`, props literales, zonas seguras y carpeta aislada `shorts/shXX_<slug>/`).
+- **YouTube Shorts verticales (`9:16`, `1080×1920`):** `.agents/rules/shorts-kiro-baam.md` (3 secciones editoriales `@Baamcito` / `@CusterkBloxy` / `@SoyGelo`, props literales, zonas seguras y carpeta aislada `shorts/shXX_<slug>/`).
 
 ---
 
@@ -23,10 +23,21 @@ Esta regla es el estándar permanente de producción visual y técnica para **to
   - **Traje grafito/negro tejido HD 1024×1024** (`MaterialMode.FABRIC` con *grazing rim light* `rim_str = 0.62` para separación limpia sobre fondos oscuros).
   - **Rig facial multicapa GPU (`faces_ugc_v5/`):** ojos, cejas independientes, párpados de parpadeo, boca animada y FX faciales (gota de sudor, vena de enojo, sombra *gloom*).
 
-### Elenco Recurrente (Alineado con `.agents/rules/audio-gemini-tts.md`)
+### Política de Elenco (Fuente Única para Shorts y Episodios)
+- **Kiro es el ÚNICO personaje indispensable:** aparece en todo Short y episodio del canal con su identidad inmutable (arriba) y su voz `Puck`.
+- **Todo el elenco secundario es OPCIONAL:** no es obligatorio usar a Beto, Mía, Dante, Rocco, Nube ni a ningún personaje recurrente. Úsalos **solo cuando la historia se beneficie** (rival reconocible, continuidad de saga, química ya establecida). Si el papel no encaja con un recurrente, **crea un personaje nuevo** (ej. una Karen, un chofer, un alcalde, un vecino, una abuelita) en lugar de forzar a un recurrente en un rol que no le corresponde.
+- **Reglas para personajes nuevos (mismo estándar V8, cero rebaja de calidad):**
+  1. Cuerpo 100 % `Blocky R6`, ropa/peinado/accesorios con `Asset ID`s reales del catálogo (`catalogo-assets-roblox.md`), textiles HD `1024×1024` y caras 2D de estudio (prohibido `PIL.ImageDraw`).
+  2. Declararlo en el `cast` del `script_shXX.json` / `script_epXX.json` con: nombre, rol, look (Asset IDs), voz `gemini-3.8-flash-tts` (`voiceName`) y *prompt* base de estilo. La voz se mantiene fija durante todo el video.
+  3. Su voz debe distinguirse claramente de las demás voces de la **misma escena**; se permite reutilizar un `voiceName` de un recurrente si ese recurrente no aparece en el video.
+  4. Nombre propio corto y fácil de pronunciar en `es-419` (que `faster-whisper` lo reconozca); evitar nombres que se confundan con los recurrentes.
+  5. Si un personaje nuevo vuelve a aparecer en otro video, se promueve a recurrente: se documenta su look y voz en esta tabla y en `audio-gemini-tts.md`.
+- **Si se usa un recurrente, se respeta su identidad completa** (look, accesorio firma, voz y personalidad base). Se le puede cambiar el **rol situacional** (Rocco como alcalde, director, chofer o papá) pero no su apariencia ni su voz.
+
+### Elenco Recurrente Opcional (Alineado con `.agents/rules/audio-gemini-tts.md`)
 | Personaje | Rol visual / Accesorios clave | Voz fija (`es-419`) |
 | :--- | :--- | :--- |
-| **Kiro** | Protagonista / narrador. Traje grafito `FABRIC`, Fedora carbón + cinta roja, bufanda `R`. | `Puck` |
+| **Kiro** *(indispensable)* | Protagonista / narrador. Traje grafito `FABRIC`, Fedora carbón + cinta roja, bufanda `R`. | `Puck` |
 | **Beto** | Mejor amigo. Ropa `FABRIC` deportiva, gorra UGC (`v6_cap_beto`) + cabello esculpido (`v6_hair_beto`) sin *Z-fighting*, mochila. | `Fenrir` |
 | **Nube** | Aliada energética. Sudadera `FABRIC` vibrante, gorro tejido (`v6_beanie_nube`) + cabello esculpido (`v6_hair_nube`). | `Leda` |
 | **Dante** | Rival capitán Rango S. Armadura dorada `MaterialMode.METAL`, capa dinámica, cabello puntiagudo (`v6_hair_dante`) y Espada Solar (`v6_solar_guard` + `v6_solar_blade`). | `Charon` |
@@ -78,9 +89,10 @@ Todo episodio nuevo **debe importar y reutilizar** esta arquitectura base ubicad
 10. **Ropa HD nivel V8 obligatoria:** Kiro conserva siempre su traje grafito tejido HD `1024×1024`, Fedora carbón y bufanda roja `R` exactos de `demo_1min_v2/v6/ugc_meshes_clothing_v6.py` (`generate_v6_hd_clothing`). Todos los personajes secundarios deben usar plantillas reales o texturas `1024×1024` creadas con el mismo motor textil HD (costuras, cierres, pliegues, AO de borde y calzado detallado; prohibida la ropa plana).
 11. **Props héroe esculpidos + animación propia + `Grip` real:** Prohibido usar esferas o cajas crudas para objetos destacados. Todo prop héroe debe tener el nivel artesanal de la Espada Solar / Gomita (`_loft_grid_smooth`, perfiles torneados suaves, materiales `METAL`/`GLASS_JELLY`/`NEON`), **animación propia por cuadro** (ej. patas articuladas, ondas 3D, apertura de tapa, vapor GPU, trazado de lápiz) y sujeción real a la matriz `Grip` de las manos (`l_hand_m`/`r_hand_m`), nunca flotando ni incrustado en el torso.
 12. **Anti-colisión + anti-oclusión de cámara estricta + cámara dinámica `3/4` + iluminación cálida V8:**
-    - Ejecutar **ambas** verificaciones automáticas antes de cualquier QA o render MP4 final:
-      1. **Anti-colisión entre personajes (`verify_no_collisions`):** distancias/cajas límite (*bounding boxes*) entre personajes (`>= 1.9–2.15` unidades salvo contacto deliberado), asegurando que alumnos sentados nunca atraviesen respaldos ni pupitres y que sombreros/accesorios nunca se incrusten en otros personajes.
+    - Ejecutar **las tres** verificaciones automáticas antes de cualquier QA o render MP4 final:
+      1. **Anti-colisión entre personajes (`verify_no_collisions`):** distancias/cajas límite (*bounding boxes*) entre personajes (`>= 2.15` unidades en el plano horizontal cuando la diferencia de altura es `< 6 u.`, salvo contacto deliberado como cargar o tomarse de la mano), asegurando que alumnos sentados nunca atraviesen respaldos ni pupitres y que sombreros/accesorios nunca se incrusten en otros personajes.
       2. **Anti-oclusión de cámara por frustum (`verify_no_camera_occlusions`):** auditar inicio (`5%`), mitad (`50%`) y fin (`95%`) de **todos los planos `scene`** para garantizar cero geometría opaca bloqueando el lente (`z_cam < 1.85 u.`) y cero personajes secundarios interponiéndose frente al sujeto principal.
+      3. **Sujeto mirando a cámara (`verify_hero_facing_camera`):** en cada plano, el personaje principal del plano debe orientarse hacia la cámara (`cos >= 0.45` entre su frente y el vector a cámara), salvo planos de espalda deliberados y declarados.
     - **Prohibidos** los planos frontales planos a `0°` tipo foto de credencial y las paredes grises frías de oficina. Usar ángulos dinámicos `3/4` (`20°–35°`), picados, contrapicados, poses asimétricas *Moon Animator* (`moon_poses_v6.py`) e iluminación cálida *Roblox Future Lighting* con ventanas, rayos de sol (`v6_godray`), *rim light* y *bokeh*.
     - Antes de lanzar el render MP4 final, comparar siempre las capturas QA visualmente contra `demo_1min_v2/qa_v8/` y capturas reales de `@Baamcito`.
 
@@ -104,5 +116,5 @@ Ejecutar estas **5 fases en orden** para cada episodio en `episodios/epXX_<slug>
    - Renderizar a `1920×1080 @ 30 fps` (`yuv420p`, `High`, `CQP 18/19`, `+faststart`, `AAC 256 kbps 48 kHz`) usando **`AsyncFFmpegPBOPipe`** y sets cacheados en VRAM.
    - Usar **`--shadow-size 2048 --skip-review-clips`** por defecto para episodios largos de 10–30 minutos (calidad visual prácticamente idéntica a `4096` en 1080p, `PSNR 49.7–99.99 dB`), o **`--shadow-size 4096`** cuando se requiera modo Ultra explícito.
 5. **Fase 5 — Verificación obligatoria y miniatura hero:**
-   - Validar el MP4 final con `ffprobe` (resolución `1920×1080`, `30/1` fps exactos, conteo exacto de cuadros, duración y streams H.264/AAC) y con `ffmpeg -af ebur128=peak=true` (`~-14.5 LUFS`, `TP <= -1.2 dBFS`).
+   - Validar el MP4 final con `ffprobe` (resolución `1920×1080`, `30/1` fps exactos, conteo exacto de cuadros, duración y streams H.264/AAC) y con `ffmpeg -af ebur128=peak=true` (`-14.5 ± 0.5 LUFS`, `TP <= -1.5 dBFS`; si el AAC sube el pico, aplicar un limitador suave en el remux sin re-renderizar video).
    - Revisar visualmente clips/cuadros de muestra clave (inicio, clímax/Impact Frames y cierre CTA) y generar la miniatura `1920×1080` estilo Baam/Roblox (`compose_youtube_thumbnail_v6`).

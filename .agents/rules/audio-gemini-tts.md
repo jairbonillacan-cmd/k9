@@ -1,6 +1,6 @@
 ---
 trigger: always_on
-description: "Regla indispensable permanente (always_on) de audio y síntesis de voces para todos los videos, Shorts y episodios del canal Kiro Blox: Google Cloud gemini-3.8-flash-tts (Vertex AI v1beta1 en cs-project-mooqtiqs con ADC de gcloud, fallback automático a gemini-2.5-pro-tts), PCM sin compresión a 48 kHz, es-419 mexicano juvenil consistente, etiquetas expresivas (<laugh>, <sigh>, <short pause>), reparto fijo, sonido gancho 0:00 (shorts_scroll_hook) y mezcla editorial EBU R128."
+description: "Regla indispensable permanente (always_on) de audio y síntesis de voces para todos los videos, Shorts y episodios del canal Kiro Blox: Google Cloud gemini-3.8-flash-tts (Vertex AI v1beta1 en cs-project-mooqtiqs con ADC de gcloud, fallback automático a gemini-2.5-pro-tts), PCM sin compresión a 48 kHz, es-419 mexicano juvenil consistente, etiquetas expresivas (<laugh>, <sigh>, <short pause>), voz fija por personaje (solo Kiro/Puck indispensable), sonido gancho 0:00 (shorts_scroll_hook) y mezcla editorial EBU R128."
 ---
 
 # Regla de Síntesis de Voces y Audio Editorial (`gemini-3.8-flash-tts`)
@@ -75,9 +75,14 @@ payload = {
 
 ---
 
-## 4. Reparto Base Consistente del Proyecto
+## 4. Voces Fijas por Personaje (Recurrentes y Nuevos)
 
-Mantén siempre la misma voz y *prompt* base para personajes recurrentes (y define un perfil fijo documentado si se agregan personajes nuevos):
+**Solo Kiro (`Puck`) es indispensable en cada video.** El resto del elenco es opcional y puede sustituirse por personajes nuevos según la historia (política completa en `motor-roblox-studio.md` → *Política de Elenco*). Reglas de voz:
+- Un personaje recurrente conserva **siempre** su `voiceName` y *prompt* base de la tabla.
+- Un personaje nuevo declara en el `cast` del guion su `voiceName` (`Kore`, `Fenrir`, `Leda`, `Charon`, `Orus` u otra voz `gemini-3.8-flash-tts` disponible) + *prompt* base, fijos durante todo el video. Puede reutilizar la voz de un recurrente que **no** aparezca en ese video, pero nunca la de otro personaje de la misma escena (ni `Puck`, reservada a Kiro).
+- Si el personaje nuevo se vuelve recurrente, se agrega a esta tabla.
+
+Voces de los personajes recurrentes:
 
 | Personaje | Voz (`voiceName`) | Dirección base constante (`es-419` mexicano juvenil) |
 | :--- | :--- | :--- |
@@ -122,4 +127,4 @@ Mantén siempre la misma voz y *prompt* base para personajes recurrentes (y defi
      - Todo YouTube Short vertical (`9:16`, bajo `shorts/shXX_<slug>/`) **debe abrir siempre en el segundo exacto `0.00 s`** con el activo oficial fijo **`shorts_scroll_hook`** (`audio_library/sfx/transitions_ui/shorts_scroll_hook.wav`, WAV `48 kHz` 16-bit estéreo `100 % CC0-1.0`, cero síntesis NumPy), registrado en `audio_library/manifest.json` y en `SFX_ALIAS_LAYERS` de `audio_library/studio_mixer.py`.
      - **Separación espectral en 3 bandas (`0.34 s`):** (a) transiente táctil + destello brillante `> 4.1 kHz` en `0.000 s` para cortar el *scroll* en bocinas de celular, (b) *whip-whoosh* rápido en `~0.018 s` con recorte de medios acompañando el *zoom-in* inicial y (c) *sub-punch* mono limpio estrictamente `< 140 Hz`, manteniendo libre la banda vocal **`250 Hz – 3.8 kHz`** cuando entra la primera palabra hablada de Kiro en `t ≈ 0.12 s`.
      - **Automatización obligatoria en el mezclador:** `mix_episode_real_audio(..., include_shorts_hook=True)` (además auto-activado cuando detecta rutas bajo `/shorts/`) ejecuta `ensure_shorts_scroll_hook()`, inyecta `SFXEvent(0.00, "shorts_scroll_hook", ...)` con *ducking* inicial de BGM y bloquea *whooshes* de apertura duplicados en `0.00–0.22 s`, manteniendo **`-14.5 LUFS`** y **`True Peak <= -1.5 dBFS`**.
-   - **Monetización 100 % limpia y procesamiento de mezcla:** El catálogo activo (`Original-Lyria-VertexAI` + `CC0-1.0`) requiere **cero atribución obligatoria** y es **100 % libre de Content ID**. `studio_mixer.py` aplica *crossfades* musicales de potencia constante, cortes cómicos en seco (`0.0` exacto en el bus BGM + *record scratch* real), hueco dinámico de EQ vocal en **`250 Hz – 3.8 kHz`**, *sidechain ducking* adelantado y masterización doble pasada lineal EBU R128 a **`-14.5 LUFS`** (`True Peak <= -1.5 dBFS` en WAV, `<= -1.2 dBFS` en MP4 AAC) verificada con `ffmpeg -af ebur128=peak=true`.
+   - **Monetización 100 % limpia y procesamiento de mezcla:** El catálogo activo (`Original-Lyria-VertexAI` + `CC0-1.0`) requiere **cero atribución obligatoria** y es **100 % libre de Content ID**. `studio_mixer.py` aplica *crossfades* musicales de potencia constante, cortes cómicos en seco (`0.0` exacto en el bus BGM + *record scratch* real), hueco dinámico de EQ vocal en **`250 Hz – 3.8 kHz`**, *sidechain ducking* adelantado y masterización doble pasada lineal EBU R128 a **`-14.5 LUFS`** (`True Peak <= -1.5 dBFS` tanto en el WAV como en el MP4 AAC final; tolerancia de sonoridad `-14.5 ± 0.5 LUFS`) verificada con `ffmpeg -af ebur128=peak=true`.
