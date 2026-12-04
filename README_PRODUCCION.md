@@ -15,7 +15,7 @@ Videos Roblox Baam/
 │       ├── catalogo-assets-roblox.md   # Catálogo real Roblox, R6 100%, 11 peinados UGC 2-piezas y caras 2D de estudio
 │       ├── guion-historias.md          # Fase 0 de historia: loglines, beat sheet, siembra/pago, story_lint.py y rúbrica 4.0/5
 │       ├── motor-roblox-studio.md      # Motor visual V8, identidad Kiro, anti-colisión/anti-oclusión y flujo en 5 fases
-│       ├── shorts-estilo3-fabula.md    # ★ Estilo 3 (105–135 s): fábula de regla imposible, elenco rotativo, 100 % Motor V8
+│       ├── shorts-estilo3-fabula.md    # ★ Estilo 3 (105–155 s): 4 sub-variantes (3A/3B/3C/3D), Filtro Anti-Flop, elenco rotativo, 100 % Motor V8
 │       └── shorts-kiro-baam.md         # Shorts 9:16 estilo @Baamcito, gancho 0:00, continuidad props y entrega/portadas locales
 ├── README_PRODUCCION.md                # Esta guía operativa y benchmarks reales
 ├── assets_roblox_catalog/              # ★ CATÁLOGO REAL ROBLOX (manifiesto, builder UGC 2-piezas y decals faciales 512x512)
@@ -75,13 +75,14 @@ Videos Roblox Baam/
 │   └── Short_XX_<Nombre>/              # Carpeta limpia de publicación (MP4 hardlink, portadas 9:16/16:9, título y descripción)
 ├── canal_youtube/                      # Branding local del canal (perfil, portada/banner y descripción — solo local vía .gitignore)
 ├── guiones_desarrollo/                 # ★ DESARROLLO NARRATIVO FASE 0 (versionado en Git)
-│   ├── banco_premisas.md               # Premisas de Shorts (Estilos 1, 2 y E1–E10 Estilo 3)
+│   ├── banco_premisas.md               # Premisas de Shorts (Estilos 1, 2, E1–E10 Estilo 3 y Tier-S S1–S8)
 │   ├── estilo3_estudio_referencias.md  # Estudio de 7 Shorts virales (transcripciones + mecánica narrativa)
+│   ├── mapa_viralidad_guiones.md       # Mapa empírico de viralidad (65+ Shorts comparados + 19 guiones verbatim)
 │   └── ep2_propuestas_beat_sheet.md    # Propuestas de beat sheet para Episodio 2
 ├── historia_15min/                     # Entregable Episodio 1 (15 min) cerrado — NO modificar
 ├── piloto_1min/                        # Entregables piloto históricos cerrados — NO modificar
 └── referencias/                        # Referencias visuales de dirección de arte (solo local vía .gitignore)
-    └── estilo3_shorts/                 # 31 capturas de historia organizadas por Short + README índice
+    └── estilo3_shorts/                 # 32 capturas de historia organizadas por Short + README índice
 ```
 
 ---

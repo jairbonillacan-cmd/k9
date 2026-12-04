@@ -1,6 +1,6 @@
 ---
 trigger: always_on
-description: "Regla permanente para YouTube Shorts Estilo 3 de Kiro Blox (Fábula de Regla Imposible, 105–135 s): estructura de 6 actos, sub-variantes 3A/3B/3C, rotación obligatoria de elenco manteniendo solo a Kiro fijo, y estándar visual 100 % Motor V8."
+description: "Regla permanente para YouTube Shorts Estilo 3 de Kiro Blox (Fábula de Regla Imposible, 105–155 s): 4 sub-variantes (3A/3B/3C/3D), filtro Anti-Flop, estructura de 6 actos, elenco rotativo con solo Kiro fijo, y estándar visual 100 % Motor V8."
 ---
 
 # Regla Oficial de YouTube Shorts Estilo 3 (`Kiro Blox`) — Fábula de Regla Imposible
@@ -8,21 +8,30 @@ description: "Regla permanente para YouTube Shorts Estilo 3 de Kiro Blox (Fábul
 **Regla Indispensable Permanente (`always_on`).** Define el **Estilo 3** de YouTube Shorts verticales (`1080×1920`, `9:16`): **Fábula de Regla Imposible ("En este pueblo / En este mundo")**. Se suma al Estilo 1 (`50–60 s` Rápido) y al Estilo 2 (`95–120 s` Storytime `@Baamcito`), y trabaja junto con `.agents/rules/motor-roblox-studio.md`, `.agents/rules/catalogo-assets-roblox.md`, `.agents/rules/shorts-kiro-baam.md`, `.agents/rules/audio-gemini-tts.md` y `.agents/rules/guion-historias.md`.
 
 - **Estudio completo y transcripciones de referencia:** [`guiones_desarrollo/estilo3_estudio_referencias.md`](../../guiones_desarrollo/estilo3_estudio_referencias.md)
+- **Mapa empírico de viralidad (`65+` Shorts y `19` guiones):** [`guiones_desarrollo/mapa_viralidad_guiones.md`](../../guiones_desarrollo/mapa_viralidad_guiones.md)
 - **Capturas de referencia narrativa (local):** [`referencias/estilo3_shorts/`](../../referencias/estilo3_shorts/README.md)
 
 ---
 
-## 1. Identidad del Estilo 3 y Sub-variantes Oficiales
+## 1. Identidad del Estilo 3, Sub-variantes y Filtro Anti-Flop
 
-- **Duración objetivo:** **`105–135 s`** (`~290–390 palabras`, ritmo **`150–195 ppm`**).
+- **Duración objetivo:** **`105–155 s`** (`~290–430 palabras`, ritmo **`150–195 ppm`**; *sweet spot* `115–135 s`, extendible hasta `155 s` en arcos de *exploit* económico o infiltración con contador).
 - **Premisa cero lore:** se entiende en 2 segundos sin conocer el canal. Prohibido mencionar gremios, rangos o continuidad de episodios largos.
-- **Alternar entre las 3 sub-variantes oficiales** para evitar historias repetitivas:
+- **Alternar entre las 4 sub-variantes probadas** para evitar historias repetitivas:
 
 | Sub-variante | Tono y motor del giro | Cierre obligatorio |
 | :-: | :--- | :--- |
 | **3A — Monstruo Incomprendido / Regla Literal** | Comedia + corazón. La amenaza temida no es malvada: está sola, tiene cosquillas, es educada o sigue una regla literal. | Justicia poética + **CTA ligado a la regla** (`"Suscríbete y..."` / `"Dale like y suscríbete..."`). |
-| **3B — Estafa / Hipocresía de la Autoridad** | Misterio + karma. El miedo colectivo encubre el negocio, vanidad o robo de una figura de autoridad (puede combinarse con `3A`). | La autoridad paga con su propia ley o rasgo sembrado + **CTA ligado a la regla**. |
-| **3C — Terror Emotivo / Giro que Hace Llorar** | ~80 % de tensión/culpa sobrenatural + pistas inquietantes que en el último 20 % se revelan como amor, lealtad o perdón. | **Cierre poético limpio** (sin CTA verbal ni chiste que rompa la emoción; declarar `"subvariant": "3C"` en `meta`). |
+| **3B — Estafa de Autoridad o Exploit / Bug Legal** | Misterio/karma económico + motivo familiar. La autoridad lucra con el miedo **o** Kiro rompe un monopolio hallando un **"bug" legal** dentro de la propia regla. | La autoridad paga con su propia ley o sistema + **CTA ligado a la regla**. |
+| **3C — Emotivo / Contador de Vida / Giro Romántico Desgarrador** | ~80 % tensión, rechazo social o anhelo + contador/objeto sembrado → golpe de sacrificio, perdón o desamor. | **Cierre poético limpio** (sin CTA verbal ni chiste; declarar `"subvariant": "3C"` en `meta`). |
+| **3D — Giro Oscuro / Identidad Legendaria o Cuarta Pared** | El protagonista resulta ser la figura mítica temida o la historia apunta a la cámara para que el espectador complete el contador final. | Revelación final escalofriante o participativa + **CTA ligado a la regla** (`"subvariant": "3D"`). |
+
+### Filtro Anti-Flop Obligatorio (antes de escribir el guion)
+Rechaza cualquier premisa que caiga en estas 4 trampas medidas por debajo de `1.2M` vistas:
+1. **Sin persecución social ni antagonista:** prohibidas historias meramente ambientales o domésticas (*el bosque se acerca*, *casas migrando*) donde el pueblo/autoridad no acorrale al protagonista.
+2. **Terror genérico sin recontextualización:** prohibido terminar en susto cliché sin invertir moral o identitariamente las pistas previas.
+3. **POV de objetos inanimados:** evitar narrar desde objetos (*cepillo*, *auricular*) salvo justificación excepcional.
+4. **Cierre prematuro o falta de ancla visual:** nunca resolver el conflicto principal antes del `75 %` ni alargar epílogos flojos; cuando la regla lo permita, mostrar un **contador visible en escena/HUD** (`00:00`, `+$1`, `Humanos restantes: 1`, `Faltan 7 días`) para sostener la retención.
 
 ---
 
@@ -34,8 +43,8 @@ description: "Regla permanente para YouTube Shorts Estilo 3 de Kiro Blox (Fábul
 | **2** | `0:18–0:36` | `50–65` | **Ruptura del forastero (`beat: "newcomer_break"`):** entrada de **Kiro forastero** (variar detonador: vacaciones, intercambio escolar, casa de la abuela, trabajo de verano, torneo, mudanza — **prohibido** repetir *"nos mudamos un lunes"* en todos los Shorts). Kiro rompe la regla de frente (su Fedora o bufanda `R` puede detonar el conflicto), **no le pasa nada**, el entorno reacciona en dominó (3 golpes) y le ponen un apodo. |
 | **3** | `0:36–0:55` | `50–65` | **Pistas + incidente catalizador:** **2–3 pistas ambientales ocultas a simple vista** (nunca explicadas antes de tiempo) + una **víctima inocente rotativa** rompe la regla por accidente y desaparece dejando **1 prop abandonado** en el suelo. |
 | **4** | `0:55–1:12` | `40–55` | **Cerco de autoridad:** la **autoridad hipócrita rotativa** reúne al pueblo, muestra **1 rasgo físico/prop sembrado** sin explicarlo y deja a Kiro solo en el punto crítico a medianoche. |
-| **5** | `1:12–1:42` | `70–95` | **Confrontación y doble giro (`beat: "twist"`):** cara a cara / descubrimiento que **resignifica todas las pistas** de los Actos 1–3 y libera a los afectados (o revela el perdón en `3C`). |
-| **6** | `1:42–2:05` | `40–60` | **Resolución y pago (`beat: "payoff"`):** montaje de liberación con *callbacks* a los gags del Acto 1 + **justicia poética sobre la autoridad** (`3A/3B`) + **CTA temático integrado a la regla** (ej. *"Suscríbete, pero con el pie"*, *"Suscríbete o..."*) o silencio poético en `3C`. |
+| **5** | `1:12–1:42` | `70–95` | **Confrontación y doble giro (`beat: "twist"`):** cara a cara / descubrimiento / *exploit* que **resignifica todas las pistas** de los Actos 1–3 y libera a los afectados (o revela el perdón/desamor en `3C`, o identidad/cuarta pared en `3D`). |
+| **6** | `1:42–2:30` | `40–65` | **Resolución y pago (`beat: "payoff"`):** montaje de liberación con *callbacks* a los gags del Acto 1 + **justicia poética sobre la autoridad** (`3A/3B/3D`) + **CTA temático integrado a la regla** (ej. *"Suscríbete, pero con el pie"*, *"Suscríbete o..."*) o silencio poético en `3C`. |
 
 ---
 

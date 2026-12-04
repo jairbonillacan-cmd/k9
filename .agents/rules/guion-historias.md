@@ -35,7 +35,7 @@ Crear en la carpeta del Short/episodio un archivo `story_dev.md` con estas 6 pie
 
 **Storytime (`95–120 s`):** mismo esqueleto con 4–5 escenas escaladas, un mini-giro al ~50 % y doble remate.
 
-**Estilo 3 — Fábula de Regla Imposible (`105–135 s`, `290–390 palabras`, 6 actos):** regla `"En este pueblo / En este mundo..."` en `0:00` + ráfaga de 4–5 gags de mundo + Kiro forastero inmune + pistas ambientales + doble giro de recontextualización (`3A` / `3B` / `3C`). **Solo Kiro es fijo; todos los personajes secundarios rotan en cada Short.** Ver regla dedicada [`.agents/rules/shorts-estilo3-fabula.md`](shorts-estilo3-fabula.md).
+**Estilo 3 — Fábula de Regla Imposible (`105–155 s`, `290–430 palabras`, 6 actos):** regla `"En este pueblo / En este mundo..."` en `0:00` + ráfaga de 4–5 gags de mundo + Kiro forastero inmune + pistas ambientales + doble giro de recontextualización (`3A` / `3B` / `3C` / `3D`). **Solo Kiro es fijo; todos los personajes secundarios rotan en cada Short.** Ver regla dedicada [`.agents/rules/shorts-estilo3-fabula.md`](shorts-estilo3-fabula.md).
 
 **Reglas específicas de Shorts:**
 - Cada línea **escala, hace reír o revela** (si no hace ninguna, se borra).
@@ -80,7 +80,7 @@ Crear en la carpeta del Short/episodio un archivo `story_dev.md` con estas 6 pie
 | Personaje recurrente con `< 4` líneas | — | — | `0` |
 | Cierre CTA | `"Suscríbete y comenta …?"` | CTA temático con `"suscríbete"` (o poético en `3C`) | obligatorio (pregunta) |
 
-**Campos opcionales en `script_XX.json` que el linter aprovecha:** `"beat"` (`hook`, `setup`, `escalation`, `midpoint`, `low_point`, `climax`, `button`, `cta`; y en Estilo 3: `rule_hook`, `newcomer_break`, `twist`, `payoff`), `"gag": true`, `"runner": "<id>"`, `"setup_of": "<payoff_id>"`, `"payoff_of": "<payoff_id>"`. Además, a nivel de guion se puede declarar `{"meta": {"format": "short"|"short_estilo3"|"long", "subvariant": "3A"|"3B"|"3C", "payoffs": {"<id>": ["gomita", ...]}}, "blocks": [...]}`.
+**Campos opcionales en `script_XX.json` que el linter aprovecha:** `"beat"` (`hook`, `setup`, `escalation`, `midpoint`, `low_point`, `climax`, `button`, `cta`; y en Estilo 3: `rule_hook`, `newcomer_break`, `twist`, `payoff`), `"gag": true`, `"runner": "<id>"`, `"setup_of": "<payoff_id>"`, `"payoff_of": "<payoff_id>"`. Además, a nivel de guion se puede declarar `{"meta": {"format": "short"|"short_estilo3"|"long", "subvariant": "3A"|"3B"|"3C"|"3D", "payoffs": {"<id>": ["gomita", ...]}}, "blocks": [...]}`.
 
 Comando obligatorio (debe terminar con `PASS`; `WARN` se justifica en `story_dev.md`):
 ```bash

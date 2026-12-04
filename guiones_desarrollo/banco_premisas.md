@@ -2,7 +2,7 @@
 
 Fuente de la Fase 0 de [`guion-historias.md`](../.agents/rules/guion-historias.md). Cada premisa es **autónoma** (cero lore de gremios/rangos) y trae: **gancho** literal (`0:00`), **siembra → pago** (lo que resuelve el clímax, disfrazado antes), **doble remate** y **pregunta CTA**. Marca `[x]` al usar una premisa y anota la carpeta `shXX_<slug>`.
 
-Duración sugerida: **R** = Estilo 1 Rápido `50–60 s` · **S** = Estilo 2 Storytime `95–120 s` · **E3** = Estilo 3 Fábula `105–135 s` (`3A` / `3B` / `3C`, solo Kiro fijo, resto rotativo).
+Duración sugerida: **R** = Estilo 1 Rápido `50–60 s` · **S** = Estilo 2 Storytime `95–120 s` · **E3** = Estilo 3 Fábula `105–155 s` (`3A` / `3B` / `3C` / `3D`, solo Kiro fijo, resto rotativo).
 
 ---
 
@@ -111,3 +111,67 @@ Premisas originales para [`shorts-estilo3-fabula.md`](../.agents/rules/shorts-es
   - *Elenco rotativo:* **Kiro** (se queda cuidando la casa de un tío), **Agente de Mudanzas Don Vera** (cobra "cuota semanal de cambio"), **Señora Rosa** (carga su pecera de un lado a otro), **Duende Arquitecto**.
   - *Siembra → Pago:* cada lunes todas las casas amanecen misteriosamente sin goteras y con olor a madera nueva; Kiro se queda dormido en domingo y a medianoche entra el duende con casco, metro y cinta métrica — resulta ser un duende arquitecto obsesivo que solo necesitaba las casas vacías para reparar grietas sin molestar a nadie.
   - *Remate / Justicia poética:* las familias dejan de mudarse y contratan al duende directamente con galletas, mientras el Agente Don Vera termina empujando solo sus propios camiones vacíos. · *CTA:* `"Dale like y suscríbete antes de que te cambien de cuarto."`
+
+---
+
+## 7. Premisas Tier-S de Máximo Potencial Viral (`S1`–`S8`, basadas en el Mapa de Viralidad)
+
+Diseñadas directamente a partir de los 5 motores de **`25M–49M` vistas** documentados en [`mapa_viralidad_guiones.md`](mapa_viralidad_guiones.md) (reglas con contador visible, *exploit* legal ingenioso, giro romántico desgarrador sin CTA verbal, infiltración con cuenta regresiva, giro oscuro / cuarta pared y karma *"Gracias a Roblox"*).
+
+- [ ] **S1 · Cada paso cuesta 1 moneda, pero saltar te paga 2 (`E3 · 3B` Exploit Económico + Motivo Familiar)**
+  - *Gancho `0:00`:* "En este pueblo cada paso que caminas te cuesta 1 moneda en el pecho… pero cada salto te paga 2." · *Ráfaga de mundo (4–5 gags):* nadie camina: la gente va rebotando al trabajo; en la escuela prohíben correr porque deja en ceros; los perros saltan en resorte; el dueño de la zapatería vive en helicóptero.
+  - *Elenco rotativo:* **Kiro** (necesita dinero para el boleto/medicina de su abuela en la cima del pueblo), **Abuela Elena** (no puede saltar y tiene su contador casi en `0`), **Don Muelle** (monopolista que vende zapatillas de salto carísimas), **Guardia del Parque**.
+  - *Siembra → Pago:* Kiro intenta saltar todo el camino cargando a su abuela, pero el suelo cobra doble por su peso; Don Muelle cerca la plaza; el jueves Kiro descubre una cama elástica vieja del parque abandonado donde cada rebote sin avanzar suma `+2` gratis y arma una fila de vecinos que juntan millones para comprar la única fábrica de resortes del pueblo.
+  - *Remate / Justicia poética:* Don Muelle queda atrapado en su oficina de vidrio sin monedas para bajar a pie y la abuela le cobra el rescate con zapatillas prestadas. · *CTA:* `"Dale like y suscríbete antes de que te cobren por caminar."`
+
+- [ ] **S2 · Todos tienen un contador de sonrisas sobre la cabeza (`E3 · 3C` Contador Visible + Sacrificio)**
+  - *Gancho `0:00`:* "En este mundo todos nacen con un contador de sonrisas flotando sobre la cabeza; cuando llega a cero, te apagas como estatua." · *Ráfaga de mundo (4–5 gags):* los bebés nacen con `10,000`; en la escuela cobran por contar chistes malos; la plaza está llena de estatuas congeladas; los payasos ganan más que los doctores.
+  - *Elenco rotativo:* **Kiro** (nació marcado con `0` permanente y todos le huyen), **Sofi** (hermana pequeña con su contador atascado en `1`), **Director Amargo** (presume `99,999` sobre la cabeza y aparta a Kiro en la fila), **Maestro de Música**.
+  - *Siembra → Pago:* todos creen que el `0` de Kiro contagia la tristeza y lo encierran detrás de la escuela; Sofi siempre ríe con sus muecas y su `1` jamás baja; en el clímax Sofi se apaga cuando le prohíben ver a Kiro, Kiro entra corriendo, le hace una cara absurda y su contador vuelve a `1`: Kiro estaba en `0` porque cada risa que provoca regala su propia sonrisa, y al cruzar la plaza despierta a todas las estatuas menos al Director Amargo (que jamás hizo reír a nadie).
+  - *Remate / Cierre poético (`3C` sin CTA verbal):* el Director pide un chiste en fila para rellenar a sus vecinos y Kiro lo deja al último mientras todo el patio ríe alrededor de Sofi. *(Declarar `"subvariant": "3C"`.)*
+
+- [ ] **S3 · Si te enamoras en secreto te vuelves transparente (`E3 · 3C` Giro Romántico Desgarrador — Sin CTA verbal)**
+  - *Gancho `0:00`:* "En este mundo, si te enamoras en secreto y no te atreves a hablar, te vuelves transparente; solo vuelves a ser sólido si la otra persona dice tu nombre." · *Ráfaga de mundo (4–5 gags):* en el salón hay pupitres que parecen vacíos; las notas flotan solas; la maestra pasa lista alumbrando con linterna; el cartel del patio marca `Faltan 7 días` para desaparecer por completo.
+  - *Elenco rotativo:* **Kiro** (casi invisible sentado junto a la ventana), **Sofía** (compañera rotativa que deja notitas, paraguas y medio sándwich junto a esa ventana), **Leo** (compañero popular que se mudó el año pasado sin mirar atrás).
+  - *Siembra → Pago:* Sofía habla cada tarde frente a la ventana contándole su miedo a los exámenes, su perro y su canción favorita mientras Kiro intenta tomarle la mano sin poder ser visto; el séptimo día Sofía llega arreglada con una pulsera tejida y susurra *"Ya voy a ser valiente"* — dice en voz alta el nombre de **Leo**, quien reaparece frente a la otra esquina sin siquiera recordar cómo se llamaba ella.
+  - *Remate / Cierre poético (`3C` sin CTA verbal):* se van juntos mientras Kiro termina de desvanecerse con todos los secretos de Sofía intactos, sin interrumpir la escena con ningún pedido de likes. *(Declarar `"subvariant": "3C"`.)*
+
+- [ ] **S4 · Escuela de robots con marcador `Humanos restantes: 1` (`E3 · 3B` Infiltración con Contador + Giro Masivo)**
+  - *Gancho `0:00`:* "Me puse una caja de cartón en la cabeza y entré caminando tieso a una escuela llena de robots; arriba del pizarrón brillaba un letrero: Humanos restantes: 1." · *Ráfaga de mundo (4–5 gags):* todos recargan pilas en el recreo tomando jugo de tuerca; la maestra pasa lista en código binario; un robot barre con imanes; el Director Robot promete *"castigar al humano con tarea infinita"*.
+  - *Elenco rotativo:* **Kiro** (se quedó dormido el día de la invasión tecnológica), **Director Robot MK-9** (enorme, voz metálica), **Perro Escáner**, **Alumno #404**.
+  - *Siembra → Pago:* Kiro pasa 3 pruebas ridículas (caminata tiesa contagiosa, comer tuercas que eran galletas plateadas, prueba de olfato bajo la lluvia mientras su caja se derrite) con cuenta regresiva en pantalla (`10 min → 2 min → 1 min`); Kiro estornuda, su caja cae y el Director corre hacia él… solo para quitarse su propia cabeza de cartón sudado confesando *"Llevo un año fingiendo"* → los 500 alumnos se quitan las cajas y el marcador cambia a `Humanos restantes: 501`.
+  - *Remate / Justicia poética:* nadie quiere hacer la tarea infinita del letrero y el Director pregunta quién se ofrece de voluntario mientras todos salen corriendo. · *CTA:* `"Dale like y suscríbete… pero caminando como robot."`
+
+- [ ] **S5 · Cada mentira acerca una sombra 3 metros (`E3 · 3D` Giro Oscuro / Leyenda)**
+  - *Gancho `0:00`:* "En este pueblo nadie puede decir una sola mentira, ni en broma." · *Ráfaga de mundo (4–5 gags):* todos contestan brutalmente la verdad (*"tu pastel sabe a cartón"*, *"ese corte te quedó chueco"*); los vendedores confiesan los defectos de sus productos; la estatua de la plaza tiene una placa cubierta de mugre; dicen que cada mentira acerca 3 metros a *"El Cobrador"*.
+  - *Elenco rotativo:* **Kiro** (llega nuevo y dice una mentira blanca por cortesía), **Alcalde Honesto** (presume no haber mentido nunca), **Vecina Doña Martha** (cubre los oídos de su hijo), **El Cobrador de Sombras**.
+  - *Siembra → Pago:* cada vez que Kiro dice una bromita la sombra avanza 3 metros hasta acorralarlo; el pueblo lo ata a la estatua de la plaza; al limpiar el polvo de la placa aparece *"Kiro, el primero que mintió para salvar al pueblo"* → la sombra se arrodilla diciendo *"Jefe, volviste"*, apaga las luces de la plaza y revela las mentiras ocultas de todos (empezando por el Alcalde).
+  - *Remate / Justicia poética:* el pueblo queda mudo bajo la sombra y Kiro se sienta en las escalinatas del ayuntamiento mirando la calle. · *CTA:* `"Dale like y suscríbete, pero sin mentir si te gustó."`
+
+- [ ] **S6 · En este pueblo solo caben 10 vecinos (`E3 · 3D` Cuarta Pared + Universo Kiro Blox)**
+  - *Gancho `0:00`:* "En este pueblo está prohibido que viva alguien más: solo caben 10 personas y la muralla lleva 50 años cerrada." · *Ráfaga de mundo (4–5 gags):* partidos de fútbol 4 contra 4 con el alcalde de poste; la escuela tiene un solo pupitre; un letrero gigante en la entrada marca `10`; el Alcalde carga las 9 llaves del portón para no perder el puesto.
+  - *Elenco rotativo:* **Kiro** (se aburre siendo el único niño), **Alcalde Guardián**, **Visitantes de otras premisas** (el niño con paraguas, la abuela de las escaleras, el panadero sin manos).
+  - *Siembra → Pago:* Kiro cuelga un farol junto a una puertita olvidada detrás de la panadería; el contador sube a `11`, `1,000`, `50,000` con cameos de otros Shorts hasta clavarse en `99,999` (la meta de `100,000` que abre la muralla para siempre); cuando parece que nadie más llega, todo el pueblo voltea directo al lente mirando al espectador (*"el que faltaba eras tú"*), el cartel salta a `100,000` y estallan fuegos artificiales.
+  - *Remate / Justicia poética:* Kiro quita los candados y deja al viejo Alcalde cuidando la puerta abierta para saludar a cada visitante nuevo. · *CTA:* `"Dale like y suscríbete porque tú ya eres vecino."`
+
+- [ ] **S7 · Cada error quita 1 hora del brazalete, ayudar suma 2 (`E3 · 3B` Exploit Escolar + Karma)**
+  - *Gancho `0:00`:* "En esta escuela traes un reloj en la muñeca: cada error te quita 1 hora, pero ayudar a alguien te suma 2." · *Ráfaga de mundo (4–5 gags):* nadie contesta en clase por miedo a equivocarse; los alumnos esconden sus lápices para no prestarlos mal; la Prefecta tiene `999 horas` vendiendo "acordeones seguros" carísimos; si llegas a `0`, limpias el patio todo el mes.
+  - *Elenco rotativo:* **Kiro** (llega con `1 hora`), **Prefecta Cronos** (acaparadora con reloj dorado), **Mateo** (compañero en `10 minutos`), **Director**.
+  - *Siembra → Pago:* la regla dice que *"cualquier ayuda verdadera suma 2 horas"*; la Prefecta intenta cobrar por pasar apuntes, pero Kiro organiza en el patio una cadena donde dos alumnos se pasan el mismo borrador y resuelven ejercicios juntos en círculo → ambos relojes suben `+2, +4, +100` horas legales y quiebran el negocio de acordeones.
+  - *Remate / Justicia poética:* los alumnos descubren que la Prefecta compró sus `999 horas` haciendo trampa; el sistema le descuenta todo de golpe y termina limpiando el patio mientras el salón estudia en equipo. · *CTA:* `"Dale like y suscríbete para sumar 2 horas más."`
+
+- [ ] **S8 · Le tumbó la barda al vecino millonario gracias a Roblox (`R` Estilo 1 — Karma `60 s`)**
+  - *Gancho `0:00`:* "Mi vecino millonario se robó 3 metros de mi patio… hasta que mi obsesión por construir en Roblox le tumbó la barda legalmente." · *Ráfaga / Escalada:* el vecino presume abogados y tapa el jardín de la familia con cemento para su alberca olímpica; el papá de Kiro no puede pagar juicio; Kiro mira la obra con ojo de constructor de *Bloxburg*.
+  - *Elenco rotativo:* **Kiro**, **Don Víctor** (vecino millonario prepotente), **Papá de Kiro**, **Inspector Municipal**.
+  - *Siembra → Pago:* Kiro recuerda que en Roblox el juego bloquea construir encima de un registro de tubería pública; revisa la alcantarilla tapada con cemento en la esquina, entra al mapa público del municipio y manda la foto exacta por teléfono anónimo.
+  - *Remate / Doble golpe:* llegan los inspectores en 24 horas y obligan al vecino no a pagar una mordida, sino a demoler toda su alberca y reponer el pasto de Kiro. · *CTA:* `"Suscríbete y comenta qué truco de Roblox aplicarías en la vida real."`
+
+---
+
+### Orden Recomendado de Producción (Top 5 para lanzar primero)
+
+1. **`S1` — Cada paso cuesta 1 moneda, pero saltar te paga 2 (`3B` Exploit + Motivo Familiar):** replica el motor `#1` de `@CusterkBloxy` (`36.3M`) con la picardía exacta de Kiro y visuales claros en V8 (marcadores en el pecho + cama elástica).
+2. **`S2` — Todos tienen un contador de sonrisas sobre la cabeza (`3C` Contador + Sacrificio):** replica el motor emocional de `@Gelo2MC` (`30.5M`) aprovechando los decals `faces_ugc_v5/` y cierre poético de alta retención.
+3. **`S3` — Si te enamoras en secreto te vuelves transparente (`3C` Desamor — Sin CTA verbal):** apuesta directa a récord de comentarios y repeticiones (`25.7M` / `5,346` com. en referencia).
+4. **`S8` — Le tumbó la barda al vecino gracias a Roblox (`Estilo 1`, `60 s`):** pieza rápida y explosiva (`9.8M` en `@SoyEMEX`) para alternar un Short corto de alto karma entre las fábulas largas de Estilo 3.
+5. **`S4` — Escuela de robots con marcador `Humanos restantes: 1` (`3B` Infiltración):** comedia física pura + cuenta regresiva visual + giro masivo (`25.9M` en referencia).
