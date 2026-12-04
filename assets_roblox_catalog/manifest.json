@@ -4,14 +4,15 @@
     "https://rolimons.com/roblox-catalog",
     "https://www.roblox.com/catalog"
   ],
-  "total_items": 60,
+  "total_items": 81,
   "items": [
     {
       "asset_id": 94269665968408,
       "name": "Classic Fedora",
       "category": "Hat",
       "character_usage": [
-        "kiro"
+        "kiro",
+        "teo"
       ],
       "creator": "dont miss this ugc",
       "rolimons_url": "https://www.rolimons.com/item/94269665968408",
@@ -283,7 +284,8 @@
       "name": "Round Glasses",
       "category": "FaceAccessory",
       "character_usage": [
-        "rocco"
+        "rocco",
+        "teo"
       ],
       "creator": "M|V",
       "rolimons_url": "https://www.rolimons.com/item/111985120463289",
@@ -331,7 +333,8 @@
       "name": "Grey Suit Pants",
       "category": "ClassicPants",
       "character_usage": [
-        "rocco"
+        "rocco",
+        "bruno"
       ],
       "creator": "Erdeblox Smart",
       "rolimons_url": "https://www.rolimons.com/item/14692064695",
@@ -445,7 +448,8 @@
       "trending_female_library": true,
       "character_usage": [
         "mia_alt",
-        "classmate_girl_4"
+        "classmate_girl_4",
+        "pixel"
       ],
       "creator": "Roblox Catalog UGC",
       "rolimons_url": "https://www.rolimons.com/item/120326139004957",
@@ -536,7 +540,8 @@
       "category": "HairAccessory",
       "trending_female_library": true,
       "character_usage": [
-        "classmate_girl_8"
+        "classmate_girl_8",
+        "arleth"
       ],
       "creator": "Roblox Catalog UGC",
       "rolimons_url": "https://www.rolimons.com/item/132261591718352",
@@ -814,7 +819,8 @@
       "name": "Purple Hoodie",
       "category": "Clothing/Jacket",
       "character_usage": [
-        "vex"
+        "vex",
+        "pixel"
       ],
       "creator": "vstar*",
       "rolimons_url": "https://www.rolimons.com/item/16092759754",
@@ -1003,6 +1009,375 @@
       "local_thumbnail": "assets_roblox_catalog/thumbnails/14194050464.png",
       "local_mesh": "episodios/ep03_chica_millonaria_escuela/meshes/ep03_sunglasses_guard.obj",
       "status": "mesh_ready_offline"
+    },
+    {
+      "asset_id": 9065597717,
+      "name": "Red Varsity Jacket",
+      "category": "Clothing/Jacket",
+      "character_usage": [
+        "axel"
+      ],
+      "creator": "Roblox UGC Catalog",
+      "rolimons_url": "https://www.rolimons.com/item/9065597717",
+      "roblox_url": "https://www.roblox.com/catalog/9065597717",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-167b2b31d043bd1704a35362a7e602c6/420/420/JacketAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/9065597717.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export"
+    },
+    {
+      "asset_id": 13280880593,
+      "name": "Gamer Mic Headphones",
+      "category": "Hat",
+      "character_usage": [
+        "axel"
+      ],
+      "creator": "Roblox UGC Catalog",
+      "rolimons_url": "https://www.rolimons.com/item/13280880593",
+      "roblox_url": "https://www.roblox.com/catalog/13280880593",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-07d2939454041f74002cbd0148cce698/420/420/Hat/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/13280880593.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export"
+    },
+    {
+      "asset_id": 120619114364941,
+      "name": ". ‿ ♡ cute sleep mask headband",
+      "category": "Hat",
+      "character_usage": [
+        "kiro",
+        "prop_antifaz_siesta"
+      ],
+      "creator": "Roblox UGC Catalog",
+      "rolimons_url": "https://www.rolimons.com/item/120619114364941",
+      "roblox_url": "https://www.roblox.com/catalog/120619114364941",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-b503b40286b47e422098a7be8eb28254/420/420/Hat/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/120619114364941.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export"
+    },
+    {
+      "asset_id": 124285570454596,
+      "name": "Cute Moe Anime Cross Committee Armband w Pin",
+      "category": "Clothing/Armband",
+      "character_usage": [
+        "renata"
+      ],
+      "creator": "Roblox UGC Catalog",
+      "rolimons_url": "https://www.rolimons.com/item/124285570454596",
+      "roblox_url": "https://www.roblox.com/catalog/124285570454596",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-1024a508de867b39e156bf695a301997/420/420/JacketAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/124285570454596.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export"
+    },
+    {
+      "asset_id": 70627180956324,
+      "name": "White Chef Apron",
+      "category": "FrontAccessory",
+      "character_usage": [
+        "mama",
+        "kiro"
+      ],
+      "creator": "Roblox UGC Catalog",
+      "rolimons_url": "https://www.rolimons.com/item/70627180956324",
+      "roblox_url": "https://www.roblox.com/catalog/70627180956324",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-5c680a3bb496cf08809c0e5efcc28593/420/420/FrontAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/70627180956324.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export"
+    },
+    {
+      "asset_id": 17417363145,
+      "name": "Gold Robloxian Trophy",
+      "category": "Hat/Prop",
+      "character_usage": [
+        "prop_trofeo_atlas"
+      ],
+      "creator": "Roblox UGC Catalog",
+      "rolimons_url": "https://www.rolimons.com/item/17417363145",
+      "roblox_url": "https://www.roblox.com/catalog/17417363145",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-7cc289f5233779e52dc321fbe5c3cff9/420/420/Hat/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/17417363145.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export"
+    },
+    {
+      "asset_id": 12854443148,
+      "name": "Walkie-Talkie",
+      "category": "FrontAccessory/Prop",
+      "character_usage": [
+        "prop_walkie_roto",
+        "prop_walkies_bruno"
+      ],
+      "creator": "Roblox UGC Catalog",
+      "rolimons_url": "https://www.rolimons.com/item/12854443148",
+      "roblox_url": "https://www.roblox.com/catalog/12854443148",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-cea29c5e12de3ee2515d7370c7eb4d93/420/420/FrontAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/12854443148.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export"
+    },
+    {
+      "asset_id": 14192500850,
+      "name": "Blue Police Cap",
+      "category": "Hat",
+      "character_usage": [
+        "teo"
+      ],
+      "creator": "Aesthetic Vibe",
+      "rolimons_url": "https://www.rolimons.com/item/14192500850",
+      "roblox_url": "https://www.roblox.com/catalog/14192500850",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-07e663de40a7f738492dc15de40259e5/420/420/Hat/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/14192500850.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep05_torre_13_reglas",
+      "notes": "Gorra azul de portero de don Teo (insignia re-texturizada como rubí solo si el modelo lo permite sin alterar silueta)."
+    },
+    {
+      "asset_id": 133345512900997,
+      "name": "White Mustache",
+      "category": "FaceAccessory",
+      "character_usage": [
+        "teo"
+      ],
+      "creator": "Rockerite Deluxe",
+      "rolimons_url": "https://www.rolimons.com/item/133345512900997",
+      "roblox_url": "https://www.roblox.com/catalog/133345512900997",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-1c32ab971495788cc38424aa913e1c1d/420/420/FaceAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/133345512900997.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep05_torre_13_reglas",
+      "notes": "Bigote blanco de don Teo."
+    },
+    {
+      "asset_id": 12654676869,
+      "name": "Slicked Back Hair Black",
+      "category": "HairAccessory",
+      "character_usage": [
+        "bruno"
+      ],
+      "creator": "NeroKokii",
+      "rolimons_url": "https://www.rolimons.com/item/12654676869",
+      "roblox_url": "https://www.roblox.com/catalog/12654676869",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-79777689a7db0618ee5d340c974e95a3/420/420/HairAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/12654676869.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep05_torre_13_reglas",
+      "notes": "Peinado de casco engominado de Bruno Lacre."
+    },
+    {
+      "asset_id": 103466159096131,
+      "name": "Grey Blazer w/ Shirt & Red Tie",
+      "category": "Clothing/Shirt",
+      "character_usage": [
+        "bruno"
+      ],
+      "creator": "ANGVLI",
+      "rolimons_url": "https://www.rolimons.com/item/103466159096131",
+      "roblox_url": "https://www.roblox.com/catalog/103466159096131",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-a037b87035697f119b3fb68f1dce7937/420/420/ShirtAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/103466159096131.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep05_torre_13_reglas",
+      "notes": "Saco + camisa + corbata roja de Bruno (miniatura oficial oscura; tono gris del traje)."
+    },
+    {
+      "asset_id": 135866398416133,
+      "name": "White Bun Hair",
+      "category": "HairAccessory",
+      "character_usage": [
+        "chelo"
+      ],
+      "creator": "spinel0115",
+      "rolimons_url": "https://www.rolimons.com/item/135866398416133",
+      "roblox_url": "https://www.roblox.com/catalog/135866398416133",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-f5a15aa339a8772b945049b53345c169/420/420/HairAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/135866398416133.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep05_torre_13_reglas",
+      "notes": "Chongo blanco de doña Chelo."
+    },
+    {
+      "asset_id": 120059644308268,
+      "name": "Wool / Knit Purple Shawl",
+      "category": "NeckAccessory",
+      "character_usage": [
+        "chelo"
+      ],
+      "creator": "ana's market",
+      "rolimons_url": "https://www.rolimons.com/item/120059644308268",
+      "roblox_url": "https://www.roblox.com/catalog/120059644308268",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-b87b8abb2fc0d33c3f717b9f874e2dd0/420/420/NeckAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/120059644308268.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep05_torre_13_reglas",
+      "notes": "Chal morado de doña Chelo."
+    },
+    {
+      "asset_id": 99513459944099,
+      "name": "Rainbow Gardening Flower Apron [1.0]",
+      "category": "BackAccessory",
+      "character_usage": [
+        "chelo"
+      ],
+      "creator": "Gadget House",
+      "rolimons_url": "https://www.rolimons.com/item/99513459944099",
+      "roblox_url": "https://www.roblox.com/catalog/99513459944099",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-d0de9d3168e6a6719deb8ea31b13b821/420/420/BackAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/99513459944099.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep05_torre_13_reglas",
+      "notes": "Mandil de flores de doña Chelo."
+    },
+    {
+      "asset_id": 4708284097,
+      "name": "Giant Wooden Spoon",
+      "category": "BackAccessory",
+      "character_usage": [
+        "chelo",
+        "prop_cuchara_chelo"
+      ],
+      "creator": "Aotrou",
+      "rolimons_url": "https://www.rolimons.com/item/4708284097",
+      "roblox_url": "https://www.roblox.com/catalog/4708284097",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-166dcffc70e2e6c095d5984a7cc57850/420/420/BackAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/4708284097.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep05_torre_13_reglas",
+      "notes": "Cuchara de madera de doña Chelo, re-parentada a Grip (mano)."
+    },
+    {
+      "asset_id": 13458152369,
+      "name": "Pink Cat Headphones",
+      "category": "Hat",
+      "character_usage": [
+        "pixel"
+      ],
+      "creator": "ivoTONK",
+      "rolimons_url": "https://www.rolimons.com/item/13458152369",
+      "roblox_url": "https://www.roblox.com/catalog/13458152369",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-361bc84b701722e4fbcd1edcfc49d3bd/420/420/Hat/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/13458152369.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep05_torre_13_reglas",
+      "notes": "Audífonos de gato rosa de Pixel."
+    },
+    {
+      "asset_id": 72290291845863,
+      "name": "White Construction Helmet Hard Hat",
+      "category": "Hat",
+      "character_usage": [
+        "arleth"
+      ],
+      "creator": "Accessories UGC",
+      "rolimons_url": "https://www.rolimons.com/item/72290291845863",
+      "roblox_url": "https://www.roblox.com/catalog/72290291845863",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-5c9b8c5139739bacd4ebea2ff2a63ca9/420/420/Hat/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/72290291845863.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep05_torre_13_reglas",
+      "notes": "Casco de obra blanco de la Lic. Arleth Cemento."
+    },
+    {
+      "asset_id": 89075682471939,
+      "name": "White Business Pants & Open Blazer",
+      "category": "Clothing/Pants",
+      "character_usage": [
+        "arleth"
+      ],
+      "creator": "ANGVLI",
+      "rolimons_url": "https://www.rolimons.com/item/89075682471939",
+      "roblox_url": "https://www.roblox.com/catalog/89075682471939",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-898465ae028c3bf0594a85a5030795da/420/420/PantsAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/89075682471939.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep05_torre_13_reglas",
+      "notes": "Traje blanco (pantalón + blazer abierto) de Arleth."
+    },
+    {
+      "asset_id": 131897787305350,
+      "name": "[R6] Holdable Briefcase",
+      "category": "ShoulderAccessory",
+      "character_usage": [
+        "arleth",
+        "prop_portafolios_arleth"
+      ],
+      "creator": "interesting...",
+      "rolimons_url": "https://www.rolimons.com/item/131897787305350",
+      "roblox_url": "https://www.roblox.com/catalog/131897787305350",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-9c6d499e6e317c63523a45675611a7de/420/420/ShoulderAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/131897787305350.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep05_torre_13_reglas",
+      "notes": "Portafolios negro de Arleth en Grip."
+    },
+    {
+      "asset_id": 131169617145003,
+      "name": "Orange Cat Right Shoulder Pet",
+      "category": "ShoulderAccessory",
+      "character_usage": [
+        "croqueta"
+      ],
+      "creator": "Solitary UGC",
+      "rolimons_url": "https://www.rolimons.com/item/131169617145003",
+      "roblox_url": "https://www.roblox.com/catalog/131169617145003",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-7bdb237114e3d688eedffcf25c15a304/420/420/ShoulderAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/131169617145003.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep05_torre_13_reglas",
+      "notes": "Base del gato Croqueta (escalado y rig cuadrúpedo independiente)."
+    },
+    {
+      "asset_id": 4906300954,
+      "name": "Birthday Candle",
+      "category": "Hat",
+      "character_usage": [
+        "prop_pastel_velita"
+      ],
+      "creator": "Kiouhei",
+      "rolimons_url": "https://www.rolimons.com/item/4906300954",
+      "roblox_url": "https://www.roblox.com/catalog/4906300954",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-ea98de96054087fc75dc2675dd0fafcf/420/420/Hat/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/4906300954.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep05_torre_13_reglas",
+      "notes": "Velita del pastel trampa del piso 10."
     }
   ]
 }
