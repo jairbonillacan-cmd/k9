@@ -11,18 +11,21 @@ description: "Regla indispensable permanente (always_on) para idear, escribir gu
 
 ## 1. Formato Real, Duraciones y Aislamiento de Entregables
 
-- **Dos duraciones validadas (evitar chistes vacíos de 15 s):**
-  1. **Short Rápido de 1 Escena (`50–60 s`, `~145–175 palabras`):** 1 locación principal (camión escolar, calle/ambulancia, fila, salón) + 3 escaladas rápidas + remate + pregunta de comentario.
-  2. **Short Storytime Completo (`95–120 s`, `~270–350 palabras`):** Micro-episodio con 4–5 escenas escaladas por días o momentos + clímax + doble remate cómico + pregunta de comentario.
+- **Tres estilos oficiales de YouTube Shorts (`9:16`, evitar chistes vacíos de 15 s):**
+  1. **Estilo 1 — Short Rápido de 1 Escena (`50–60 s`, `~145–175 palabras`):** 1 locación principal (camión escolar, calle/ambulancia, fila, salón) + 3 escaladas rápidas + remate + pregunta de comentario.
+  2. **Estilo 2 — Short Storytime Completo (`95–120 s`, `~270–350 palabras`):** Micro-episodio con 4–5 escenas escaladas por días o momentos + clímax + doble remate cómico + pregunta de comentario.
+  3. **Estilo 3 — Fábula de Regla Imposible (`105–135 s`, `~290–390 palabras`):** Historia de alto concepto `"En este pueblo / En este mundo..."` con Kiro forastero, **elenco secundario 100 % rotativo**, ráfaga inicial de gags de mundo, pistas ambientales y giro de recontextualización (`3A` / `3B` / `3C`), conservando **100 % Motor V8** (ver regla dedicada `.agents/rules/shorts-estilo3-fabula.md`).
 - **Roblox Studio como "teatro" universal:** ~85 % de los Shorts son historias cotidianas, escolares, familiares, de crush inocente o premisas *high-concept* en primera persona actuadas con avatares R6; solo ~15 % transcurren directamente dentro de partidas de Roblox.
 - **Aislamiento estricto por Short:** cada Short nuevo vive en su propia carpeta:
   `shorts/shXX_<slug>/` (por ejemplo `shorts/sh01_maestra_proyector/`) con `script_shXX.json`, `audio/`, `qa/`, `render_shXX.py` y `shXX_<slug>.mp4`, importando el motor compartido desde `demo_1min_v2/` y el mezclador real desde `audio_library/studio_mixer.py`.
 
 ---
 
-## 2. Las 5 Categorías Virales de Historias (Adaptadas al Elenco de `Kiro Blox`)
+## 2. Las 5 Categorías Virales de Historias (y Regla de Elenco Rotativo)
 
-Todo guion de Short debe encajar en una de estas 5 fórmulas probadas:
+Todo guion de Short de Estilo 1 o 2 encaja en una de estas 5 fórmulas probadas (para **Estilo 3**, seguir `.agents/rules/shorts-estilo3-fabula.md`):
+
+> **Regla de elenco en Shorts:** **solo Kiro es fijo** (`Puck`, Fedora carbón + bufanda `R` + traje grafito HD). Los personajes secundarios sugeridos abajo son **opcionales y pueden rotar libremente** con personajes nuevos de cada historia para evitar historias repetitivas.
 
 | # | Categoría viral | Mecánica narrativa | Reparto sugerido (`Kiro Blox`) |
 | :-: | :--- | :--- | :--- |
@@ -85,6 +88,7 @@ Todo guion de Short debe encajar en una de estas 5 fórmulas probadas:
 
 ## 5. Flujo Obligatorio en 5 Fases por Short (`shorts/shXX_<slug>/`)
 
+0. **Fase 0 — Desarrollo de historia (`.agents/rules/guion-historias.md`):** elegir premisa de `guiones_desarrollo/banco_premisas.md`, escribir `story_dev.md` (gancho de 3 s sin lore, beat sheet de Short, siembra → pago, doble remate, rúbrica ≥ 4.0) y pasar `python3 demo_1min_v2/tools/story_lint.py shorts/shXX_<slug>/script_shXX.json --format short --target-seconds 55` (o `--format short_estilo3 --target-seconds 115` en Estilo 3) con `PASS` antes de sintetizar voces.
 1. **Fase 1 — Guion declarativo (`script_shXX.json`):** historia, etiquetas TTS (`<laugh>`, `<sigh>`, `<short pause>`), palabras `highlights` en rojo, `direct_dialogue`, catálogo de `Asset ID`s usados (`catalogo-assets-roblox.md`), expresión 2D por corte y lista de props.
 2. **Fase 2 — Audio real, sonido gancho `0:00` obligatorio, auto-abastecimiento Anti-Slop y alineación:** voces `gemini-3.8-flash-tts` (`es-419` mexicano, 48 kHz PCM) → `voice_master.wav` → `faster-whisper` (`alignment.json`) → auditar el guion contra `audio_library/manifest.json` (auto-abasteciendo cualquier ambiente o SFX faltante en `CC0-1.0` o vía **Vertex AI Lyria** `audio_library/lyria_generator.py` / *Text-to-SFX* real, cero clichés quemados y cero síntesis NumPy) → **abrir obligatoriamente en `t = 0.00 s` con `shorts_scroll_hook`** (declarado en `script_shXX.json` y aplicado con `include_shorts_hook=True` / auto-validación `shorts/` en `audio_library/studio_mixer.py`, verificado en `sfx_cue_sheet.json`) → mezcla final a **`-14.5 LUFS`**, **`True Peak <= -1.5 dBFS`**, cero atribución obligatoria.
 3. **Fase 3 — Capturas QA `1080×1920` (`qa/`) y validación comparativa rigurosa:** exportar 14–18 fotogramas clave (gancho `0:00`, todas las expresiones de Kiro, mujeres y secundarios, props esculpidos/animados legibles, subtítulos blanco/rojo y cierre `SUSCRÍBETE`), verificar `0 colisiones` y **compararlas visualmente** contra `demo_1min_v2/qa_v8/` y capturas reales de `@Baamcito`. Corregir cualquier rostro, cabello, prenda, prop o *clipping* antes de lanzar el render completo.
