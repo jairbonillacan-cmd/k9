@@ -4,7 +4,7 @@
     "https://rolimons.com/roblox-catalog",
     "https://www.roblox.com/catalog"
   ],
-  "total_items": 152,
+  "total_items": 156,
   "items": [
     {
       "asset_id": 94269665968408,
@@ -2664,6 +2664,71 @@
         "sofi_sh21"
       ],
       "notes": "Pastel lavender & sky-blue bow-and-star school backpack worn by Sofi in sh21_contador_de_sonrisas."
+    },
+    {
+      "asset_id": 104751413508452,
+      "name": "Police Cap",
+      "category": "Hat",
+      "character_usage": [
+        "transito_sh22"
+      ],
+      "creator": "FIREBRAND!",
+      "rolimons_url": "https://www.rolimons.com/item/104751413508452",
+      "roblox_url": "https://www.roblox.com/catalog/104751413508452",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-957b7728578f6bd08856ed94f523120d/420/420/Hat/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/104751413508452.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export"
+    },
+    {
+      "asset_id": 9666270506,
+      "name": "Paper Bag Head",
+      "category": "Hat",
+      "character_usage": [
+        "hortensia_sh22"
+      ],
+      "creator": "Nexus Exchange",
+      "rolimons_url": "https://www.rolimons.com/item/9666270506",
+      "roblox_url": "https://www.roblox.com/catalog/9666270506",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-9e13afdb8f16050ef415c54cdb8abbe3/420/420/Hat/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/9666270506.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export"
+    },
+    {
+      "asset_id": 90912729242834,
+      "name": "Gold Crown",
+      "category": "Hat",
+      "character_usage": [
+        "hortensia_sh22"
+      ],
+      "creator": "What's Cooking UGC",
+      "rolimons_url": "https://www.rolimons.com/item/90912729242834",
+      "roblox_url": "https://www.roblox.com/catalog/90912729242834",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-32b67019be3fdcbb8eb404cf10b2ca80/420/420/Hat/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/90912729242834.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export"
+    },
+    {
+      "asset_id": 7935698979,
+      "name": "Blue Reflective Visor Glasses",
+      "category": "FaceAccessory",
+      "character_usage": [
+        "vale_sh22",
+        "espejo_sh22"
+      ],
+      "creator": "MURCE",
+      "rolimons_url": "https://www.rolimons.com/item/7935698979",
+      "roblox_url": "https://www.roblox.com/catalog/7935698979",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-21e43068511537b11f1ca1076863a55d/420/420/FaceAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/7935698979.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export"
     }
   ]
 }

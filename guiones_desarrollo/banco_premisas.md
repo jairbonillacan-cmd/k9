@@ -76,7 +76,7 @@ Premisas originales para [`shorts-estilo3-fabula.md`](../.agents/rules/shorts-es
   - *Siembra → Pago:* el viejo puente de cristal del pueblo cruje triste cada vez que alguien pasa insultando; Kiro dice *"gracias"* por un bolillo y aparece una figura transparente resonante — no le quita la voz, sino que le devuelve la nota en música porque en 80 años nadie le había agradecido al puente por sostener al pueblo.
   - *Remate / Justicia poética:* todo el pueblo aprende a agradecer; la Jueza amargada pierde todas sus multas y la condenan a decir *"muchas gracias"* a cada vecino en la fila del pan. · *CTA:* `"Dale like y suscríbete… o dime qué fea historia."`
 
-- [ ] **E5 · Todos caminan de espaldas (`E3 · 3A + 3B`)**
+- [x] **E5 · Todos caminan de espaldas (`E3 · 3A + 3B`)** *(usada en `sh22_todos_caminan_de_espaldas`)*
   - *Gancho `0:00`:* "En este pueblo todos caminan de espaldas desde hace 20 años." · *Ráfaga de mundo (4–5 gags):* venden lentes con retrovisores; los autos tienen el volante atrás; en la escuela los alumnos ven hacia la pared; los perros corren en reversa; dicen que *"la Bestia del Horizonte petrifica al que camine de frente"*.
   - *Elenco rotativo:* **Kiro** (llega a casa de su prima), **Presidenta de la Colonia** (tiene la única oficina con ventanales blindados), **Prima Valeria** (choca contra un poste por mirar al frente y rompe su retrovisor), **Estatua Mal Esculpida**.
   - *Siembra → Pago:* detrás del palacio municipal el pasto tiene huellas normales apuntando al frente y lonas gigantes con candados; Kiro camina de frente hacia la plaza y la supuesta "Bestia" bajo la lona resulta ser una estatua gigante mal esculpida de la Presidenta con cabeza de papa que mandó esconder por pura vergüenza.

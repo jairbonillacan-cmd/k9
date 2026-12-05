@@ -60,11 +60,12 @@ Rechaza cualquier premisa que caiga en estas 4 trampas medidas por debajo de `1.
 
 ---
 
-## 4. Estándar Visual y Sonoro (100 % Motor V8 — CERO Rebajar Animación)
+## 4. Estándar Visual y Sonoro (100 % Motor V8.6 "Mundos Vivos" — CERO Rebajar Animación)
 
-- **Prohibido copiar la animación plana de las referencias:** el Estilo 3 adopta la **arquitectura de guion**, el **ritmo ágil (`200–215 ppm`)** y la **pantalla limpia**, pero se renderiza siempre con la calidad completa del **Motor Roblox Studio V8.5**:
-  - `1080×1920 @ 30 fps`, *Roblox Future Lighting*, godrays, sombras Poisson `2048`/`4096`, SSAO, DoF bokeh, ángulos dinámicos `3/4` (`|yaw| >= 18°`), poses *Moon Animator*, props héroe esculpidos en `Grip` y **quíntuple compuerta** (`verify_no_collisions` + `verify_no_camera_occlusions` + `verify_hero_facing_camera` + `verify_not_flat_frontal` + `verify_overlay_bounds`).
-  - **Cero barra HUD fija superior y cero `draw_nametag`:** pantalla 100 % limpia; solo **contadores diegéticos flotantes o 3D** (`0`, `800 m`, `HUMANOS RESTANTES: 1`) cuando la regla sea numérica.
+- **Prohibido copiar la animación plana de las referencias:** el Estilo 3 adopta la **arquitectura de guion**, el **ritmo ágil (`200–215 ppm`)**, la **pantalla limpia** y la **densidad de mundo vivo (`estudio_mundos_vivos_gelo_5s.md`)**, pero se renderiza siempre con la calidad completa del **Motor Roblox Studio V8.6 (`living_world_v86.py`)**:
+  - `1080×1920 @ 30 fps`, *Roblox Future Lighting*, godrays, sombras Poisson `2048`/`4096`, SSAO, DoF bokeh, ángulos dinámicos `3/4` (`|yaw| >= 18°`), poses *Moon Animator*, props héroe esculpidos en `Grip` y **séxtuple compuerta** (`verify_no_collisions` + `verify_no_camera_occlusions` + `verify_hero_facing_camera` + `verify_not_flat_frontal` + `verify_overlay_bounds` + `verify_no_counter_overlap`).
+  - **Estándar obligatorio "Mundos Vivos" V8.6:** `0 %` de *void stages* (pisos vacíos sin paredes); usar `LivingTownKitV86` (`>= 6–8` locaciones/encuadres distintos con avenida profunda `84 u.`, interiores cerrados de 3 paredes con ventanas, terraza colosal), `AutonomousTownLife` en `>= 60 %` de planos exteriores (peatones R6, vehículos, perro, alumnos sentados), `>= 45 %` de planos con traslación `Walk-and-Talk` o acción corporal real y cuota de planos `Wide`, `Macro`, `Close-Up` y `Colosal`.
+  - **Cero barra HUD fija superior y cero `draw_nametag`:** pantalla 100 % limpia; solo **contadores diegéticos en perspectiva 3D (`1/w`)** (`0`, `800 m`, `HUMANOS RESTANTES: 1`) ocultos en primeros planos emocionales y validados con `verify_no_counter_overlap`.
   - **Subtítulos V8.5 agrupados (`1–3` palabras, `≤ 16` chars):** sin conectores sueltos (`"en"` en `0:00`), blanco `#FFFFFF`, rojo `#FF3B3B` y dorado `#FFD166` en revelaciones `3C`.
   - **Cierres sin caída final:** CTA-juego `≤ 1.8 s` (`≤ 10` palabras) en `3A/3B/3D`; **corte en seco `0.0 s` sin CTA verbal ni botón rojo `SUSCRÍBETE`** en `3C`.
   - Portada GPU Ultra (`4096` sombras, cero *speedlines* en caras, cero spoilers del giro, título despejado de la caja superior derecha de Shorts) y paquete limpio local `shorts/Short_XX_<Nombre>/`.
