@@ -52,8 +52,15 @@ for _p in (_THIS_DIR, _DEMO_DIR, _PILOTO_DIR, _CATALOG_DIR, _WORKSPACE_DIR):
         sys.path.insert(0, _p)
 
 from contracts_v6 import MaterialMode, PostFXParams
-from roblox_face_engine import FaceRigState, natural_blink_curve
-from roblox_r6_engine import R6Pose, _solve_ground_fix, apply_r6_step_walk
+from roblox_face_engine import (
+    FaceRigState,
+    _label_components_fast,
+    _normalize_mouth_layer,
+    compute_gaze_uv,
+    decompose_face_decal,
+    natural_blink_curve,
+)
+from roblox_r6_engine import R6Pose, _solve_ground_fix, apply_r6_step_walk, ease_back_out, ease_cubic_out
 from ugc_meshes_clothing_v6 import (
     _ensure_registered,
     load_obj_or_glb_mesh,
@@ -502,18 +509,17 @@ def build_living_avenue_static(
     if night:
         return {
             "sun_dir": (-0.28, 0.56, -0.78),
-            "sun_col": (0.34, 0.42, 0.68),
-            "sky_amb": (0.20, 0.24, 0.38),
-            "gnd_amb": (0.14, 0.15, 0.22),
-            "fog_col": (0.10, 0.13, 0.22),
-            "fog_density": 0.0042,
+            "sun_col": (0.44, 0.52, 0.78),
+            "sky_amb": (0.30, 0.35, 0.50),
+            "gnd_amb": (0.20, 0.22, 0.30),
+            "fog_col": (0.11, 0.14, 0.24),
+            "fog_density": 0.0036,
             "sky_key": "sky_coliseo",
+            # Exactly 3 slots matching GPU u_pt_pos[3] so plaza front fill is ALWAYS active!
             "pt_lights": [
-                ((-6.0, 7.6,  6.0), (1.00, 0.82, 0.50), 22.0),
-                (( 6.0, 7.6,  6.0), (1.00, 0.82, 0.50), 22.0),
-                ((-6.0, 7.6, -8.0), (1.00, 0.80, 0.48), 22.0),
-                (( 6.0, 7.6, -8.0), (1.00, 0.80, 0.48), 22.0),
-                (( 0.0, 8.0,-26.0), (0.96, 0.84, 0.58), 28.0),
+                (( 0.0, 5.4, -19.5), (1.08, 0.90, 0.68), 32.0),
+                (( 6.0, 6.2,   3.0), (1.02, 0.86, 0.58), 26.0),
+                ((-6.0, 6.2,  -9.0), (0.98, 0.82, 0.54), 26.0),
             ],
         }
     return {
@@ -771,7 +777,491 @@ def draw_living_town_dynamic(
 
 
 # ---------------------------------------------------------------------------
-# 5. AUTONOMOUS TOWN LIFE (PEDESTRIANS, CLASSMATES, VEHICLES, DOG + SAFETY GUARD)
+# 5. V8.6.1 MOON ANIMATOR R6 LOCOMOTION + UNIVERSAL MULTI-LAYER FACIAL DIRECTOR
+# ---------------------------------------------------------------------------
+def apply_r6_locomotion_v86(
+    base_pose: Optional[R6Pose] = None,
+    t: float = 0.0,
+    speed_u_s: float = 2.6,
+    dist_travelled: Optional[float] = None,
+    reverse: bool = False,
+    style: str = "walk",
+    phase_offset: float = 0.0,
+    scale: float = 1.0,
+    arm_swing_l: float = 1.0,
+    arm_swing_r: float = 1.0,
+) -> R6Pose:
+    """
+    Continuous Moon Animator R6 locomotion solver (V8.6.1):
+      - NEVER clamps phase to [0..1] (fixes frozen sliding legs on continuous/reverse walks!).
+      - Distance-locked step cadence (`step_len = 1.48 * scale`) for zero foot-sliding.
+      - 4-pose biomechanics (Contact -> Down/Cushion -> Passing -> Up/Push-off):
+          * Shaped crisp stride wave (`0.86*sin + 0.14*sin(3*ph)`) + swing-leg lift bias.
+          * Pelvic weight shift (`dx`), hip roll (`tr`), subtle toe turnout (`lly/rly`).
+          * Double-frequency vertical bounce (`air_y`) + impact squash/stretch (`squash`).
+          * Counter-rotating chest (`ty`) + 45ms lagged opposite arm swing (`ph_arm`).
+          * Stabilized head overlap (`hy` counter-steer + lagged nod/tilt).
+      - Distinct comedic backwards locomotion (`reverse=True`): cautious upright balance,
+        outstretched balancing arms & periodic side-glances toward rearview mirrors!
+    """
+    if base_pose is None:
+        p = R6Pose()
+    else:
+        p = R6Pose(**{k: getattr(base_pose, k) for k in R6Pose.__dataclass_fields__})
+
+    step_len = max(0.85, 1.48 * max(0.5, scale))
+    if dist_travelled is not None:
+        raw_ph = (float(dist_travelled) / step_len) * math.pi + phase_offset
+    else:
+        raw_ph = (float(t) * max(1.6, abs(speed_u_s)) / step_len) * math.pi + phase_offset
+
+    dir_s = -1.0 if reverse else 1.0
+    ph = dir_s * raw_ph
+    s1 = math.sin(ph)
+    c1 = math.cos(ph)
+    c2 = math.cos(2.0 * ph)
+    stride = 0.86 * s1 + 0.14 * math.sin(3.0 * ph)
+
+    leg_amp = {
+        "walk": 38.0,
+        "swagger": 42.0,
+        "hurry": 43.0,
+        "detective": 31.0,
+        "celebrate_jog": 48.0,
+    }.get(style, 38.0)
+
+    # Crisp stance/swing leg articulation + subtle knee-lift bias on forward swing
+    p.llx += stride * leg_amp - max(0.0, c1 * dir_s) * 6.5
+    p.rlx += -stride * leg_amp - max(0.0, -c1 * dir_s) * 6.5
+    p.llz = -3.2 - max(0.0, s1) * 2.4
+    p.rlz =  3.2 + max(0.0, -s1) * 2.4
+    p.lly = -4.0 + s1 * 3.0
+    p.rly =  4.0 + s1 * 3.0
+
+    # Pelvic weight shift, hip roll, vertical step bounce & contact squash/stretch
+    p.dx += s1 * 0.075
+    p.tr += -s1 * 4.5
+    bounce_amp = 0.22 if style == "celebrate_jog" else (0.10 if style == "detective" else 0.135)
+    p.air_y += (0.5 - 0.5 * c2) * bounce_amp
+    p.squash += -0.028 * c2
+
+    # 45ms lagged opposite arm swing + counter-rotating torso
+    ph_arm = ph - dir_s * 0.32
+    s_arm = math.sin(ph_arm)
+    if not reverse:
+        lean = 11.5 if style == "detective" else (7.5 if style == "celebrate_jog" else 5.8)
+        p.tp += lean + (0.5 - 0.5 * c2) * 2.4
+        p.ty += s1 * 10.5
+        arm_amp = 42.0 if style == "celebrate_jog" else (37.0 if style == "swagger" else 34.0)
+        p.lax += -10.0 - s_arm * arm_amp * arm_swing_l
+        p.rax += -10.0 + s_arm * arm_amp * arm_swing_r
+        p.laz = -12.5 - abs(s_arm) * 4.0
+        p.raz =  12.5 + abs(s_arm) * 4.0
+    else:
+        # Cautious comedic backwards balance + checking side rearview mirrors!
+        p.tp += -3.2 + math.sin(2.0 * raw_ph) * 2.2
+        p.ty += s1 * 8.5
+        p.lax += -24.0 - s_arm * 25.0 * arm_swing_l
+        p.rax += -24.0 + s_arm * 25.0 * arm_swing_r
+        p.laz = -16.0 - abs(s_arm) * 3.0
+        p.raz =  16.0 + abs(s_arm) * 3.0
+        p.hy += math.sin(raw_ph * 0.55) * 9.0
+
+    # Stabilized expressive head overlap (~32ms lag; counter-steers chest twist!)
+    ph_hd = ph - dir_s * 0.24
+    p.hy += -s1 * 5.8
+    p.hp += -math.cos(2.0 * ph_hd) * 2.2
+    p.hr += math.sin(ph_hd) * 3.2
+    p.h_oy += max(0.0, -c2) * 0.018
+    return p
+
+
+def _load_rgba_512_v86(png_path: str) -> np.ndarray:
+    im = Image.open(png_path).convert("RGBA")
+    if im.size != (512, 512):
+        im = im.resize((512, 512), Image.Resampling.LANCZOS)
+    return np.array(im, dtype=np.uint8)
+
+
+def _register_norm_viseme_v86(rig, mkey: str, src_mouth_arr: np.ndarray, target_cy: int = 368, sc: float = 1.0) -> None:
+    norm = _normalize_mouth_layer(src_mouth_arr, target_cy=target_cy)
+    if abs(sc - 1.0) > 0.01:
+        ys, xs = np.where(norm[:, :, 3] > 20)
+        if len(xs) > 10:
+            y0, y1, x0, x1 = int(ys.min()), int(ys.max()) + 1, int(xs.min()), int(xs.max()) + 1
+            spr = Image.fromarray(norm[y0:y1, x0:x1], mode="RGBA")
+            nw = max(14, int(round(spr.size[0] * sc)))
+            nh = max(12, int(round(spr.size[1] * sc)))
+            spr = spr.resize((nw, nh), Image.Resampling.LANCZOS)
+            c = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
+            left = max(4, min(508 - nw, 256 - nw // 2))
+            top = max(210, min(508 - nh, target_cy - nh // 2))
+            c.alpha_composite(spr, (left, top))
+            norm = np.array(c, dtype=np.uint8)
+    rig.mouths[mkey] = rig._upload(norm)
+    rig.mouths_cpu[mkey] = norm
+
+
+def register_v86_custom_decal(
+    rig,
+    reg_key: str,
+    png_path: str,
+    is_female: bool = False,
+    keep_mustache_on_eyes: bool = False,
+) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """
+    Register a studio-extracted 512x512 RGBA face decal into `eng.face_rig`:
+      - Uses real illustrated female curved eyelashes (`v86_fem_blink_tex`) when `is_female=True`!
+      - Keeps wide mustaches (`keep_mustache_on_eyes=True`) permanently intact on BOTH `eyes`
+        and `blink` layers so direct-dialogue lip-sync NEVER deletes a character's mustache!
+    """
+    raw = _load_rgba_512_v86(png_path)
+    eyes, brows, mouth, _sw, has_b, meta = decompose_face_decal(reg_key, raw)
+
+    # Pick authentic character-gender blink layer
+    if is_female and hasattr(rig, "v86_fem_blink_tex"):
+        bl_arr = rig.v86_fem_blink_arr.copy()
+        bl_tex = rig.v86_fem_blink_tex
+    else:
+        bl_arr = rig.layers["kiro_open_curious"]["cpu"][1].copy()
+        bl_tex = rig.layers["kiro_open_curious"]["blink_tex"]
+
+    if keep_mustache_on_eyes:
+        # Move any wide dark mustache component (`w >= 170`, `y >= 260`) from mouth -> eyes & blink!
+        lab, n = _label_components_fast(mouth[:, :, 3] > 20)
+        moved = False
+        new_mouth = np.zeros_like(mouth)
+        for k in range(1, n + 1):
+            m = (lab == k) & (mouth[:, :, 3] > 6)
+            ys, xs = np.where(m)
+            if len(xs) < 10:
+                continue
+            w_c = int(xs.max()) - int(xs.min())
+            cy_c = float(ys.mean())
+            if w_c >= 165 and cy_c >= 260.0:
+                eyes[m] = mouth[m]
+                bl_arr[m] = mouth[m]
+                moved = True
+            else:
+                new_mouth[m] = mouth[m]
+        if moved:
+            mouth = new_mouth
+            bl_tex = rig._upload(bl_arr)
+            # Keep mouth anchor right under the mustache!
+            meta["mouth_cy"] = 0.82
+
+    m_tex = rig._upload(mouth)
+    rig.mouths[reg_key] = m_tex
+    rig.mouths_cpu[reg_key] = mouth
+    rig.layers[reg_key] = {
+        "eyes_tex": rig._upload(eyes),
+        "blink_tex": bl_tex,
+        "brows_tex": rig._upload(brows) if has_b else rig.empty_tex,
+        "mouth_tex": m_tex,
+        "has_sep_brows": has_b,
+        "meta": meta,
+        "cpu": (eyes, bl_arr, brows, mouth),
+    }
+    return eyes, brows, mouth
+
+
+def register_v86_universal_faces(eng) -> None:
+    """
+    Register the full V8.6.1 studio 2D expression palette & real gender/archetype viseme mouths
+    (100 % illustrated decals from `assets_roblox_catalog/faces/` & `faces_ugc_v5/`, ZERO PIL.ImageDraw!).
+    """
+    rig = eng.face_rig
+    if getattr(rig, "_v86_universal_faces_ready", False):
+        return
+
+    faces_dir = os.path.join(_CATALOG_DIR, "faces")
+
+    # 1. Real artist-illustrated female closed curved eyelashes from `mia_risa_dulce.png` (fallback: `nube_blink`)
+    mia_risa_p = os.path.join(faces_dir, "mia_risa_dulce.png")
+    if os.path.isfile(mia_risa_p):
+        mia_raw = _load_rgba_512_v86(mia_risa_p)
+        fem_bl_eyes, _fb, _fm, _fsw, _fhb, _fmeta = decompose_face_decal("mia_risa_dulce", mia_raw)
+        rig.v86_fem_blink_arr = fem_bl_eyes
+        rig.v86_fem_blink_tex = rig._upload(fem_bl_eyes)
+    else:
+        rig.v86_fem_blink_arr = rig.layers["nube_happy"]["cpu"][1].copy()
+        rig.v86_fem_blink_tex = rig.layers["nube_happy"]["blink_tex"]
+
+    # 2. Load Kiro's 9 @Baamcito studio decals + 8 Female Roblox Gacha/Anime studio decals
+    kiro_baam_keys = (
+        "kiro_baam_picara_dientes",
+        "kiro_baam_aguantando_risa",
+        "kiro_baam_congelado_espera",
+        "kiro_baam_curioso_dientitos",
+        "kiro_baam_karma_sobrado",
+        "kiro_baam_panico_alma",
+        "kiro_baam_cortocircuito_mareo",
+        "kiro_baam_tieso_grunon",
+        "kiro_baam_sonrojo_timido",
+    )
+    for k in kiro_baam_keys:
+        p = os.path.join(faces_dir, f"{k}.png")
+        if os.path.isfile(p) and k not in rig.layers:
+            register_v86_custom_decal(rig, k, p, is_female=False)
+
+    fem_keys = (
+        "mia_base_blush",
+        "mia_sonrisa_tierna",
+        "mia_risa_dulce",
+        "mia_shock_blanco",
+        "mia_sonrojo_explosivo",
+        "mia_picara_wink",
+        "mama_alegre",
+        "mama_troleando",
+        "girl_classmate_cute",
+    )
+    fem_mouths: Dict[str, np.ndarray] = {}
+    for k in fem_keys:
+        p = os.path.join(faces_dir, f"{k}.png")
+        if os.path.isfile(p):
+            if k not in rig.layers:
+                _e, _b, m_arr = register_v86_custom_decal(rig, k, p, is_female=True)
+                fem_mouths[k] = m_arr
+            else:
+                fem_mouths[k] = rig.layers[k]["cpu"][3]
+
+    # 3. Register normalized studio viseme mouths for ALL voice archetypes (`fem__*`, `male__*`, `mustache__*`)
+    if "mia_base_blush" in fem_mouths:
+        _register_norm_viseme_v86(rig, "fem__closed", fem_mouths["mia_base_blush"], target_cy=366, sc=0.92)
+    elif "nube__closed" in rig.mouths:
+        rig.mouths["fem__closed"] = rig.mouths["nube__closed"]
+    if "mia_sonrisa_tierna" in fem_mouths:
+        _register_norm_viseme_v86(rig, "fem__small", fem_mouths["mia_sonrisa_tierna"], target_cy=368, sc=0.86)
+    elif "nube__small" in rig.mouths:
+        rig.mouths["fem__small"] = rig.mouths["nube__small"]
+    if "mia_risa_dulce" in fem_mouths:
+        _register_norm_viseme_v86(rig, "fem__open", fem_mouths["mia_risa_dulce"], target_cy=370, sc=1.02)
+    elif "nube__open" in rig.mouths:
+        rig.mouths["fem__open"] = rig.mouths["nube__open"]
+    if "mia_shock_blanco" in fem_mouths:
+        _register_norm_viseme_v86(rig, "fem__round", fem_mouths["mia_shock_blanco"], target_cy=370, sc=1.08)
+    elif "nube__round" in rig.mouths:
+        rig.mouths["fem__round"] = rig.mouths["nube__round"]
+
+    # Male secondary character visemes
+    rig.mouths["male__closed"] = rig.mouths.get("beto__closed", rig.mouths["kiro__closed"])
+    rig.mouths["male__small"] = rig.mouths.get("beto__small", rig.mouths["kiro__small"])
+    rig.mouths["male__open"] = rig.mouths.get("beto__open", rig.mouths["kiro__open"])
+    rig.mouths["male__round"] = rig.mouths.get("rocco__round", rig.mouths["kiro__round"])
+
+    # Lower-placed compact visemes for mustachioed characters (sits cleanly BELOW mustache at cy=424!)
+    if "rocco__small" in rig.mouths_cpu:
+        _register_norm_viseme_v86(rig, "mustache__small", rig.mouths_cpu["rocco__small"], target_cy=424, sc=0.68)
+    else:
+        rig.mouths["mustache__small"] = rig.mouths["rocco__small"]
+    if "rocco__open" in rig.mouths_cpu:
+        _register_norm_viseme_v86(rig, "mustache__open", rig.mouths_cpu["rocco__open"], target_cy=428, sc=0.72)
+    else:
+        rig.mouths["mustache__open"] = rig.mouths["rocco__open"]
+    if "rocco__round" in rig.mouths_cpu:
+        _register_norm_viseme_v86(rig, "mustache__round", rig.mouths_cpu["rocco__round"], target_cy=426, sc=0.66)
+    else:
+        rig.mouths["mustache__round"] = rig.mouths["rocco__round"]
+
+    rig._v86_universal_faces_ready = True
+
+
+def _pick_viseme_from_word_v86(word: str, rms: float, t: float) -> str:
+    """Pick crisp Spanish phonetic viseme (`closed`/`small`/`round`/`open`) from active aligned word + 30fps RMS."""
+    if rms < 0.032:
+        return "closed"
+    w = (word or "").lower()
+    has_round = any(ch in w for ch in ("o", "ó", "u", "ú"))
+    has_open = any(ch in w for ch in ("a", "á", "e", "é"))
+    if rms > 0.24:
+        if has_round and not has_open:
+            return "round"
+        if has_round and (int(t * 14.0) % 3 == 0):
+            return "round"
+        return "open"
+    if rms > 0.11:
+        return "round" if (has_round and (int(t * 12.0) % 2 == 0)) else "small"
+    return "small"
+
+
+_CLOSED_EYE_EXPRS = (
+    "aguanta_risa",
+    "aguantando_risa",
+    "happy_squint",
+    "risa_dulce",
+    "cortocircuito_mareo",
+    "sigh_closed",
+)
+_NO_BLINK_EXPRS = (
+    "susto",
+    "shock",
+    "panico",
+    "pena",
+    "jawdrop",
+    "cortocircuito",
+    "aguanta_risa",
+    "aguantando_risa",
+    "risa_dulce",
+)
+
+
+def eval_v86_character_face(
+    expr: str,
+    t: float,
+    char_pos: Tuple[float, float, float],
+    char_yaw: float,
+    look_target: Tuple[float, float, float],
+    seed: float = 0.0,
+    voice_bank: str = "kiro",         # "kiro" | "fem" | "male" | "mustache"
+    speaking: bool = False,           # True ONLY when direct_dialogue=True AND char==speaker!
+    rms: float = 0.0,
+    rms_prev: float = 0.0,
+    active_word: str = "",
+    mood: str = "neutral",            # "confident"|"detective"|"angry"|"shock"|"laugh"|"blush_shame"|"neutral"
+    beat_dt: float = -1.0,            # Time since last expression swap/cut -> triggers face_pop + blink-on-cut!
+    fx_kind: str = "none",            # "none"|"sweat"|"anger_vein"|"gloom"
+    fx_dt: float = 0.0,
+    blush_boost: float = 0.0,
+    gloom_tint: float = 0.0,
+    wink_r: bool = False,
+    glance_mirrors: bool = False,
+    shout_override: bool = False,
+    laugh_tag: bool = False,
+) -> FaceRigState:
+    """
+    Universal V8.6.1 30fps GPU Facial Acting Director:
+      - Live 3D eye-gaze tracking + organic micro-saccades (disabled automatically on closed-eye decals).
+      - Pixar blink-on-expression-swap + natural 16ms L/R asymmetric blinks (suppressed on wide shock faces).
+      - Expressive independent Left/Right eyebrows (`brow_l`, `brow_r`) with syllable accent lift.
+      - Multi-viseme 30fps lip-sync strictly gated to `speaking=True` (`direct_dialogue=True` ONLY!).
+      - Animated GPU facial FX (`sweat`, `anger_vein`, `gloom`), elastic `face_pop` & shock `eye_tremble`.
+    """
+    st = FaceRigState(expr=expr)
+    low_e = expr.lower()
+    is_closed_eyes = any(tag in low_e for tag in _CLOSED_EYE_EXPRS)
+    suppress_blink = any(tag in low_e for tag in _NO_BLINK_EXPRS)
+
+    # 1. Live 3D eye gaze + micro-saccades (+ side rearview mirror checks when walking backwards!)
+    if not is_closed_eyes:
+        gx, gy = compute_gaze_uv(char_pos, char_yaw, look_target, t, seed=seed, strength=1.0)
+        if glance_mirrors:
+            gx = max(-0.028, min(0.028, gx + math.sin(t * 2.8 + seed) * 0.015))
+        st.gaze_x, st.gaze_y = gx, gy
+
+    # 2. Asymmetric organic blinks + Pixar blink-on-expression-swap (0.13s)
+    force_bl = beat_dt if (0.0 <= beat_dt <= 0.13 and not suppress_blink) else -1.0
+    if not suppress_blink:
+        per = 3.1 + (seed % 0.9)
+        st.blink_l = natural_blink_curve(t, period=per, phase=seed, force_blink_dt=force_bl)
+        st.blink_r = natural_blink_curve(t - 0.016, period=per, phase=seed, force_blink_dt=force_bl)
+    if wink_r:
+        st.blink_r = 1.0
+        st.blink_l = min(st.blink_l, 0.15)
+
+    # 3. Elastic face pop on cuts & expression swaps (0.17s)
+    if 0.0 <= beat_dt <= 0.17:
+        st.face_pop = 1.0 - (beat_dt / 0.17)
+
+    # 4. Expressive independent Left & Right Eyebrows + micro-motion + shock eye tremble
+    br_wave = math.sin(t * 2.4 + seed) * 0.004
+    if mood == "detective":
+        # Classic skeptical asymmetric DreamWorks/Pixar brow!
+        st.brow_l = (0.0, -0.012 + br_wave, 1.00,  8.0)
+        st.brow_r = (0.0,  0.028 - br_wave, 1.05, -9.0)
+    elif mood == "confident":
+        st.brow_l = (0.0,  0.012 + br_wave, 1.02, -4.0)
+        st.brow_r = (0.0,  0.018 + br_wave, 1.02,  5.0)
+    elif mood == "angry":
+        ap = abs(math.sin(t * 8.0 + seed)) * 0.006
+        st.brow_l = (0.0, -0.020 - ap, 1.05,  13.0)
+        st.brow_r = (0.0, -0.020 - ap, 1.05, -13.0)
+    elif mood == "shock":
+        st.brow_l = (0.0,  0.032, 1.04, -9.0)
+        st.brow_r = (0.0,  0.032, 1.04,  9.0)
+        st.eye_sx, st.eye_sy = 1.06, 1.08
+        st.eye_tremble_x = math.sin(t * 54.0 + seed) * 0.0042
+        st.eye_tremble_y = math.cos(t * 46.0 + seed) * 0.0032
+    elif mood == "blush_shame":
+        st.brow_l = (0.0,  0.014, 1.00, -10.0)
+        st.brow_r = (0.0,  0.014, 1.00,  10.0)
+        st.eye_tremble_x = math.sin(t * 44.0 + seed) * 0.0032
+        st.eye_tremble_y = math.cos(t * 38.0 + seed) * 0.0024
+    elif mood == "laugh":
+        lb = abs(math.sin(t * 12.0 + seed)) * 0.012
+        st.brow_l = (0.0,  0.018 + lb, 1.03, -5.0)
+        st.brow_r = (0.0,  0.018 + lb, 1.03,  5.0)
+        st.eye_tremble_y = math.sin(t * 24.0 + seed) * 0.0035
+    else:
+        st.brow_l = (0.0, br_wave, 1.0, 0.0)
+        st.brow_r = (0.0, br_wave, 1.0, 0.0)
+
+    # 5. Multi-viseme 30fps lip-sync ONLY on `direct_dialogue=True`!
+    if speaking:
+        speak_acc = max(0.0, rms - rms_prev)
+        env = max(0.0, min(1.0, rms * 1.45))
+        if laugh_tag:
+            bounce = min(1.0, rms * 1.55)
+            st.mouth_key = f"{voice_bank}__open"
+            st.mouth_sx = 0.94 + bounce * 0.16
+            st.mouth_sy = 0.80 + bounce * 0.34
+            st.mouth_dy = -0.006 * bounce
+            st.blink_l = max(st.blink_l, 0.88)
+            st.blink_r = max(st.blink_r, 0.88)
+        else:
+            vis = _pick_viseme_from_word_v86(active_word, rms, t)
+            if vis == "closed":
+                # Preserve character's resting closed mouth cleanly (never swap mustache!)
+                st.mouth_key = "" if voice_bank == "mustache" else f"{voice_bank}__closed"
+                st.mouth_sx, st.mouth_sy = 1.0, 1.0
+            elif vis == "small":
+                st.mouth_key = f"{voice_bank}__small"
+                st.mouth_sx = 0.94 + env * 0.12
+                st.mouth_sy = 0.84 + env * 0.24
+            elif vis == "round":
+                st.mouth_key = f"{voice_bank}__round"
+                st.mouth_sx = 0.90 + env * 0.12
+                st.mouth_sy = 0.88 + env * 0.26
+                st.mouth_dy = -0.005 * env
+            else:  # "open"
+                if shout_override and voice_bank == "fem":
+                    st.mouth_key = "fem__shout"
+                else:
+                    st.mouth_key = f"{voice_bank}__open"
+                st.mouth_sx = 0.96 + env * 0.14
+                st.mouth_sy = 0.84 + env * 0.30
+                st.mouth_dy = -0.006 * env
+        # Expressive eyebrow accent lift & micro-pop on stressed syllables!
+        if speak_acc > 0.025:
+            lift = min(0.020, speak_acc * 0.085)
+            st.brow_l = (st.brow_l[0], st.brow_l[1] + lift, st.brow_l[2], st.brow_l[3])
+            st.brow_r = (st.brow_r[0], st.brow_r[1] + lift, st.brow_r[2], st.brow_r[3])
+            st.face_pop = max(st.face_pop, min(0.45, speak_acc * 1.4))
+
+    # 6. Animated GPU Facial FX (`sweat`, `anger_vein`, `gloom`)
+    if fx_kind == "sweat" and fx_dt >= 0.0:
+        ent = ease_back_out(min(1.0, fx_dt / 0.18), s=1.6)
+        slide = -0.068 * ease_cubic_out(min(1.0, (fx_dt % 1.35) / 1.15))
+        st.fx_kind = "sweat"
+        st.fx_scale = max(0.30, ent)
+        st.fx_dy = slide
+        st.fx_alpha = min(1.0, fx_dt / 0.08)
+    elif fx_kind == "anger_vein" and fx_dt >= 0.0:
+        ent = ease_back_out(min(1.0, fx_dt / 0.14), s=1.8)
+        st.fx_kind = "anger_vein"
+        st.fx_scale = max(0.35, ent) * (1.0 + math.sin(t * 20.0) * 0.16)
+        st.fx_alpha = min(1.0, fx_dt / 0.08)
+    elif fx_kind == "gloom" and fx_dt >= 0.0:
+        st.fx_kind = "gloom"
+        st.fx_dy = -0.025 * math.sin(t * 3.0)
+        st.fx_alpha = min(0.85, fx_dt / 0.25)
+
+    st.blush_boost = float(blush_boost)
+    st.gloom_tint = float(gloom_tint)
+    return st
+
+
+# ---------------------------------------------------------------------------
+# 6. AUTONOMOUS TOWN LIFE (PEDESTRIANS, CLASSMATES, VEHICLES, DOG + SAFETY GUARD)
 # ---------------------------------------------------------------------------
 _BG_FEMALE_HAIRS = [
     ("cat_75899827898381_baddie_wavy_brown", "hair_baddie_highlights"),
@@ -780,6 +1270,8 @@ _BG_FEMALE_HAIRS = [
     ("cat_80925007114760_moe_princess_black", "hair_moe_black"),
     ("cat_92665221022756_blowout_brown", "hair_blowout_brown"),
 ]
+_BG_FEMALE_FACES = ("mia_sonrisa_tierna", "girl_classmate_cute", "nube_happy", "mia_base_blush", "crowd_ugc_1", "crowd_ugc_3")
+_BG_MALE_FACES = ("crowd_ugc_0", "beto_chill", "crowd_ugc_2", "crowd_ugc_4", "crowd_ugc_5", "kiro_open_curious")
 _BG_SKINS = [
     (0.98, 0.85, 0.73),
     (0.92, 0.74, 0.58),
@@ -790,13 +1282,13 @@ _BG_SKINS = [
 
 
 def _draw_mini_rearview_glasses(eng, head_m: np.ndarray, gold: bool = False) -> None:
-    """Compact 3D rearview mirror headband/glasses for backwards-walking citizens."""
+    """Compact 3D rearview mirror headband/glasses positioned above eyes (`y=0.32`)."""
     fcol = (0.96, 0.78, 0.22, 1.0) if gold else (0.18, 0.20, 0.26, 1.0)
-    eng.queue("box", head_m @ mat_trs((0.0, 0.14, 0.56), scale=(1.12, 0.16, 0.14)), color=fcol, mat_mode=MaterialMode.METAL)
+    eng.queue("box", head_m @ mat_trs((0.0, 0.32, 0.56), scale=(1.12, 0.14, 0.14)), color=fcol, mat_mode=MaterialMode.METAL)
     for sx in (-1, 1):
         # Mirror stalk sticking out horizontally with angled reflective silver mirror!
-        eng.queue("box", head_m @ mat_trs((sx * 0.76, 0.14, 0.50), scale=(0.46, 0.08, 0.08)), color=fcol, mat_mode=MaterialMode.METAL)
-        eng.queue("box", head_m @ mat_trs((sx * 0.98, 0.18, 0.44), (0.0, sx * -26.0, 0.0), scale=(0.28, 0.36, 0.08)),
+        eng.queue("box", head_m @ mat_trs((sx * 0.76, 0.32, 0.50), scale=(0.46, 0.08, 0.08)), color=fcol, mat_mode=MaterialMode.METAL)
+        eng.queue("box", head_m @ mat_trs((sx * 0.98, 0.36, 0.44), (0.0, sx * -26.0, 0.0), scale=(0.28, 0.36, 0.08)),
                   color=(0.82, 0.94, 1.00, 1.0), emissive=0.18, spec_str=0.95, mat_mode=MaterialMode.METAL)
 
 
@@ -813,12 +1305,29 @@ def draw_living_citizen_v86(
     carry_bag: bool = False,
     hold_mirror: bool = False,
     scale: float = 0.95,
+    walk_reverse: Optional[bool] = None,
+    dist_travelled: Optional[float] = None,
+    speed_u_s: float = 2.2,
 ) -> Dict[str, object]:
-    """Full V8.6 ground-fixed R6 living background citizen (walk / sit_bench / sit_desk / sweep / crowd)."""
+    """Full V8.6.1 ground-fixed R6 living background citizen with real Moon Animator stride & varied studio faces."""
     p = R6Pose()
     ph = idx * 1.37
     if mode == "walk":
-        p = apply_r6_step_walk(p, walk_phase, amp=0.92)
+        is_rev = (walk_phase < 0.0) if walk_reverse is None else bool(walk_reverse)
+        p = apply_r6_locomotion_v86(
+            p,
+            t=t,
+            speed_u_s=speed_u_s,
+            dist_travelled=dist_travelled,
+            reverse=is_rev,
+            style="walk",
+            phase_offset=ph,
+            scale=scale,
+            arm_swing_l=1.0,
+            arm_swing_r=0.35 if carry_bag else 1.0,
+        )
+        if carry_bag:
+            p.rax = -26.0 + math.sin(t * 4.5 + ph) * 8.0
     elif mode in ("sit_bench", "sit_desk"):
         p.llx, p.rlx = -88.0, -88.0
         p.tp = 6.0 if mode == "sit_desk" else 2.0
@@ -842,7 +1351,10 @@ def draw_living_citizen_v86(
     wx = pos[0] + (p.dx * cy + p.dz * sy) * scale
     wz = pos[2] + (-p.dx * sy + p.dz * cy) * scale
 
-    torso_l = mat_trs((0.0, 2.0, 0.0), (p.tp, p.ty, p.tr))
+    sq = max(-0.12, min(0.14, p.squash))
+    sq_y = 1.0 + sq
+    sq_xz = 1.0 / math.sqrt(sq_y)
+    torso_l = mat_trs((0.0, 2.0, 0.0), (p.tp, p.ty, p.tr), (sq_xz, sq_y, sq_xz))
     l_leg_l = mat_trs((-0.50, 0.0, 0.0), (p.llx, p.lly, p.llz))
     r_leg_l = mat_trs((0.50, 0.0, 0.0), (p.rlx, p.rly, p.rlz))
     root_b = mat_trs((wx, pos[1], wz), (0.0, yaw, 0.0), (scale, scale, scale))
@@ -850,7 +1362,7 @@ def draw_living_citizen_v86(
         gfix = 0.0
     else:
         gfix = _solve_ground_fix(root_b, torso_l, l_leg_l, r_leg_l, pos[1], p.air_y, 0.0, 0.0)
-    root = mat_trs((wx, pos[1] + gfix, wz), (0.0, yaw, 0.0), (scale, scale, scale))
+    root = mat_trs((wx, pos[1] + gfix + (0.0 if mode in ("sit_bench", "sit_desk") else p.air_y * scale), wz), (0.0, yaw, 0.0), (scale, scale, scale))
     torso_p = root @ torso_l
 
     si = idx % 8
@@ -876,17 +1388,26 @@ def draw_living_citizen_v86(
         eng.queue("cyl", r_arm_m @ mat_trs((0.0, -1.85, 0.25), (90.0, 0.0, 0.0), scale=(0.34, 0.08, 0.34)),
                   color=(0.82, 0.94, 1.0, 1.0), emissive=0.16, spec_str=0.95, mat_mode=MaterialMode.METAL)
 
-    # Head & face
+    # Head & varied expressive face with live gaze & natural blinks
     sk = _BG_SKINS[idx % len(_BG_SKINS)]
     head_c = (sk[0], sk[1], sk[2], 1.0)
     eng.queue("cyl", torso_p @ mat_trs((0.0, 2.02, 0.0), scale=(0.46, 0.22, 0.46)), color=head_c, mat_mode=MaterialMode.SMOOTH_PLASTIC)
-    head_m = torso_p @ mat_trs((0.0, 2.58, 0.0), (p.hp, p.hy, p.hr))
+    head_m = torso_p @ mat_trs((0.0, 2.58 + p.h_oy, p.h_oz), (p.hp, p.hy, p.hr))
     eng.queue("r6_head", head_m, color=head_c, spec_str=0.30, mat_mode=MaterialMode.SMOOTH_PLASTIC)
 
     if hasattr(eng, "face_rig_queue"):
-        fk = "crowd_ugc_0" if "crowd_ugc_0" in getattr(eng, "faces", {}) else "kiro_open_curious"
-        bl = natural_blink_curve(t, period=3.2 + (idx % 4) * 0.4, phase=ph)
-        eng.face_rig_queue.append((head_m @ mat_trs((0.0, -0.02, 0.0)), FaceRigState(expr=fk, blink_l=bl, blink_r=bl)))
+        rig_layers = getattr(getattr(eng, "face_rig", None), "layers", {})
+        cands = _BG_FEMALE_FACES if is_female else _BG_MALE_FACES
+        avail = [c for c in cands if c in rig_layers]
+        fk = avail[idx % len(avail)] if avail else ("crowd_ugc_0" if "crowd_ugc_0" in rig_layers else "kiro_open_curious")
+        per = 3.2 + (idx % 4) * 0.4
+        bl_l = natural_blink_curve(t, period=per, phase=ph)
+        bl_r = natural_blink_curve(t - 0.016, period=per, phase=ph)
+        gx = math.sin(t * 2.4 + ph) * (0.018 if rearview_glasses else 0.008)
+        gy = math.cos(t * 1.5 + ph) * 0.005
+        eng.face_rig_queue.append(
+            (head_m @ mat_trs((0.0, -0.02, 0.0)), FaceRigState(expr=fk, blink_l=bl_l, blink_r=bl_r, gaze_x=gx, gaze_y=gy))
+        )
 
     # Sculpted UGC hair (female 2-part OR male V6)
     if is_female:
@@ -956,21 +1477,23 @@ def draw_living_dog_v86(
     coat_col: Tuple[float, float, float, float] = (0.84, 0.62, 0.34, 1.0),
     walk_backwards: bool = False,
 ) -> None:
-    """Cute blocky Roblox puppy with 4 animated trotting legs, floppy ears, collar & wagging tail."""
+    """Cute blocky Roblox puppy with 4 bouncy trotting legs, pitching body, floppy ears & wagging tail."""
     m = mat_trs((pos[0], pos[1], pos[2]), (0.0, yaw, 0.0))
     phase = (-t * 9.5) if walk_backwards else (t * 9.5)
-    bob = abs(math.sin(phase)) * 0.08
-    body_m = m @ mat_trs((0.0, 0.92 + bob, 0.0))
-    # Body + red collar + head + snout + nose + floppy ears
+    bob = abs(math.sin(phase)) * 0.11
+    pitch = math.cos(phase) * 4.8
+    body_m = m @ mat_trs((0.0, 0.92 + bob, 0.0), (pitch, 0.0, math.sin(phase) * 2.5))
+    # Body + red collar + head + snout + nose + bouncy floppy ears
     eng.queue("box", body_m @ mat_trs((0.0, 0.0, 0.0), scale=(0.82, 0.72, 1.48)), color=coat_col, mat_mode=MaterialMode.SMOOTH_PLASTIC)
     eng.queue("box", body_m @ mat_trs((0.0, 0.06, 0.68), scale=(0.88, 0.76, 0.18)), color=(0.90, 0.18, 0.22, 1.0), mat_mode=MaterialMode.FABRIC)
-    head_m = body_m @ mat_trs((0.0, 0.42, 0.98), (math.sin(t * 3.0) * 4.0, 0.0, 0.0))
+    head_m = body_m @ mat_trs((0.0, 0.42 + bob * 0.35, 0.98), (math.sin(t * 3.0) * 5.0 - pitch * 0.4, 0.0, 0.0))
     eng.queue("box", head_m @ mat_trs((0.0, 0.0, 0.0), scale=(0.78, 0.72, 0.78)), color=coat_col, mat_mode=MaterialMode.SMOOTH_PLASTIC)
     eng.queue("box", head_m @ mat_trs((0.0, -0.10, 0.48), scale=(0.44, 0.34, 0.34)), color=(0.94, 0.84, 0.70, 1.0), mat_mode=MaterialMode.SMOOTH_PLASTIC)
     eng.queue("box", head_m @ mat_trs((0.0, 0.02, 0.66), scale=(0.18, 0.14, 0.10)), color=(0.12, 0.12, 0.14, 1.0), mat_mode=MaterialMode.SMOOTH_PLASTIC)
+    ear_flop = 14.0 + abs(math.sin(phase)) * 12.0
     for sx in (-1, 1):
         eng.queue("box", head_m @ mat_trs((sx * 0.20, 0.14, 0.40), scale=(0.12, 0.14, 0.04)), color=(0.10, 0.10, 0.12, 1.0), mat_mode=MaterialMode.SMOOTH_PLASTIC)
-        eng.queue("box", head_m @ mat_trs((sx * 0.42, 0.10, -0.05), (0.0, 0.0, sx * 14.0), scale=(0.18, 0.48, 0.32)), color=(0.56, 0.36, 0.20, 1.0), mat_mode=MaterialMode.SMOOTH_PLASTIC)
+        eng.queue("box", head_m @ mat_trs((sx * 0.42, 0.10, -0.05), (0.0, 0.0, sx * ear_flop), scale=(0.18, 0.48, 0.32)), color=(0.56, 0.36, 0.20, 1.0), mat_mode=MaterialMode.SMOOTH_PLASTIC)
     # Wagging tail
     wag = math.sin(t * 14.0) * 28.0
     eng.queue("box", body_m @ mat_trs((0.0, 0.28, -0.82), (35.0, wag, 0.0), scale=(0.18, 0.68, 0.18)), color=coat_col, mat_mode=MaterialMode.SMOOTH_PLASTIC)
@@ -1050,12 +1573,13 @@ def populate_living_zone_v86(
             move_yaw = 0.0 if vel_dir > 0 else 180.0
             face_yaw = (move_yaw + 180.0) % 360.0 if walk_backwards else move_yaw
             if _is_safe_bg_spot((wx, wz), hero_positions, cam_pos, cam_tgt):
-                w_ph = (-t * 4.8 + wid) if walk_backwards else (t * 4.8 + wid)
+                dist_tr = t * spd + off
                 drawn.append(
                     draw_living_citizen_v86(
                         eng, wid, (wx, 0.14, wz), face_yaw, t,
-                        mode="walk", walk_phase=w_ph, is_female=fem,
+                        mode="walk", is_female=fem,
                         rearview_glasses=rearview_glasses, carry_bag=bag,
+                        walk_reverse=walk_backwards, dist_travelled=dist_tr, speed_u_s=spd,
                     )
                 )
 
@@ -1215,6 +1739,25 @@ def run_smoke_test() -> dict:
     results = {}
     try:
         register_living_world_textures_v86(eng, load_female_hairs=True)
+        register_v86_universal_faces(eng)
+
+        # Verify V8.6.1 continuous locomotion produces strong stride at large t (both forward & reverse!)
+        p_fwd_peak = max(
+            abs(p.llx - p.rlx)
+            for p in (apply_r6_locomotion_v86(t=12.0 + k * 0.06, speed_u_s=2.8, reverse=False) for k in range(16))
+        )
+        p_rev_peak = max(
+            abs(p.llx - p.rlx)
+            for p in (apply_r6_locomotion_v86(t=45.0 + k * 0.06, speed_u_s=2.8, reverse=True) for k in range(16))
+        )
+        assert p_fwd_peak > 45.0 and p_rev_peak > 45.0, f"Walk cycle too small: fwd={p_fwd_peak:.1f}, rev={p_rev_peak:.1f}"
+        assert "fem__open" in eng.face_rig.mouths and "mustache__open" in eng.face_rig.mouths, "Missing V8.6.1 universal visemes!"
+        f_test = eval_v86_character_face(
+            "kiro_open_curious", 2.4, (0.0, 0.0, 0.0), 0.0, (2.0, 3.0, 6.0),
+            voice_bank="fem", speaking=True, rms=0.35, rms_prev=0.10, active_word="hola", mood="detective", beat_dt=0.05,
+        )
+        assert f_test.mouth_key in ("fem__open", "fem__round") and abs(f_test.gaze_x) > 1e-4 and f_test.brow_r[1] > 0.02
+        results["v861_locomotion_peak_deg"] = {"fwd": round(p_fwd_peak, 1), "rev": round(p_rev_peak, 1)}
         tests = [
             ("town_avenue_day",   "town_avenue",        lambda: build_living_avenue_static(eng, night=False), (4.5, 4.6, 14.5), (0.0, 2.8, -8.0), 1, False),
             ("town_avenue_night", "town_avenue",        lambda: build_living_avenue_static(eng, night=True),  (4.5, 4.6, 14.5), (0.0, 2.8, -8.0), 0, True),
