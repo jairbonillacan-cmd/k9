@@ -5,24 +5,25 @@ description: "Regla indispensable permanente (always_on) de YouTube Shorts verti
 
 # Regla Oficial de YouTube Shorts (`9:16`) de `Kiro Blox` — 3 Secciones Editoriales (`@Baamcito` + `@CusterkBloxy` + `@SoyGelo` V8)
 
-**Regla Indispensable Permanente (`always_on`) del proyecto `Kiro Blox`.** Define el estándar editorial, narrativo, visual, sonoro y de entrega local para **todos los YouTube Shorts verticales (`1080×1920`, `9:16`)**, divididos oficialmente en **3 Secciones Editoriales** producidas siempre con nuestra máxima calidad técnica V8. Trabaja junto con `.agents/rules/catalogo-assets-roblox.md`, `.agents/rules/motor-roblox-studio.md` y `.agents/rules/audio-gemini-tts.md`.
+**Regla Indispensable Permanente (`always_on`) del proyecto `Kiro Blox`.** Define el estándar editorial, narrativo, visual, sonoro y de entrega local para **todos los YouTube Shorts verticales (`1080×1920`, `9:16`)**, divididos oficialmente en **3 Secciones Editoriales** producidas siempre con nuestra máxima calidad técnica V8. Trabaja junto con `.agents/rules/catalogo-assets-roblox.md`, `.agents/rules/motor-roblox-studio.md`, `.agents/rules/audio-gemini-tts.md`, `.agents/rules/guion-historias.md` y `.agents/rules/shorts-estilo3-fabula.md`.
 
 ---
 
 ## 1. Formato Real, Duraciones y Aislamiento de Entregables
 
-- **Dos duraciones validadas (evitar chistes vacíos de 15 s):**
-  1. **Short Rápido de 1 Escena (`50–60 s`, `~145–175 palabras`):** 1 locación principal (camión escolar, calle/ambulancia, fila, salón) + 3 escaladas rápidas + remate + pregunta de comentario.
-  2. **Short Storytime / High-Concept Completo (`95–145 s`, `~270–430 palabras`):** Micro-episodio con escalada en 3–5 golpes por horas/días o contador en pantalla + clímax + doble remate cómico (o embudo opcional a video largo) + pregunta de comentario.
+- **Tres estilos y duraciones oficiales de YouTube Shorts (`9:16`, evitar chistes vacíos de 15 s):**
+  1. **Estilo 1 — Short Rápido de 1 Escena (`50–60 s`, `~145–175 palabras`):** 1 locación principal (camión escolar, calle/ambulancia, fila, salón) + 3 escaladas rápidas + remate + pregunta de comentario.
+  2. **Estilo 2 — Short Storytime / High-Concept Completo (`95–145 s`, `~270–430 palabras`):** Micro-episodio con escalada en 3–5 golpes por horas/días o contador en pantalla + clímax + doble remate cómico (o embudo opcional a video largo) + pregunta de comentario.
+  3. **Estilo 3 — Fábula de Regla Imposible (`105–155 s`, `~290–430 palabras`):** Historia de alto concepto `"En este pueblo / En este mundo..."` con Kiro forastero, **elenco secundario 100 % rotativo**, ráfaga inicial de 4–5 gags de mundo, pistas ambientales, Filtro Anti-Flop y giro de recontextualización (`3A` / `3B` / `3C` / `3D`), conservando **100 % Motor V8** (ver regla dedicada `.agents/rules/shorts-estilo3-fabula.md`).
 - **Roblox Studio como "teatro" universal:** ~85 % de los Shorts son historias cotidianas, escolares, familiares, de crush inocente o premisas *high-concept* en primera persona actuadas con avatares R6; solo ~15 % transcurren directamente dentro de partidas de Roblox.
 - **Aislamiento estricto por Short:** cada Short nuevo vive en su propia carpeta:
   `shorts/shXX_<slug>/` (por ejemplo `shorts/sh01_fingi_no_hablar_espanol/`, `shorts/sh03_no_pises_mi_sombra/`) con `script_shXX.json`, `audio/`, `qa/`, `render_shXX.py` y `shXX_<slug>.mp4`, importando el motor compartido desde `demo_1min_v2/` y el mezclador real desde `audio_library/studio_mixer.py`.
 
 ---
 
-## 2. Las 3 Secciones Editoriales Oficiales de Shorts (`Kiro Blox`)
+## 2. Las 3 Secciones Editoriales Oficiales de Shorts (`Kiro Blox`) y Regla de Elenco Rotativo
 
-Todo Short nuevo del canal pertenece explícitamente a la **Sección 1**, **Sección 2** o **Sección 3** (declarado en `script_shXX.json`):
+Todo Short nuevo del canal pertenece explícitamente a la **Sección 1**, **Sección 2** o **Sección 3 / Estilo 3** (declarado en `script_shXX.json`; para fábulas de **Estilo 3**, seguir además la regla dedicada `.agents/rules/shorts-estilo3-fabula.md`):
 
 > [!IMPORTANT]
 > **Elenco:** solo **Kiro** es indispensable. Los nombres de Beto, Mía, Dante, Rocco, Nube o Vex en esta regla son **ejemplos de reparto, no obligaciones**: si el papel no encaja con un recurrente, crea un personaje nuevo con el mismo estándar V8 y declara su look y voz en el `cast` (ver *Política de Elenco* en `motor-roblox-studio.md`).
@@ -56,10 +57,10 @@ Los 7 pilares obligatorios de ingeniería narrativa de **Sección 2** (extraído
 
 ---
 
-### Sección 3 — Mundos con Regla Imposible + Excepción Secreta Estilo `@SoyGelo` (Calidad V8 `Kiro Blox`)
+### Sección 3 / Estilo 3 — Mundos con Regla Imposible + Fábula / Excepción Secreta Estilo `@SoyGelo` (Calidad V8 `Kiro Blox`)
 
 > [!CAUTION]
-> Igual que en la Sección 2, de `@SoyGelo` se adopta **exclusivamente la estructura narrativa y el formato de título**. Queda prohibido copiar sus historias, personajes, escenarios o estética: cada premisa debe ser **original** y producirse **100 % con el estándar visual y sonoro V8** de `Kiro Blox` (Kiro inmutable, elenco `Blocky R6` con `Asset ID`s reales, caras 2D de estudio, triple compuerta anti-colisión/anti-oclusión/mirada a cámara, `shorts_scroll_hook` en `0.00 s`, `gemini-3.8-flash-tts` y `-14.5 LUFS`). Short de referencia: `sh10_nadie_puede_saltar` ("AQUÍ NADIE PUEDE SALTAR!!!").
+> Igual que en la Sección 2, de `@SoyGelo` se adopta **exclusivamente la estructura narrativa y el formato de título**. Queda prohibido copiar sus historias, personajes, escenarios o estética: cada premisa debe ser **original** y producirse **100 % con el estándar visual y sonoro V8** de `Kiro Blox` (Kiro inmutable, elenco secundario rotativo `Blocky R6` con `Asset ID`s reales, caras 2D de estudio, triple compuerta anti-colisión/anti-oclusión/mirada a cámara, `shorts_scroll_hook` en `0.00 s`, `gemini-3.8-flash-tts` y `-14.5 ± 0.5 LUFS`). Para fábulas de 6 actos `"En este pueblo / En este mundo"` con sub-variantes **`3A/3B/3C/3D`**, **Filtro Anti-Flop** y **rotación 100 % del elenco secundario**, seguir la regla dedicada [`.agents/rules/shorts-estilo3-fabula.md`](shorts-estilo3-fabula.md). Short de referencia previo: `sh10_nadie_puede_saltar` ("AQUÍ NADIE PUEDE SALTAR!!!").
 
 **Diferencia con la Sección 2:** en la Sección 2 Kiro gana con un **vacío legal** (lee la regla mejor que nadie); en la Sección 3 Kiro es **la única excepción secreta** a una ley de todo el mundo (pueblo, servidor, escuela) y el conflicto es **esconderla vs. usarla para salvar a todos**.
 
@@ -126,6 +127,7 @@ Los 6 pilares obligatorios de la **Sección 3**:
 
 ## 5. Flujo Obligatorio en 5 Fases por Short (`shorts/shXX_<slug>/`)
 
+0. **Fase 0 — Desarrollo de historia (`.agents/rules/guion-historias.md`):** elegir premisa de `guiones_desarrollo/banco_premisas.md`, escribir `story_dev.md` (gancho de 3 s sin lore, beat sheet de Short, siembra → pago, doble remate, rúbrica ≥ 4.0) y pasar `python3 demo_1min_v2/tools/story_lint.py shorts/shXX_<slug>/script_shXX.json --format short --target-seconds 55` (o `--format short_estilo3 --target-seconds 115` en Estilo 3) con `PASS` antes de sintetizar voces.
 1. **Fase 1 — Guion declarativo (`script_shXX.json`):** historia, etiquetas TTS (`<laugh>`, `<sigh>`, `<short pause>`), palabras `highlights` en rojo, `direct_dialogue`, catálogo de `Asset ID`s usados (`catalogo-assets-roblox.md`), expresión 2D por corte y lista de props.
 2. **Fase 2 — Audio real, sonido gancho `0:00` obligatorio, auto-abastecimiento Anti-Slop y alineación:** voces `gemini-3.8-flash-tts` (`es-419` mexicano, 48 kHz PCM) → `voice_master.wav` → `faster-whisper` (`alignment.json`) → auditar el guion contra `audio_library/manifest.json` (auto-abasteciendo cualquier ambiente o SFX faltante en `CC0-1.0` o vía **Vertex AI Lyria** `audio_library/lyria_generator.py` / *Text-to-SFX* real, cero clichés quemados y cero síntesis NumPy) → **abrir obligatoriamente en `t = 0.00 s` con `shorts_scroll_hook`** (declarado en `script_shXX.json` y aplicado con `include_shorts_hook=True` / auto-validación `shorts/` en `audio_library/studio_mixer.py`, verificado en `sfx_cue_sheet.json`) → mezcla final a **`-14.5 LUFS`**, **`True Peak <= -1.5 dBFS`**, cero atribución obligatoria.
 3. **Fase 3 — Capturas QA `1080×1920` (`qa/`) y validación comparativa rigurosa:** exportar 14–18 fotogramas clave (gancho `0:00`, todas las expresiones de Kiro, mujeres y secundarios, props esculpidos/animados legibles, subtítulos blanco/rojo y cierre `SUSCRÍBETE`), verificar `0 colisiones` y **compararlas visualmente** contra `demo_1min_v2/qa_v8/` y capturas reales de `@Baamcito`. Corregir cualquier rostro, cabello, prenda, prop o *clipping* antes de lanzar el render completo.

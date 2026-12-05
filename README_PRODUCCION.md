@@ -8,13 +8,15 @@ Documentación operativa del motor 3D GPU local (**Python + ModernGL OpenGL 3.3 
 
 ```text
 Videos Roblox Baam/
-├── AGENTS.md                           # Índice raíz siempre activo de las 4 reglas indispensables y política Git/local
+├── AGENTS.md                           # Índice raíz siempre activo de las 6 reglas indispensables y política Git/local
 ├── .agents/
 │   └── rules/                          # ★ TODAS LAS REGLAS MARCADAS COMO `trigger: always_on` (INDISPENSABLES)
 │       ├── audio-gemini-tts.md         # Voces gemini-3.8-flash-tts 48 kHz, shorts_scroll_hook 0:00, Lyria/CC0 y EBU R128
-│       ├── catalogo-assets-roblox.md   # Catálogo real Roblox, R6 100%, 11 peinados femeninos UGC 2-piezas y caras 2D de estudio
+│       ├── catalogo-assets-roblox.md   # Catálogo real Roblox, R6 100%, 11 peinados UGC 2-piezas y caras 2D de estudio
+│       ├── guion-historias.md          # Fase 0 de historia: loglines, beat sheet, siembra/pago, story_lint.py y rúbrica 4.0/5
 │       ├── motor-roblox-studio.md      # Motor visual V8, identidad Kiro, anti-colisión/anti-oclusión y flujo en 5 fases
-│       └── shorts-kiro-baam.md         # Shorts 9:16 en 3 secciones (@Baamcito + @CusterkBloxy + @SoyGelo narrativa V8), gancho 0:00 y entrega local
+│       ├── shorts-estilo3-fabula.md    # ★ Estilo 3 (105–155 s): 4 sub-variantes (3A/3B/3C/3D), Filtro Anti-Flop, elenco rotativo, 100 % Motor V8
+│       └── shorts-kiro-baam.md         # Shorts 9:16 en 3 secciones (@Baamcito + @CusterkBloxy + @SoyGelo/Estilo 3), gancho 0:00, continuidad props y entrega local
 ├── README_PRODUCCION.md                # Esta guía operativa y benchmarks reales
 ├── assets_roblox_catalog/              # ★ CATÁLOGO REAL ROBLOX (manifiesto, builder UGC 2-piezas y decals faciales 512x512)
 │   ├── manifest.json                   # Asset IDs reales verificados en rolimons.com y roblox.com/catalog
@@ -25,8 +27,8 @@ Videos Roblox Baam/
 │   ├── lyria_generator.py              # Generador original Vertex AI Lyria (`lyria-002` + `lyria-3-pro-preview`, cs-project-mooqtiqs)
 │   ├── studio_mixer.py                 # Mezclador V10 (camas atmosféricas, shorts_scroll_hook automático 0:00, EQ vocal, EBU R128)
 │   ├── build_shorts_scroll_hook.py     # Constructor CC0-1.0 del sonido gancho firma `shorts_scroll_hook.wav` (0.34 s)
-│   ├── curate_download_library.py      # Curador reanudable, control de calidez espectral y auditor ffprobe/espectro (69 activos)
-│   ├── manifest.json                   # Registro auditado de 69 activos (16 BGM atmosféricos + 53 SFX CC0, 0 atribución requerida)
+│   ├── curate_download_library.py      # Curador reanudable, control de calidez espectral y auditor ffprobe/espectro
+│   ├── manifest.json                   # Registro auditado de activos (16 BGM atmosféricos + 66+ SFX CC0 incl. Ep05/Shorts, 0 atribución)
 │   ├── CREDITOS_DESCRIPCION_YOUTUBE.txt# Estado de licencias (100 % Original-Lyria-VertexAI + CC0-1.0, libre de Content ID)
 │   ├── bgm/                            # 16 camas atmosféricas cálidas (6 originales Vertex AI Lyria + 10 CC0-1.0 menos mainstream)
 │   │   ├── ambient_tension/            # lyria_dark_tension_pulse, cc0_dark_mystery_pulse, cc0_minimal_synth_doubts
@@ -58,6 +60,8 @@ Videos Roblox Baam/
 │   │   ├── contracts_v6.py             # Contratos compartidos (MaterialMode, PostFXParams, ShotSpec, SFXEvent)
 │   │   ├── meshes_obj/                 # 16 archivos .obj esculpidos cacheados
 │   │   └── sfx_bank/                   # 14 efectos de sonido foley 48 kHz estéreo
+│   ├── tools/
+│   │   └── story_lint.py               # Linter narrativo Fase 0 (`short`, `short_estilo3`, `long`)
 │   ├── qa_v8/                          # Capturas QA aprobadas de línea base V8 (NO modificar)
 │   ├── qa_v8_fast/                     # Capturas QA + auditorías visuales 2048 vs 4096 y Antes vs Después
 │   ├── demo_kiro_v8_roblox_ui_baam.mp4 # Entregable V8 línea base aprobada (intacto)
@@ -70,9 +74,15 @@ Videos Roblox Baam/
 │   ├── shXX_<slug>/                    # Producción técnica del Short (script, audio, qa, render_shXX.py, MP4)
 │   └── Short_XX_<Nombre>/              # Carpeta limpia de publicación (MP4 hardlink, portadas 9:16/16:9, título y descripción)
 ├── canal_youtube/                      # Branding local del canal (perfil, portada/banner y descripción — solo local vía .gitignore)
+├── guiones_desarrollo/                 # ★ DESARROLLO NARRATIVO FASE 0 (versionado en Git)
+│   ├── banco_premisas.md               # Premisas de Shorts (Estilos 1, 2, E1–E10 Estilo 3 y Tier-S S1–S8)
+│   ├── estilo3_estudio_referencias.md  # Estudio de 7 Shorts virales (transcripciones + mecánica narrativa)
+│   ├── mapa_viralidad_guiones.md       # Mapa empírico de viralidad (65+ Shorts comparados + 19 guiones verbatim)
+│   └── ep2_propuestas_beat_sheet.md    # Propuestas de beat sheet para Episodio 2
 ├── historia_15min/                     # Entregable Episodio 1 (15 min) cerrado — NO modificar
 ├── piloto_1min/                        # Entregables piloto históricos cerrados — NO modificar
-└── referencias/                        # Referencias visuales de dirección de arte
+└── referencias/                        # Referencias visuales de dirección de arte (solo local vía .gitignore)
+    └── estilo3_shorts/                 # 32 capturas de historia organizadas por Short + README índice
 ```
 
 ---
@@ -180,6 +190,7 @@ Medidos sobre la secuencia completa V8 (`80.62 s`, `2,419` cuadros generados a `
 
 ## 4. Cómo Iniciar un Episodio Nuevo (`episodios/epXX_<slug>/`)
 
+0. **Fase 0 — Historia (`.agents/rules/guion-historias.md`):** escribe `story_dev.md` (logline, beat sheet, siembra → pago, arco de Kiro, rúbrica ≥ 4.0) partiendo de `guiones_desarrollo/` y valida el guion con `python3 demo_1min_v2/tools/story_lint.py episodios/epXX_<slug>/script_epXX.json --format long --target-seconds 900` (debe dar `PASS`).
 1. Crea la carpeta `episodios/epXX_<slug>/` con `script_epXX.json`, `build_audio_epXX.py` (siguiendo `.agents/rules/audio-gemini-tts.md`: audita primero el guion contra `audio_library/manifest.json` para auto-abastecer faltantes vía `CC0-1.0` o **Vertex AI Lyria** / *Text-to-SFX* real y mezcla con `audio_library/studio_mixer.py`) y `render_epXX.py` (importando `DemoV6Engine`, `AsyncFFmpegPBOPipe`, `draw_r6_character_v6`, `roblox_ui_v8` y `cinematography_subs_v6` desde `demo_1min_v2/`).
 2. Genera y audita `audio/voice_master.wav`, `audio/alignment.json` y `audio/mix_final.wav` (`-14.5 LUFS`, `True Peak <= -1.5 dBFS`, 100 % camas atmosféricas + SFX reales sin clichés ni atribución obligatoria).
 3. Ejecuta `python -u episodios/epXX_<slug>/render_epXX.py qa` y valida visualmente todas las capturas en `episodios/epXX_<slug>/qa/`.
