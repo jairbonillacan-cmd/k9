@@ -59,6 +59,7 @@ from living_world_v86 import (
     draw_living_sky_clouds_v86,
     register_living_world_textures_v86,
 )
+from sets_showcase_v6 import register_v6_world_textures
 from ugc_meshes_clothing_v6 import _ensure_registered, mat_trs
 
 # ---------------------------------------------------------------------------
@@ -198,16 +199,136 @@ def _make_v9_textures() -> Dict[str, Tuple[np.ndarray, bool]]:
     drt_rgba = np.concatenate([np.clip(drt, 0, 255).astype(np.uint8), np.full((512, 512, 1), 255, dtype=np.uint8)], axis=2)
     out["fw_mud_dirt"] = (drt_rgba, True)
 
+    # 13. Neutral light horizontal clapboard siding (modulates cleanly with color= on suburban houses!)
+    sid = Image.new("RGBA", (512, 512), (242, 242, 240, 255))
+    dsid = ImageDraw.Draw(sid)
+    for row in range(16):
+        y0 = row * 32
+        v = int(rng.integers(-6, 7))
+        dsid.rectangle([0, y0, 512, y0 + 27], fill=(244 + v, 244 + v, 242 + v, 255))
+        # Subtle highlight bevel at top of plank + cast lap shadow along bottom edge
+        dsid.line([(0, y0 + 1), (512, y0 + 1)], fill=(255, 255, 255, 255), width=2)
+        dsid.rectangle([0, y0 + 28, 512, y0 + 31], fill=(196 + v, 198 + v, 202 + v, 255))
+        # Faint vertical plank joint
+        jx = int(((row * 167) + 73) % 512)
+        dsid.line([(jx, y0), (jx, y0 + 28)], fill=(214, 214, 216, 255), width=2)
+    out["fw_clapboard_siding"] = (np.array(sid, dtype=np.uint8), True)
+
+    # 14. Neutral light staggered architectural roof shingles (modulates with roof_col!)
+    shg = Image.new("RGBA", (512, 512), (232, 232, 234, 255))
+    dshg = ImageDraw.Draw(shg)
+    for row in range(12):
+        y0 = row * 43
+        off = 32 if (row % 2 == 1) else 0
+        for col in range(-1, 9):
+            x0 = col * 64 + off
+            v = int(rng.integers(-14, 15))
+            c = max(185, min(252, 232 + v))
+            dshg.rectangle([x0 + 2, y0 + 2, x0 + 62, y0 + 38], fill=(c, c, c, 255))
+            dshg.line([(x0 + 2, y0 + 4), (x0 + 62, y0 + 4)], fill=(min(255, c + 16), min(255, c + 16), min(255, c + 16), 255), width=2)
+        dshg.rectangle([0, y0 + 39, 512, y0 + 42], fill=(158, 160, 168, 255))
+    out["fw_roof_shingles"] = (np.array(shg, dtype=np.uint8), True)
+
+    # 15. Clean Roblox Showcase ashlar stone masonry (Town Hall, pillars, boulders)
+    st = Image.new("RGBA", (512, 512), (206, 204, 198, 255))
+    dst = ImageDraw.Draw(st)
+    for row in range(8):
+        y0 = row * 64
+        off = 64 if (row % 2 == 1) else 0
+        for col in range(-1, 5):
+            x0 = col * 128 + off
+            v = int(rng.integers(-10, 11))
+            c = max(210, min(250, 236 + v))
+            dst.rectangle([x0 + 3, y0 + 3, x0 + 125, y0 + 60], fill=(c, c - 1, c - 3, 255))
+            dst.line([(x0 + 4, y0 + 5), (x0 + 124, y0 + 5)], fill=(252, 252, 250, 255), width=2)
+    out["fw_stone_ashlar"] = (np.array(st, dtype=np.uint8), True)
+
+    # 16. Layered Roblox Showcase leaf/foliage cluster texture (modulates cleanly with green tint!)
+    fol = Image.new("RGBA", (512, 512), (214, 224, 212, 255))
+    dfol = ImageDraw.Draw(fol)
+    for _ in range(260):
+        fx = int(rng.integers(0, 512))
+        fy = int(rng.integers(0, 512))
+        fr = int(rng.integers(14, 38))
+        v = int(rng.integers(-32, 28))
+        c = max(168, min(254, 224 + v))
+        for ox_w in (-512, 0, 512):
+            for oy_w in (-512, 0, 512):
+                if -fr <= fx + ox_w <= 512 + fr and -fr <= fy + oy_w <= 512 + fr:
+                    dfol.ellipse([fx + ox_w - fr, fy + oy_w - fr, fx + ox_w + fr, fy + oy_w + fr], fill=(c - 8, c, c - 10, 255))
+    out["fw_foliage_stud"] = (np.array(fol, dtype=np.uint8), True)
+
+    # 17. Vertical organic bark grain (tree trunks, rustic forest timber)
+    brk = Image.new("RGBA", (512, 512), (226, 218, 208, 255))
+    dbrk = ImageDraw.Draw(brk)
+    for x in range(0, 512, 16):
+        v = int(rng.integers(-18, 16))
+        c = max(170, min(248, 222 + v))
+        dbrk.rectangle([x, 0, x + 13, 512], fill=(c, c - 4, c - 8, 255))
+        dbrk.line([(x + 14, 0), (x + 14, 512)], fill=(154, 146, 138, 255), width=2)
+    out["fw_bark_grain"] = (np.array(brk, dtype=np.uint8), True)
+
     return out
 
 
 def register_fable_world_textures_v9(eng, load_female_hairs: bool = True) -> None:
-    """Register all V8.6 + V9 Fable World procedural textures."""
+    """Register all V6 Showcase + V8.6 + V9 Fable World procedural textures."""
     _ensure_registered(eng)
     register_living_world_textures_v86(eng, load_female_hairs=load_female_hairs)
-    if not eng.tex.get("fw_wallpaper_warm"):
+    if not eng.tex.get("v6_godray"):
+        register_v6_world_textures(eng)
+    if not eng.tex.get("fw_clapboard_siding"):
         for key, (arr, rep) in _make_v9_textures().items():
             eng.tex[key] = _upload_rgba(eng, arr, repeat=rep, mipmap=True)
+
+
+def _draw_v9_godray(
+    eng,
+    pos: Tuple[float, float, float],
+    rot: Tuple[float, float, float],
+    size: Tuple[float, float],
+    color: Tuple[float, float, float, float] = (1.0, 0.90, 0.62, 0.16),
+    emissive: float = 0.42,
+) -> None:
+    """Feathered volumetric light shaft using V6 `v6_godray` alpha texture."""
+    gt = eng.tex.get("v6_godray")
+    if gt is None or "quad" not in eng.meshes:
+        return
+    eng.queue(
+        "quad",
+        mat_trs(pos, rot, (float(size[0]), float(size[1]), 1.0)),
+        color=color,
+        tex=gt,
+        emissive=emissive,
+        unlit=True,
+        cast_shadow=False,
+        alpha=True,
+        double_sided=True,
+        mat_mode=MaterialMode.NEON,
+    )
+
+
+def _draw_fable_tree_v9(eng, x: float, z: float, style: str = "oak", scale: float = 1.0, y0: float = 0.0) -> None:
+    """V9.2 Roblox Showcase tree with bark-grain trunk + lush leaf-cluster textured canopy."""
+    s = float(scale)
+    t_bark = eng.tex.get("fw_bark_grain")
+    t_fol = eng.tex.get("fw_foliage_stud")
+    if style == "pine":
+        eng.queue("cyl", mat_trs((x, y0 + 1.5 * s, z), scale=(0.46 * s, 3.0 * s, 0.46 * s)),
+                  color=(0.44, 0.30, 0.20, 1.0), tex=t_bark, uv_scale=(1.5, 2.0), spec_str=0.14, mat_mode=MaterialMode.SMOOTH_PLASTIC)
+        for idx, (ty, tw, shade) in enumerate(((3.0, 2.85, 0.92), (4.55, 2.25, 1.00), (5.95, 1.55, 1.08), (7.10, 0.85, 1.15))):
+            eng.queue("box", mat_trs((x, y0 + ty * s, z), (0.0, 24.0 * idx + 12.0, 0.0), scale=(tw * s, 1.50 * s, tw * s)),
+                      color=(0.17 * shade, 0.49 * shade, 0.25 * shade, 1.0), tex=t_fol, uv_scale=(1.6, 1.2),
+                      spec_str=0.16, mat_mode=MaterialMode.SMOOTH_PLASTIC)
+    else:
+        eng.queue("cyl", mat_trs((x, y0 + 1.9 * s, z), scale=(0.52 * s, 3.8 * s, 0.52 * s)),
+                  color=(0.48, 0.32, 0.20, 1.0), tex=t_bark, uv_scale=(1.5, 2.2), spec_str=0.14, mat_mode=MaterialMode.SMOOTH_PLASTIC)
+        eng.queue("box", mat_trs((x, y0 + 4.45 * s, z), scale=(3.55 * s, 2.45 * s, 3.55 * s)),
+                  color=(0.26, 0.64, 0.28, 1.0), tex=t_fol, uv_scale=(2.0, 1.6), spec_str=0.16, mat_mode=MaterialMode.SMOOTH_PLASTIC)
+        eng.queue("box", mat_trs((x + 0.58 * s, y0 + 5.75 * s, z - 0.38 * s), (0.0, 18.0, 0.0), scale=(2.35 * s, 1.85 * s, 2.35 * s)),
+                  color=(0.33, 0.72, 0.33, 1.0), tex=t_fol, uv_scale=(1.6, 1.4), spec_str=0.16, mat_mode=MaterialMode.SMOOTH_PLASTIC)
+        eng.queue("box", mat_trs((x - 0.85 * s, y0 + 5.20 * s, z + 0.55 * s), (0.0, -22.0, 0.0), scale=(1.75 * s, 1.45 * s, 1.75 * s)),
+                  color=(0.24, 0.58, 0.26, 1.0), tex=t_fol, uv_scale=(1.3, 1.2), spec_str=0.16, mat_mode=MaterialMode.SMOOTH_PLASTIC)
 
 
 # ---------------------------------------------------------------------------
@@ -224,34 +345,49 @@ def _draw_suburban_house_v9(
     shutters_closed: bool = False,
     warm_windows: bool = False,
     with_porch: bool = True,
+    dynamic_shutters: bool = False,
 ) -> None:
-    """Charming 2-story Roblox suburban house with porch steps, railing, shutters & pitched roof."""
+    """Charming 2-story Roblox Showcase suburban house with clapboard siding, roof shingles, porch & shutters."""
     m = mat_trs((x, 0.0, z), (0.0, yaw, 0.0))
     W, H, D = 9.2, 9.6, 7.6
-    # Main body
-    eng.queue("box", m @ mat_trs((0.0, H * 0.5, 0.0), scale=(W, H, D)), color=wall_col, spec_str=0.14, mat_mode=MaterialMode.SMOOTH_PLASTIC)
-    # Corner white trim boards
+    t_sid = eng.tex.get("fw_clapboard_siding")
+    t_shg = eng.tex.get("fw_roof_shingles")
+    t_wd = eng.tex.get("v6_wood_planks_v6") or eng.tex.get("lw_wood_floor")
+    # Main clapboard body + stone foundation plinth
+    eng.queue("box", m @ mat_trs((0.0, 0.42, 0.0), scale=(W + 0.20, 0.84, D + 0.20)),
+              color=(0.76, 0.75, 0.72, 1.0), tex=eng.tex.get("fw_stone_ashlar"), uv_scale=(3.2, 0.5), spec_str=0.18, mat_mode=MaterialMode.SMOOTH_PLASTIC)
+    eng.queue("box", m @ mat_trs((0.0, H * 0.5, 0.0), scale=(W, H, D)),
+              color=wall_col, tex=t_sid, uv_scale=(2.4, 2.4), spec_str=0.18, mat_mode=MaterialMode.SMOOTH_PLASTIC)
+    # Corner white trim boards + horizontal cornice band
     for sx in (-W * 0.49, W * 0.49):
-        eng.queue("box", m @ mat_trs((sx, H * 0.5, D * 0.5 + 0.02), scale=(0.35, H, 0.16)), color=trim_col, mat_mode=MaterialMode.SMOOTH_PLASTIC)
-    # Pitched 3-tier stepped roof
+        eng.queue("box", m @ mat_trs((sx, H * 0.5, D * 0.5 + 0.02), scale=(0.38, H, 0.18)), color=trim_col, mat_mode=MaterialMode.SMOOTH_PLASTIC)
+    eng.queue("box", m @ mat_trs((0.0, H - 0.14, 0.0), scale=(W + 0.42, 0.28, D + 0.42)), color=trim_col, mat_mode=MaterialMode.SMOOTH_PLASTIC)
+    # Pitched 3-tier shingled roof
     for k, (rw, rh, ry) in enumerate(((W + 1.0, 0.85, H + 0.42), (W * 0.80, 1.10, H + 1.38), (W * 0.52, 1.00, H + 2.38))):
-        eng.queue("box", m @ mat_trs((0.0, ry, 0.0), scale=(rw, rh, D + 0.9 - k * 1.4)), color=roof_col, spec_str=0.16, mat_mode=MaterialMode.SMOOTH_PLASTIC)
-    # Chimney
-    eng.queue("box", m @ mat_trs((W * 0.28, H + 2.5, -1.0), scale=(1.1, 2.8, 1.1)), color=(0.68, 0.34, 0.28, 1.0), mat_mode=MaterialMode.SMOOTH_PLASTIC)
+        eng.queue("box", m @ mat_trs((0.0, ry, 0.0), scale=(rw, rh, D + 0.9 - k * 1.4)),
+                  color=roof_col, tex=t_shg, uv_scale=(2.8 - k * 0.5, 1.8), spec_str=0.22, mat_mode=MaterialMode.SMOOTH_PLASTIC)
+    # Brick chimney with stone cap
+    eng.queue("box", m @ mat_trs((W * 0.28, H + 2.5, -1.0), scale=(1.1, 2.8, 1.1)),
+              color=(0.94, 0.84, 0.78, 1.0), tex=eng.tex.get("lw_brick"), uv_scale=(0.8, 1.4), mat_mode=MaterialMode.SMOOTH_PLASTIC)
+    eng.queue("box", m @ mat_trs((W * 0.28, H + 3.96, -1.0), scale=(1.28, 0.22, 1.28)), color=trim_col, mat_mode=MaterialMode.SMOOTH_PLASTIC)
 
     fz = D * 0.5 + 0.08
-    # Front wooden door + porch
-    eng.queue("box", m @ mat_trs((0.0, 2.15, fz), scale=(1.95, 3.5, 0.18)), color=(0.44, 0.24, 0.14, 1.0), mat_mode=MaterialMode.SMOOTH_PLASTIC)
-    eng.queue("sphere", m @ mat_trs((0.68, 2.0, fz + 0.12), scale=(0.18, 0.18, 0.18)), color=(0.94, 0.78, 0.28, 1.0), mat_mode=MaterialMode.METAL)
+    # Front wooden door + frame + brass knob
+    eng.queue("box", m @ mat_trs((0.0, 2.15, fz - 0.01), scale=(2.25, 3.75, 0.16)), color=trim_col, mat_mode=MaterialMode.SMOOTH_PLASTIC)
+    eng.queue("box", m @ mat_trs((0.0, 2.15, fz + 0.04), scale=(1.95, 3.5, 0.16)),
+              color=(0.56, 0.34, 0.20, 1.0), tex=t_wd, uv_scale=(1.0, 1.8), spec_str=0.28, mat_mode=MaterialMode.SMOOTH_PLASTIC)
+    eng.queue("sphere", m @ mat_trs((0.68, 2.0, fz + 0.16), scale=(0.20, 0.20, 0.20)), color=(0.96, 0.80, 0.28, 1.0), spec_str=0.92, mat_mode=MaterialMode.METAL)
 
     if with_porch:
-        # Raised porch deck, 2 steps, 4 railing posts & porch overhang roof
-        eng.queue("box", m @ mat_trs((0.0, 0.32, fz + 1.35), scale=(W * 0.82, 0.64, 2.6)), color=(0.66, 0.48, 0.32, 1.0), mat_mode=MaterialMode.SMOOTH_PLASTIC)
-        eng.queue("box", m @ mat_trs((0.0, 0.16, fz + 2.95), scale=(2.8, 0.32, 0.85)), color=(0.72, 0.54, 0.38, 1.0), mat_mode=MaterialMode.SMOOTH_PLASTIC)
-        eng.queue("box", m @ mat_trs((0.0, 4.35, fz + 1.35), (10.0, 0.0, 0.0), scale=(W * 0.88, 0.22, 3.0)), color=roof_col, mat_mode=MaterialMode.SMOOTH_PLASTIC)
+        # Raised wooden porch deck, 2 steps, 4 railing posts & shingled porch overhang roof
+        eng.queue("box", m @ mat_trs((0.0, 0.32, fz + 1.35), scale=(W * 0.82, 0.64, 2.6)),
+                  color=(0.84, 0.68, 0.52, 1.0), tex=t_wd, uv_scale=(2.4, 1.2), spec_str=0.22, mat_mode=MaterialMode.SMOOTH_PLASTIC)
+        eng.queue("box", m @ mat_trs((0.0, 0.16, fz + 2.95), scale=(2.8, 0.32, 0.85)),
+                  color=(0.88, 0.72, 0.56, 1.0), tex=t_wd, uv_scale=(1.4, 0.6), mat_mode=MaterialMode.SMOOTH_PLASTIC)
+        eng.queue("box", m @ mat_trs((0.0, 4.35, fz + 1.35), (10.0, 0.0, 0.0), scale=(W * 0.88, 0.22, 3.0)),
+                  color=roof_col, tex=t_shg, uv_scale=(2.6, 1.2), spec_str=0.20, mat_mode=MaterialMode.SMOOTH_PLASTIC)
         for px in (-W * 0.36, -1.65, 1.65, W * 0.36):
             eng.queue("box", m @ mat_trs((px, 2.45, fz + 2.45), scale=(0.24, 3.8, 0.24)), color=trim_col, mat_mode=MaterialMode.SMOOTH_PLASTIC)
-        # Side porch rails
         for rx in (-W * 0.27, W * 0.27):
             eng.queue("box", m @ mat_trs((rx, 1.35, fz + 2.45), scale=(1.9, 0.14, 0.14)), color=trim_col, mat_mode=MaterialMode.SMOOTH_PLASTIC)
 
@@ -260,6 +396,8 @@ def _draw_suburban_house_v9(
     for fl, wy in ((0, 2.45), (1, 6.85)):
         xs = (-2.85, 2.85) if fl == 0 else (-2.85, 0.0, 2.85)
         for wx in xs:
+            # Crisp sill + trim frame
+            eng.queue("box", m @ mat_trs((wx, wy - 1.08, fz + 0.10), scale=(2.18, 0.18, 0.26)), color=trim_col, mat_mode=MaterialMode.SMOOTH_PLASTIC)
             if warm_windows and not shutters_closed:
                 eng.queue("box", m @ mat_trs((wx, wy, fz), scale=(1.85, 2.05, 0.14)),
                           color=(1.00, 0.86, 0.52, 1.0), emissive=0.75, unlit=True, mat_mode=MaterialMode.NEON)
@@ -267,14 +405,50 @@ def _draw_suburban_house_v9(
                 eng.queue("box", m @ mat_trs((wx, wy, fz + 0.05), scale=(0.12, 2.15, 0.12)), color=trim_col, mat_mode=MaterialMode.SMOOTH_PLASTIC)
             else:
                 eng.queue("box", m @ mat_trs((wx, wy, fz), scale=(1.85, 2.05, 0.14)),
-                          color=(1.0, 1.0, 1.0, 1.0), tex=win_t, spec_str=0.55, mat_mode=MaterialMode.SMOOTH_PLASTIC)
-            if shutters_closed:
-                eng.queue("box", m @ mat_trs((wx, wy, fz + 0.14), scale=(1.96, 2.14, 0.14)),
-                          color=(0.38, 0.24, 0.14, 1.0), mat_mode=MaterialMode.SMOOTH_PLASTIC)
-            else:
-                for sx in (-1.12, 1.12):
-                    eng.queue("box", m @ mat_trs((wx + sx, wy, fz + 0.08), scale=(0.38, 2.05, 0.10)),
-                              color=roof_col, mat_mode=MaterialMode.SMOOTH_PLASTIC)
+                          color=(1.0, 1.0, 1.0, 1.0), tex=win_t, spec_str=0.58, mat_mode=MaterialMode.SMOOTH_PLASTIC)
+            if not dynamic_shutters:
+                if shutters_closed:
+                    eng.queue("box", m @ mat_trs((wx, wy, fz + 0.14), scale=(1.96, 2.14, 0.14)),
+                              color=(0.48, 0.30, 0.18, 1.0), tex=t_wd, uv_scale=(1.0, 1.2), mat_mode=MaterialMode.SMOOTH_PLASTIC)
+                else:
+                    for sx in (-1.12, 1.12):
+                        eng.queue("box", m @ mat_trs((wx + sx, wy, fz + 0.08), scale=(0.38, 2.05, 0.10)),
+                                  color=roof_col, mat_mode=MaterialMode.SMOOTH_PLASTIC)
+
+
+SUBURBAN_HOUSES_V9 = [
+    (-13.2,  14.0,  90.0, (0.72, 0.86, 0.98, 1.0), (0.28, 0.42, 0.62, 1.0)),
+    (-13.2,   0.0,  90.0, (0.98, 0.86, 0.64, 1.0), (0.72, 0.34, 0.24, 1.0)),
+    (-13.2, -14.5,  90.0, (0.74, 0.90, 0.78, 1.0), (0.24, 0.50, 0.42, 1.0)),
+    ( 13.2,  14.0, -90.0, (0.98, 0.78, 0.74, 1.0), (0.58, 0.28, 0.36, 1.0)),
+    ( 13.2,   0.0, -90.0, (0.96, 0.92, 0.76, 1.0), (0.34, 0.52, 0.32, 1.0)),  # Uncle's house!
+    ( 13.2, -14.5, -90.0, (0.82, 0.78, 0.96, 1.0), (0.38, 0.32, 0.58, 1.0)),
+]
+
+
+def draw_fable_suburban_shutters_dynamic(
+    eng,
+    close_u: float,
+    origin: Tuple[float, float, float] = FABLE_SUBURBAN_ORIGIN,
+) -> None:
+    """Animate wooden bi-fold shutters swinging smoothly from OPEN (0.0) to SLAMMED SHUT (1.0) on all 6 houses!"""
+    ox, oy, oz = origin
+    cu = max(0.0, min(1.0, float(close_u)))
+    # Hinge angle: 0° = folded wide open against siding, 174° = slammed closed flush over glass!
+    ang = 174.0 * cu
+    t_wd = eng.tex.get("v6_wood_planks_v6") or eng.tex.get("lw_wood_floor")
+    fz = 7.6 * 0.5 + 0.14
+    for hx, hz, hyaw, _wc, rc in SUBURBAN_HOUSES_V9:
+        m = mat_trs((ox + hx, oy, oz + hz), (0.0, hyaw, 0.0))
+        scol = (0.46, 0.28, 0.16, 1.0) if cu > 0.35 else rc
+        for fl, wy in ((0, 2.45), (1, 6.85)):
+            xs = (-2.85, 2.85) if fl == 0 else (-2.85, 0.0, 2.85)
+            for wx in xs:
+                for side in (-1.0, 1.0):
+                    # Hinge sits at window outer jamb (`wx + side * 0.96`)
+                    hm = m @ mat_trs((wx + side * 0.96, wy, fz), (0.0, -side * ang, 0.0))
+                    eng.queue("box", hm @ mat_trs((side * 0.48, 0.0, 0.0), scale=(0.94, 2.08, 0.12)),
+                              color=scol, tex=t_wd, uv_scale=(0.7, 1.2), spec_str=0.20, mat_mode=MaterialMode.SMOOTH_PLASTIC)
 
 
 def _draw_picket_fence_segment(eng, x0: float, z0: float, x1: float, z1: float, y0: float = 0.0) -> None:
@@ -348,6 +522,7 @@ def build_fable_suburban_street_static(
     night: bool = False,
     shutters_closed: bool = False,
     with_pickup: bool = True,
+    dynamic_shutters: bool = False,
 ) -> dict:
     """SET 1: Narrow vertical 9:16 residential street transformed by the backwards-walking rule."""
     register_fable_world_textures_v9(eng)
@@ -380,16 +555,11 @@ def build_fable_suburban_street_static(
                       color=(0.98, 0.82, 0.18, 1.0), mat_mode=MaterialMode.SMOOTH_PLASTIC)
 
     # 6 Close-hugging 2-story suburban houses (X = ±13.2 -> porches reach X = ±8.2 framing 9:16 richly!)
-    houses = [
-        (-13.2,  14.0,  90.0, (0.72, 0.86, 0.98, 1.0), (0.28, 0.42, 0.62, 1.0)),
-        (-13.2,   0.0,  90.0, (0.98, 0.86, 0.64, 1.0), (0.72, 0.34, 0.24, 1.0)),
-        (-13.2, -14.5,  90.0, (0.74, 0.90, 0.78, 1.0), (0.24, 0.50, 0.42, 1.0)),
-        ( 13.2,  14.0, -90.0, (0.98, 0.78, 0.74, 1.0), (0.58, 0.28, 0.36, 1.0)),
-        ( 13.2,   0.0, -90.0, (0.96, 0.92, 0.76, 1.0), (0.34, 0.52, 0.32, 1.0)),  # Uncle's house!
-        ( 13.2, -14.5, -90.0, (0.82, 0.78, 0.96, 1.0), (0.38, 0.32, 0.58, 1.0)),
-    ]
-    for hx, hz, hyaw, wc, rc in houses:
-        _draw_suburban_house_v9(eng, ox + hx, oz + hz, hyaw, wc, rc, shutters_closed=shutters_closed, warm_windows=night)
+    for hx, hz, hyaw, wc, rc in SUBURBAN_HOUSES_V9:
+        _draw_suburban_house_v9(
+            eng, ox + hx, oz + hz, hyaw, wc, rc,
+            shutters_closed=shutters_closed, warm_windows=night, dynamic_shutters=dynamic_shutters,
+        )
 
     # White picket fences, mailboxes & curbside green trash can (for mom-hides-kid gag!)
     for fz0, fz1 in ((6.2, 12.0), (-7.8, -2.0), (-21.0, -16.2)):
@@ -421,12 +591,21 @@ def build_fable_suburban_street_static(
         (-16.0, -35.0, "pine", 1.65), (16.0, -35.0, "pine", 1.65),
         (0.0, -44.0, "pine", 1.85), (-8.5, -42.0, "pine", 1.75), (8.5, -42.0, "pine", 1.75),
     ):
-        _draw_roblox_tree(eng, ox + tx, oz + tz, style=st, scale=sc)
+        _draw_fable_tree_v9(eng, ox + tx, oz + tz, style=st, scale=sc)
 
     # Horizon Northern Pine Mountain looming at the end of the avenue!
-    eng.queue("sphere", mat_trs((ox, oy - 6.0, oz - 58.0), scale=(52.0, 34.0, 24.0)), color=(0.24, 0.50, 0.28, 1.0), spec_str=0.06, mat_mode=MaterialMode.SMOOTH_PLASTIC)
-    eng.queue("sphere", mat_trs((ox - 24.0, oy - 8.0, oz - 52.0), scale=(32.0, 26.0, 20.0)), color=(0.20, 0.44, 0.24, 1.0), spec_str=0.06, mat_mode=MaterialMode.SMOOTH_PLASTIC)
-    eng.queue("sphere", mat_trs((ox + 24.0, oy - 8.0, oz - 52.0), scale=(32.0, 26.0, 20.0)), color=(0.20, 0.44, 0.24, 1.0), spec_str=0.06, mat_mode=MaterialMode.SMOOTH_PLASTIC)
+    t_fol = eng.tex.get("fw_foliage_stud")
+    eng.queue("sphere", mat_trs((ox, oy - 6.0, oz - 58.0), scale=(52.0, 34.0, 24.0)), color=(0.24, 0.50, 0.28, 1.0), tex=t_fol, uv_scale=(6.0, 4.0), spec_str=0.06, mat_mode=MaterialMode.SMOOTH_PLASTIC)
+    eng.queue("sphere", mat_trs((ox - 24.0, oy - 8.0, oz - 52.0), scale=(32.0, 26.0, 20.0)), color=(0.20, 0.44, 0.24, 1.0), tex=t_fol, uv_scale=(4.0, 3.0), spec_str=0.06, mat_mode=MaterialMode.SMOOTH_PLASTIC)
+    eng.queue("sphere", mat_trs((ox + 24.0, oy - 8.0, oz - 52.0), scale=(32.0, 26.0, 20.0)), color=(0.20, 0.44, 0.24, 1.0), tex=t_fol, uv_scale=(4.0, 3.0), spec_str=0.06, mat_mode=MaterialMode.SMOOTH_PLASTIC)
+
+    # Subtle volumetric sunlight shafts (day) or warm streetlamp cones (night)
+    if not night:
+        _draw_v9_godray(eng, (ox + 1.5, oy + 9.2, oz - 4.0), (0.0, 12.0, -24.0), (6.5, 16.0), color=(1.0, 0.94, 0.76, 0.13), emissive=0.35)
+        _draw_v9_godray(eng, (ox - 2.0, oy + 9.5, oz - 16.5), (0.0, -10.0, -22.0), (7.5, 17.0), color=(1.0, 0.94, 0.78, 0.12), emissive=0.32)
+    else:
+        for lx, lz in ((-4.3, 11.0), (4.3, -2.5)):
+            _draw_v9_godray(eng, (ox + lx, oy + 4.4, oz + lz), (0.0, 18.0, 0.0), (4.2, 7.6), color=(1.0, 0.86, 0.50, 0.15), emissive=0.44)
 
     if with_pickup:
         _draw_yellow_pickup_truck(eng, ox + 1.85, oz + 9.8, yaw=180.0)
@@ -484,11 +663,13 @@ def build_fable_school_bus_road_static(
             eng.queue("box", mat_trs((ox + side * 5.4, oy + 0.58, oz + float(pz)), scale=(0.22, 1.16, 0.22)),
                       color=(0.46, 0.48, 0.52, 1.0), mat_mode=MaterialMode.METAL)
     # Lush staggered pine & oak corridor + distant sunny houses + green hills
+    t_fol = eng.tex.get("fw_foliage_stud")
     for dz in range(-38, 34, 8):
-        _draw_roblox_tree(eng, ox - 8.6, oz + float(dz), style="pine" if (dz % 16 == 0) else "oak", scale=1.15)
-        _draw_roblox_tree(eng, ox + 8.6, oz + float(dz) + 3.5, style="oak" if (dz % 16 == 0) else "pine", scale=1.15)
-    eng.queue("sphere", mat_trs((ox - 16.0, oy - 8.0, oz - 48.0), scale=(38.0, 26.0, 22.0)), color=(0.30, 0.64, 0.30, 1.0), mat_mode=MaterialMode.SMOOTH_PLASTIC)
-    eng.queue("sphere", mat_trs((ox + 18.0, oy - 9.0, oz - 46.0), scale=(36.0, 24.0, 22.0)), color=(0.26, 0.58, 0.28, 1.0), mat_mode=MaterialMode.SMOOTH_PLASTIC)
+        _draw_fable_tree_v9(eng, ox - 8.6, oz + float(dz), style="pine" if (dz % 16 == 0) else "oak", scale=1.15)
+        _draw_fable_tree_v9(eng, ox + 8.6, oz + float(dz) + 3.5, style="oak" if (dz % 16 == 0) else "pine", scale=1.15)
+    eng.queue("sphere", mat_trs((ox - 16.0, oy - 8.0, oz - 48.0), scale=(38.0, 26.0, 22.0)), color=(0.30, 0.64, 0.30, 1.0), tex=t_fol, uv_scale=(5.0, 3.0), mat_mode=MaterialMode.SMOOTH_PLASTIC)
+    eng.queue("sphere", mat_trs((ox + 18.0, oy - 9.0, oz - 46.0), scale=(36.0, 24.0, 22.0)), color=(0.26, 0.58, 0.28, 1.0), tex=t_fol, uv_scale=(5.0, 3.0), mat_mode=MaterialMode.SMOOTH_PLASTIC)
+    _draw_v9_godray(eng, (ox + 2.5, oy + 9.2, oz - 6.0), (0.0, 14.0, -24.0), (7.5, 16.5), color=(1.0, 0.94, 0.76, 0.14), emissive=0.35)
 
     return {
         "sun_dir": (0.42, 0.80, 0.42),
@@ -531,32 +712,59 @@ def draw_fable_reverse_school_bus(eng, x: float, z: float, t: float, yaw: float 
                   color=(1.0, 0.98, 0.92, 1.0), emissive=1.15, unlit=True, mat_mode=MaterialMode.NEON)
         eng.queue("box", m @ mat_trs((lx, 2.00, 4.82), scale=(0.44, 0.30, 0.10)),
                   color=(0.98, 0.18, 0.18, 1.0), emissive=0.85, unlit=True, mat_mode=MaterialMode.NEON)
-    # 4 Spinning wheels
+    # 4 Spinning wheels with metallic hub spokes
+    wheel_spin = -t * 280.0
     for wx in (-1.92, 1.92):
         for wz in (-3.6, 3.0):
-            eng.queue("cyl", m @ mat_trs((wx, 0.66, wz), (0.0, 0.0, 90.0), scale=(1.32, 0.42, 1.32)), color=blk, mat_mode=MaterialMode.SMOOTH_PLASTIC)
-            eng.queue("cyl", m @ mat_trs((wx + (0.06 if wx > 0 else -0.06), 0.66, wz), (0.0, 0.0, 90.0), scale=(0.66, 0.40, 0.66)), color=(0.82, 0.84, 0.88, 1.0), mat_mode=MaterialMode.METAL)
+            wm = m @ mat_trs((wx, 0.66, wz), (wheel_spin, 0.0, 0.0))
+            eng.queue("cyl", wm @ mat_trs((0.0, 0.0, 0.0), (0.0, 0.0, 90.0), scale=(1.32, 0.42, 1.32)), color=blk, spec_str=0.22, mat_mode=MaterialMode.SMOOTH_PLASTIC)
+            eng.queue("cyl", wm @ mat_trs(((0.06 if wx > 0 else -0.06), 0.0, 0.0), (0.0, 0.0, 90.0), scale=(0.66, 0.40, 0.66)), color=(0.86, 0.88, 0.92, 1.0), spec_str=0.88, mat_mode=MaterialMode.METAL)
+            eng.queue("box", wm @ mat_trs(((0.24 if wx > 0 else -0.24), 0.0, 0.0), scale=(0.08, 0.52, 0.10)), color=(0.32, 0.34, 0.38, 1.0), mat_mode=MaterialMode.METAL)
 
-    # 3 Animated Roblox kids kneeling on the rear bench peeking & waving out the rear window (+Z)!
+    # 3 Animated Blocky R6 kids with HD clothing, real UGC sculpted hairs & waving R6 arms!
     from roblox_face_engine import FaceRigState
     kids = [
-        (-1.02, (0.28, 0.66, 0.94, 1.0), (0.28, 0.18, 0.12, 1.0), 0.0, "sh22_kiro_confiado"),
-        ( 0.00, (0.94, 0.42, 0.56, 1.0), (0.76, 0.54, 0.24, 1.0), 1.4, "sh22_vale_alegre"),
-        ( 1.02, (0.34, 0.78, 0.48, 1.0), (0.16, 0.14, 0.16, 1.0), 2.8, "sh22_kiro_aguanta_risa"),
+        # (kx, cloth_key, skin_col, hair_kind, ph, fexpr, wave_side)
+        (-1.08, "crowd_0", (0.97, 0.83, 0.70, 1.0), "beto",   0.0, "sh22_kiro_confiado",     -1),
+        ( 0.00, "crowd_2", (0.96, 0.81, 0.68, 1.0), "female", 1.4, "sh22_vale_alegre",        1),
+        ( 1.08, "crowd_1", (0.94, 0.78, 0.64, 1.0), "cap",    2.8, "sh22_kiro_aguanta_risa",  1),
     ]
-    for kx, shirt_c, hair_c, ph, fexpr in kids:
-        kb = math.sin(t * 7.2 + ph) * 0.08
-        km = m @ mat_trs((kx, 2.38 + kb, 3.55))
-        eng.queue("box", km @ mat_trs((0.0, 0.0, 0.0), scale=(0.82, 0.88, 0.48)), color=shirt_c, mat_mode=MaterialMode.SMOOTH_PLASTIC)
-        hm = km @ mat_trs((0.0, 0.86, 0.04), (0.0, math.sin(t * 3.5 + ph) * 12.0, 0.0), scale=(0.66, 0.66, 0.66))
-        eng.queue("r6_head", hm, color=(0.96, 0.80, 0.65, 1.0), mat_mode=MaterialMode.SMOOTH_PLASTIC)
+    has_rv = "sh22_rearview_visor" in eng.meshes
+    has_fem_h = "cat_113320278187007_moe_princess_brown_head" in eng.meshes
+    for kx, ckey, skin_c, hkind, ph, fexpr, wside in kids:
+        kb = math.sin(t * 7.2 + ph) * 0.07
+        sc = 0.60
+        km = m @ mat_trs((kx, 2.04 + kb, 3.68), (0.0, math.sin(t * 2.8 + ph) * 8.0, 0.0), scale=(sc, sc, sc))
+        t_tex = eng.cloth.get(f"{ckey}_torso")
+        a_tex = eng.cloth.get(f"{ckey}_arm")
+        # R6 Torso
+        eng.queue("r6_torso", km @ mat_trs((0.0, 0.75, 0.0)), color=(1.0, 1.0, 1.0, 1.0), tex=t_tex, spec_str=0.22, mat_mode=MaterialMode.FABRIC, rim_str=0.48)
+        # Resting + waving R6 arms
+        wv = math.sin(t * 10.5 + ph) * 24.0
+        for sd in (-1, 1):
+            if sd == wside:
+                am = km @ mat_trs((sd * 1.45, 1.30, 0.16), (-126.0, 0.0, sd * (22.0 + wv)))
+            else:
+                am = km @ mat_trs((sd * 1.45, 1.30, 0.12), (-32.0, 0.0, sd * 10.0))
+            eng.queue("r6_limb", am @ mat_trs((0.0, -0.50, 0.0)), color=(1.0, 1.0, 1.0, 1.0), tex=a_tex, spec_str=0.22, mat_mode=MaterialMode.FABRIC)
+        # R6 Head + Studio 2D Face Rig
+        hm = km @ mat_trs((0.0, 2.34, 0.04), (math.sin(t * 3.2 + ph) * 4.0, math.sin(t * 3.5 + ph) * 14.0, math.sin(t * 2.6 + ph) * 5.0))
+        eng.queue("r6_head", hm, color=skin_c, spec_str=0.32, mat_mode=MaterialMode.SMOOTH_PLASTIC)
         if hasattr(eng, "face_rig") and eng.face_rig is not None:
-            eng.face_rig_queue.append((hm @ mat_trs((0.0, -0.04, 0.0), scale=(1.02, 0.95, 1.0)), FaceRigState(expr=fexpr)))
-        eng.queue("box", km @ mat_trs((0.0, 1.24, 0.0), scale=(0.80, 0.24, 0.80)), color=hair_c, mat_mode=MaterialMode.SMOOTH_PLASTIC)
-        # Cute waving hand peeking at the glass
-        wv = math.sin(t * 11.0 + ph) * 28.0
-        eng.queue("box", km @ mat_trs((0.52, 0.44, 0.34), (0.0, 0.0, 26.0 + wv), scale=(0.28, 0.72, 0.28)),
-                  color=(0.96, 0.80, 0.65, 1.0), mat_mode=MaterialMode.SMOOTH_PLASTIC)
+            eng.face_rig_queue.append((hm @ mat_trs((0.0, -0.045, 0.0), scale=(1.02, 0.95, 1.0)), FaceRigState(expr=fexpr)))
+        # Real sculpted UGC hair!
+        if hkind == "female" and has_fem_h:
+            ht = eng.tex.get("hair_moe_brown") or eng.tex.get("hair")
+            eng.queue("cat_113320278187007_moe_princess_brown_head", hm, color=(1.0, 1.0, 1.0, 1.0), tex=ht, spec_str=0.22, rim_str=0.26, double_sided=True, mat_mode=MaterialMode.SMOOTH_PLASTIC)
+        elif hkind == "beto" and "v6_hair_beto" in eng.meshes:
+            eng.queue("v6_hair_beto", hm, color=(0.34, 0.22, 0.14, 1.0), tex=eng.tex.get("hair"), spec_str=0.24, mat_mode=MaterialMode.SMOOTH_PLASTIC)
+        else:
+            if "v6_hair_rocco" in eng.meshes:
+                eng.queue("v6_hair_rocco", hm, color=(0.20, 0.16, 0.14, 1.0), tex=eng.tex.get("hair"), spec_str=0.24, mat_mode=MaterialMode.SMOOTH_PLASTIC)
+            if "roblox_cap" in eng.meshes:
+                eng.queue("roblox_cap", hm @ mat_trs((0.0, 0.08, 0.0), (0.0, 180.0, 0.0)), color=(0.18, 0.52, 0.88, 1.0), spec_str=0.28, mat_mode=MaterialMode.FABRIC)
+        if has_rv and hkind != "female":
+            eng.queue("sh22_rearview_visor", hm, color=(0.28, 0.72, 0.98, 1.0), spec_str=0.88, mat_mode=MaterialMode.METAL)
 
 
 def build_fable_front_classroom_static(
@@ -593,8 +801,11 @@ def build_fable_front_classroom_static(
         eng.queue("box", mat_trs((ox - 9.8, oy + 4.9, oz + pz), scale=(0.55, 4.9, 1.4)), color=wall_c, mat_mode=MaterialMode.SMOOTH_PLASTIC)
     eng.queue("box", mat_trs((ox - 19.0, oy - 0.5, oz), scale=(18.0, 0.8, 28.0)),
               color=(1.0, 1.0, 1.0, 1.0), tex=eng.tex["lw_grass"], uv_scale=(4.0, 6.0), mat_mode=MaterialMode.SMOOTH_PLASTIC)
-    _draw_roblox_tree(eng, ox - 15.2, oz - 4.5, style="oak", scale=1.15)
-    _draw_roblox_tree(eng, ox - 15.5, oz + 4.5, style="pine", scale=1.15)
+    _draw_fable_tree_v9(eng, ox - 15.2, oz - 4.5, style="oak", scale=1.15)
+    _draw_fable_tree_v9(eng, ox - 15.5, oz + 4.5, style="pine", scale=1.15)
+    # 3 Warm diagonal sunlight volumetric godrays streaming from the left windows across the desks!
+    for gz_ray in (-5.6, 0.4, 5.8):
+        _draw_v9_godray(eng, (ox - 4.2, oy + 4.8, oz + gz_ray), (0.0, 12.0, 34.0), (4.6, 10.5), color=(1.0, 0.94, 0.74, 0.16), emissive=0.40)
 
     # Front chalkboard (Z = -10.0) & Back wall lockers + bulletin board + clock (Z = +10.0)
     cb_key = "lw_chalkboard_back" if backwards_mode else "lw_chalkboard_std"
@@ -610,16 +821,17 @@ def build_fable_front_classroom_static(
               color=(1.0, 1.0, 1.0, 1.0), tex=eng.tex["lw_clock_face"], mat_mode=MaterialMode.SMOOTH_PLASTIC)
 
     # 3x3 = 9 Student desks + clean backless stools (clear aisles at dx = -4.6, 0.0, +4.6; dz = -3.4, +0.6, +4.6)
-    desk_top = (0.78, 0.58, 0.36, 1.0)
+    desk_top = (0.92, 0.78, 0.62, 1.0)
     desk_leg = (0.28, 0.30, 0.34, 1.0)
+    t_wd = eng.tex.get("v6_wood_planks_v6") or eng.tex.get("lw_wood_floor")
     for dx in (-4.6, 0.0, 4.6):
         for dz in (-3.4, 0.6, 4.6):
-            eng.queue("box", mat_trs((ox + dx, oy + 2.15, oz + dz), scale=(2.5, 0.18, 1.45)), color=desk_top, mat_mode=MaterialMode.SMOOTH_PLASTIC)
+            eng.queue("box", mat_trs((ox + dx, oy + 2.15, oz + dz), scale=(2.5, 0.18, 1.45)), color=desk_top, tex=t_wd, uv_scale=(1.2, 0.8), spec_str=0.26, mat_mode=MaterialMode.SMOOTH_PLASTIC)
             for lx in (-1.06, 1.06):
                 for lz in (-0.56, 0.56):
                     eng.queue("cyl", mat_trs((ox + dx + lx, oy + 1.08, oz + dz + lz), scale=(0.09, 2.15, 0.09)), color=desk_leg, mat_mode=MaterialMode.METAL)
             cz = dz + 1.18
-            eng.queue("box", mat_trs((ox + dx, oy + 1.15, oz + cz), scale=(1.38, 0.14, 1.12)), color=desk_top, mat_mode=MaterialMode.SMOOTH_PLASTIC)
+            eng.queue("box", mat_trs((ox + dx, oy + 1.15, oz + cz), scale=(1.38, 0.14, 1.12)), color=desk_top, tex=t_wd, uv_scale=(0.8, 0.6), spec_str=0.24, mat_mode=MaterialMode.SMOOTH_PLASTIC)
             for slx in (-0.54, 0.54):
                 for slz in (-0.42, 0.42):
                     eng.queue("cyl", mat_trs((ox + dx + slx, oy + 0.56, oz + cz + slz), scale=(0.07, 1.12, 0.07)), color=desk_leg, mat_mode=MaterialMode.METAL)
@@ -682,16 +894,21 @@ def build_fable_dining_room_static(
     for lx in (-2.5, 2.5):
         for lz in (-2.1, 0.5):
             eng.queue("box", mat_trs((ox + lx, oy + 1.05, oz + lz), scale=(0.26, 2.1, 0.26)), color=(0.48, 0.30, 0.18, 1.0), mat_mode=MaterialMode.SMOOTH_PLASTIC)
-    # 3-Tier Frosted Birthday Cake at (ox, 2.36, oz - 0.8)
-    eng.queue("cyl", mat_trs((ox, oy + 2.66, oz - 0.8), scale=(1.95, 0.62, 1.95)), color=(0.98, 0.88, 0.92, 1.0), mat_mode=MaterialMode.SMOOTH_PLASTIC)
-    eng.queue("cyl", mat_trs((ox, oy + 3.16, oz - 0.8), scale=(1.42, 0.50, 1.42)), color=(0.98, 0.62, 0.72, 1.0), mat_mode=MaterialMode.SMOOTH_PLASTIC)
-    eng.queue("cyl", mat_trs((ox, oy + 3.56, oz - 0.8), scale=(0.90, 0.36, 0.90)), color=(1.00, 0.96, 0.86, 1.0), mat_mode=MaterialMode.SMOOTH_PLASTIC)
+    # 3-Tier Frosted Birthday Cake at (ox, 2.36, oz - 0.8) + festive berries & warm window sunbeam!
+    eng.queue("cyl", mat_trs((ox, oy + 2.66, oz - 0.8), scale=(1.95, 0.62, 1.95)), color=(0.98, 0.88, 0.92, 1.0), spec_str=0.24, mat_mode=MaterialMode.SMOOTH_PLASTIC)
+    eng.queue("cyl", mat_trs((ox, oy + 3.16, oz - 0.8), scale=(1.42, 0.50, 1.42)), color=(0.98, 0.62, 0.72, 1.0), spec_str=0.24, mat_mode=MaterialMode.SMOOTH_PLASTIC)
+    eng.queue("cyl", mat_trs((ox, oy + 3.56, oz - 0.8), scale=(0.90, 0.36, 0.90)), color=(1.00, 0.96, 0.86, 1.0), spec_str=0.24, mat_mode=MaterialMode.SMOOTH_PLASTIC)
+    for k in range(8):
+        ang = 2.0 * math.pi * k / 8.0
+        eng.queue("sphere", mat_trs((ox + math.cos(ang) * 0.84, oy + 3.00, oz - 0.8 + math.sin(ang) * 0.84), scale=(0.18, 0.18, 0.18)),
+                  color=(0.94, 0.18, 0.28, 1.0), spec_str=0.55, mat_mode=MaterialMode.SMOOTH_PLASTIC)
     for k in range(5):
         ang = 2.0 * math.pi * k / 5.0
         cx, cz = ox + math.cos(ang) * 0.32, oz - 0.8 + math.sin(ang) * 0.32
         eng.queue("cyl", mat_trs((cx, oy + 3.92, cz), scale=(0.08, 0.40, 0.08)), color=(0.30, 0.72, 0.98, 1.0), mat_mode=MaterialMode.SMOOTH_PLASTIC)
         eng.queue("sphere", mat_trs((cx, oy + 4.24, cz), scale=(0.16, 0.28, 0.16)),
                   color=(1.00, 0.86, 0.24, 1.0), emissive=1.55, unlit=True, mat_mode=MaterialMode.NEON)
+    _draw_v9_godray(eng, (ox - 4.2, oy + 4.6, oz - 1.2), (0.0, 10.0, 32.0), (4.2, 9.2), color=(1.0, 0.92, 0.72, 0.14), emissive=0.38)
 
     return {
         "sun_dir": (-0.45, 0.72, 0.52),
@@ -725,21 +942,23 @@ def build_fable_plaza_emporium_static(
 
     # Classical Town Hall + Reverse Clock Tower anchored close at Z = -24.0 (fills 9:16 top-to-bottom!)
     hm = mat_trs((ox, oy, oz - 24.0))
-    stone, trim, roof = (0.94, 0.92, 0.88, 1.0), (0.82, 0.78, 0.72, 1.0), (0.26, 0.34, 0.48, 1.0)
-    eng.queue("box", hm @ mat_trs((0.0, 0.45, 4.6), scale=(18.0, 0.90, 4.0)), color=trim, mat_mode=MaterialMode.SMOOTH_PLASTIC)
-    eng.queue("box", hm @ mat_trs((0.0, 5.8, 0.0), scale=(21.0, 11.6, 9.5)), color=stone, mat_mode=MaterialMode.SMOOTH_PLASTIC)
-    eng.queue("box", hm @ mat_trs((0.0, 11.9, 0.0), scale=(22.4, 0.9, 10.6)), color=roof, mat_mode=MaterialMode.SMOOTH_PLASTIC)
+    t_st = eng.tex.get("fw_stone_ashlar")
+    t_shg = eng.tex.get("fw_roof_shingles")
+    stone, trim, roof = (0.96, 0.94, 0.90, 1.0), (0.84, 0.80, 0.74, 1.0), (0.28, 0.36, 0.50, 1.0)
+    eng.queue("box", hm @ mat_trs((0.0, 0.45, 4.6), scale=(18.0, 0.90, 4.0)), color=trim, tex=t_st, uv_scale=(4.0, 0.5), spec_str=0.20, mat_mode=MaterialMode.SMOOTH_PLASTIC)
+    eng.queue("box", hm @ mat_trs((0.0, 5.8, 0.0), scale=(21.0, 11.6, 9.5)), color=stone, tex=t_st, uv_scale=(4.8, 2.8), spec_str=0.20, mat_mode=MaterialMode.SMOOTH_PLASTIC)
+    eng.queue("box", hm @ mat_trs((0.0, 11.9, 0.0), scale=(22.4, 0.9, 10.6)), color=roof, tex=t_shg, uv_scale=(5.0, 1.0), spec_str=0.24, mat_mode=MaterialMode.SMOOTH_PLASTIC)
     for cx in (-7.2, -3.8, -1.5, 1.5, 3.8, 7.2):
-        eng.queue("cyl", hm @ mat_trs((cx, 5.6, 5.4), scale=(0.46, 10.2, 0.46)), color=stone, mat_mode=MaterialMode.SMOOTH_PLASTIC)
-    eng.queue("box", hm @ mat_trs((0.0, 11.2, 5.4), scale=(16.8, 0.85, 2.4)), color=stone, mat_mode=MaterialMode.SMOOTH_PLASTIC)
-    eng.queue("box", hm @ mat_trs((0.0, 2.8, 4.82), scale=(3.4, 4.6, 0.24)), color=(0.34, 0.22, 0.14, 1.0), mat_mode=MaterialMode.SMOOTH_PLASTIC)
+        eng.queue("cyl", hm @ mat_trs((cx, 5.6, 5.4), scale=(0.46, 10.2, 0.46)), color=stone, tex=t_st, uv_scale=(1.0, 3.0), spec_str=0.24, mat_mode=MaterialMode.SMOOTH_PLASTIC)
+    eng.queue("box", hm @ mat_trs((0.0, 11.2, 5.4), scale=(16.8, 0.85, 2.4)), color=stone, tex=t_st, uv_scale=(4.2, 0.4), mat_mode=MaterialMode.SMOOTH_PLASTIC)
+    eng.queue("box", hm @ mat_trs((0.0, 2.8, 4.82), scale=(3.4, 4.6, 0.24)), color=(0.48, 0.32, 0.20, 1.0), tex=eng.tex.get("v6_wood_planks_v6"), uv_scale=(1.4, 1.8), mat_mode=MaterialMode.SMOOTH_PLASTIC)
     # Clock Tower with BLANK dial (animated reverse hands drawn in draw_fable_plaza_dynamic!)
-    eng.queue("box", hm @ mat_trs((0.0, 16.0, 0.6), scale=(6.2, 7.8, 6.2)), color=stone, mat_mode=MaterialMode.SMOOTH_PLASTIC)
+    eng.queue("box", hm @ mat_trs((0.0, 16.0, 0.6), scale=(6.2, 7.8, 6.2)), color=stone, tex=t_st, uv_scale=(1.8, 2.2), spec_str=0.22, mat_mode=MaterialMode.SMOOTH_PLASTIC)
     eng.queue("box", hm @ mat_trs((0.0, 16.4, 3.74), scale=(4.4, 4.4, 0.14)),
               color=(1.0, 1.0, 1.0, 1.0), tex=eng.tex["fw_clock_dial_blank"], mat_mode=MaterialMode.SMOOTH_PLASTIC)
-    eng.queue("box", hm @ mat_trs((0.0, 20.3, 0.6), scale=(7.0, 0.8, 7.0)), color=roof, mat_mode=MaterialMode.SMOOTH_PLASTIC)
+    eng.queue("box", hm @ mat_trs((0.0, 20.3, 0.6), scale=(7.0, 0.8, 7.0)), color=roof, tex=t_shg, uv_scale=(2.2, 0.8), mat_mode=MaterialMode.SMOOTH_PLASTIC)
     eng.queue("cyl", hm @ mat_trs((0.0, 22.0, 0.6), scale=(1.0, 1.6, 1.0)), color=(0.96, 0.78, 0.22, 1.0), spec_str=0.90, mat_mode=MaterialMode.METAL)
-    eng.queue("box", hm @ mat_trs((0.0, 23.6, 0.6), scale=(4.0, 1.2, 4.0)), color=roof, mat_mode=MaterialMode.SMOOTH_PLASTIC)
+    eng.queue("box", hm @ mat_trs((0.0, 23.6, 0.6), scale=(4.0, 1.2, 4.0)), color=roof, tex=t_shg, uv_scale=(1.4, 0.8), mat_mode=MaterialMode.SMOOTH_PLASTIC)
 
     # Left-side shop: "CASCOS DON AURELIO" Emporium with helmet display shelf & awnings!
     sm = mat_trs((ox - 11.8, oy, oz - 2.5), (0.0, 90.0, 0.0))
@@ -764,8 +983,11 @@ def build_fable_plaza_emporium_static(
     for lx, lz in ((-8.6, 4.0), (8.6, 4.0), (-8.6, -13.5), (8.6, -13.5)):
         _draw_lamppost_v86(eng, ox + lx, oz + lz, lit=False)
     for tx, tz, sc in ((-14.0, -18.0, 1.3), (14.0, -18.0, 1.3), (-16.5, -34.0, 1.8), (16.5, -34.0, 1.8), (-6.0, -37.0, 1.7), (6.0, -37.0, 1.7)):
-        _draw_roblox_tree(eng, ox + tx, oz + tz, style="pine", scale=sc)
-    eng.queue("sphere", mat_trs((ox, oy - 5.0, oz - 48.0), scale=(56.0, 34.0, 24.0)), color=(0.24, 0.54, 0.28, 1.0), spec_str=0.06, mat_mode=MaterialMode.SMOOTH_PLASTIC)
+        _draw_fable_tree_v9(eng, ox + tx, oz + tz, style="pine", scale=sc)
+    eng.queue("sphere", mat_trs((ox, oy - 5.0, oz - 48.0), scale=(56.0, 34.0, 24.0)), color=(0.24, 0.54, 0.28, 1.0), tex=eng.tex.get("fw_foliage_stud"), uv_scale=(6.0, 4.0), spec_str=0.06, mat_mode=MaterialMode.SMOOTH_PLASTIC)
+    if dawn:
+        _draw_v9_godray(eng, (ox - 6.5, oy + 18.0, oz - 28.0), (0.0, 10.0, -28.0), (11.0, 28.0), color=(1.0, 0.84, 0.52, 0.20), emissive=0.52)
+        _draw_v9_godray(eng, (ox + 7.5, oy + 16.5, oz - 26.0), (0.0, -8.0, -24.0), (10.0, 26.0), color=(1.0, 0.86, 0.56, 0.18), emissive=0.48)
 
     if dawn:
         return {
@@ -847,22 +1069,27 @@ def build_fable_bedroom_and_lawn_static(
               color=(1.00, 0.90, 0.62, 1.0), emissive=1.15, unlit=True, mat_mode=MaterialMode.NEON)
     # Moving cardboard box on floor
     eng.queue("box", mat_trs((ox + 4.4, oy + 0.78, oz + 0.8), (0.0, -18.0, 0.0), scale=(1.55, 1.55, 1.55)), color=(0.76, 0.58, 0.38, 1.0), mat_mode=MaterialMode.SMOOTH_PLASTIC)
-    # Moonlit pine trees & giant full moon OUTSIDE the bedroom window!
+    # Moonlit pine trees & giant full moon OUTSIDE the bedroom window + cool silver moonbeam godray!
     for tx, tz, sc in ((-7.0, -21.0, 1.9), (7.5, -21.0, 1.8), (-1.5, -25.0, 2.0), (4.0, -24.0, 1.7)):
-        _draw_roblox_tree(eng, ox + tx, oz + tz, style="pine", scale=sc, y0=-6.5)
+        _draw_fable_tree_v9(eng, ox + tx, oz + tz, style="pine", scale=sc, y0=-6.5)
     eng.queue("sphere", mat_trs((ox - 3.6, oy + 11.8, oz - 34.0), scale=(6.6, 6.6, 6.6)),
               color=(0.98, 0.96, 0.86, 1.0), emissive=1.45, unlit=True, mat_mode=MaterialMode.NEON)
+    if not lawn_mode:
+        _draw_v9_godray(eng, (ox - 0.8, oy + 4.4, oz - 4.4), (-22.0, 10.0, 24.0), (5.2, 9.6), color=(0.74, 0.86, 1.00, 0.18), emissive=0.46)
 
     # --- SUB-SET 6B: Dawn Front Yard with 2 COLOSSAL BACKWARDS FOOTPRINTS (z + 36.0) ---
     lz = oz + FABLE_LAWN_OFFSET_Z
     eng.queue("box", mat_trs((ox, oy - 0.50, lz), scale=(44.0, 1.0, 44.0)),
               color=(1.0, 1.0, 1.0, 1.0), tex=eng.tex["lw_grass"], uv_scale=(9.0, 9.0), spec_str=0.08, mat_mode=MaterialMode.SMOOTH_PLASTIC)
     # Porch edge on south (+Z) & White picket fence + pines on north (-Z = forest direction!)
-    eng.queue("box", mat_trs((ox, oy + 0.55, lz + 9.2), scale=(14.0, 1.1, 3.6)), color=(0.66, 0.48, 0.32, 1.0), mat_mode=MaterialMode.SMOOTH_PLASTIC)
-    eng.queue("box", mat_trs((ox, oy + 0.25, lz + 6.8), scale=(4.2, 0.50, 1.4)), color=(0.74, 0.56, 0.38, 1.0), mat_mode=MaterialMode.SMOOTH_PLASTIC)
+    t_wd = eng.tex.get("v6_wood_planks_v6") or eng.tex.get("lw_wood_floor")
+    eng.queue("box", mat_trs((ox, oy + 0.55, lz + 9.2), scale=(14.0, 1.1, 3.6)), color=(0.84, 0.68, 0.52, 1.0), tex=t_wd, uv_scale=(3.5, 1.2), mat_mode=MaterialMode.SMOOTH_PLASTIC)
+    eng.queue("box", mat_trs((ox, oy + 0.25, lz + 6.8), scale=(4.2, 0.50, 1.4)), color=(0.88, 0.72, 0.56, 1.0), tex=t_wd, uv_scale=(1.4, 0.6), mat_mode=MaterialMode.SMOOTH_PLASTIC)
     _draw_picket_fence_segment(eng, ox - 12.0, lz - 6.8, ox + 12.0, lz - 6.8)
     for tx, tz, sc in ((-7.8, -11.5, 1.35), (-1.5, -13.0, 1.55), (5.8, -12.0, 1.45), (10.2, -10.5, 1.30)):
-        _draw_roblox_tree(eng, ox + tx, lz + tz, style="pine", scale=sc)
+        _draw_fable_tree_v9(eng, ox + tx, lz + tz, style="pine", scale=sc)
+    if lawn_mode:
+        _draw_v9_godray(eng, (ox + 1.5, oy + 5.8, lz - 2.5), (0.0, 18.0, -28.0), (6.4, 13.0), color=(1.0, 0.90, 0.68, 0.14), emissive=0.38)
     # TWO MASSIVE SUNKEN MUDDY FOOTPRINTS (3.8u long each) WITH 5 BIG TOES POINTING NORTH (-Z toward forest!)
     mud = (0.34, 0.22, 0.14, 1.0)
     rim = (0.46, 0.32, 0.20, 1.0)
@@ -931,16 +1158,19 @@ def build_fable_bakery_corner_static(
     eng.queue("box", bm @ mat_trs((-3.2, 2.55, 4.38), scale=(4.6, 2.8, 0.18)),
               color=(1.00, 0.88, 0.58, 1.0), emissive=0.55, unlit=True, mat_mode=MaterialMode.NEON)
     eng.queue("box", bm @ mat_trs((3.6, 2.1, 4.38), scale=(2.2, 4.0, 0.18)), color=(0.44, 0.24, 0.14, 1.0), mat_mode=MaterialMode.SMOOTH_PLASTIC)
-    # Outdoor bread rack with sculpted golden conchas & baguettes
-    eng.queue("box", bm @ mat_trs((-3.2, 1.15, 5.25), scale=(4.2, 2.2, 1.3)), color=(0.62, 0.40, 0.22, 1.0), mat_mode=MaterialMode.SMOOTH_PLASTIC)
+    # Outdoor bread rack with sculpted golden conchas & warm golden-hour godrays!
+    t_wd = eng.tex.get("v6_wood_planks_v6") or eng.tex.get("lw_wood_floor")
+    eng.queue("box", bm @ mat_trs((-3.2, 1.15, 5.25), scale=(4.2, 2.2, 1.3)), color=(0.82, 0.62, 0.44, 1.0), tex=t_wd, uv_scale=(1.6, 1.2), mat_mode=MaterialMode.SMOOTH_PLASTIC)
     for bx in (-4.4, -3.5, -2.6, -1.8):
-        eng.queue("sphere", bm @ mat_trs((bx, 2.48, 5.25), scale=(0.66, 0.42, 0.66)), color=(0.90, 0.64, 0.30, 1.0), mat_mode=MaterialMode.SMOOTH_PLASTIC)
-    # Flanking neighborhood house + streetlamp + warm autumn trees
+        eng.queue("sphere", bm @ mat_trs((bx, 2.48, 5.25), scale=(0.66, 0.42, 0.66)), color=(0.94, 0.68, 0.32, 1.0), spec_str=0.28, mat_mode=MaterialMode.SMOOTH_PLASTIC)
+    # Flanking neighborhood house + streetlamp + warm autumn trees + amber sunset shafts!
     _draw_suburban_house_v9(eng, ox - 12.6, oz + 2.5, 90.0, (0.98, 0.88, 0.66, 1.0), (0.68, 0.32, 0.22, 1.0), with_porch=False)
     _draw_suburban_house_v9(eng, ox + 12.6, oz + 2.5, -90.0, (0.78, 0.88, 0.82, 1.0), (0.28, 0.46, 0.38, 1.0), with_porch=False)
     _draw_lamppost_v86(eng, ox + 6.4, oz - 2.0, lit=True)
-    _draw_roblox_tree(eng, ox - 7.6, oz - 3.5, style="oak", scale=1.10)
-    _draw_roblox_tree(eng, ox + 7.8, oz + 7.0, style="pine", scale=1.15)
+    _draw_fable_tree_v9(eng, ox - 7.6, oz - 3.5, style="oak", scale=1.10)
+    _draw_fable_tree_v9(eng, ox + 7.8, oz + 7.0, style="pine", scale=1.15)
+    _draw_v9_godray(eng, (ox - 2.5, oy + 7.5, oz - 1.5), (0.0, 18.0, 32.0), (7.5, 16.0), color=(1.0, 0.76, 0.42, 0.18), emissive=0.48)
+    _draw_v9_godray(eng, (ox + 3.2, oy + 6.8, oz + 2.2), (0.0, 14.0, 30.0), (6.5, 14.5), color=(1.0, 0.78, 0.46, 0.14), emissive=0.42)
 
     return {
         "sun_dir": (-0.68, 0.34, 0.64),
@@ -972,11 +1202,12 @@ def build_fable_forest_gate_static(
               color=(0.86, 0.82, 0.78, 1.0), tex=eng.tex["fw_mud_dirt"], uv_scale=(2.0, 14.0), mat_mode=MaterialMode.SMOOTH_PLASTIC)
     # Heavy mossy stone pillars + wrought-iron barred fence & closed double gate at Z = oz - 2.0
     gz = oz - 2.0
-    stone_d = (0.48, 0.50, 0.52, 1.0)
+    t_st = eng.tex.get("fw_stone_ashlar")
+    stone_d = (0.58, 0.60, 0.62, 1.0)
     iron = (0.14, 0.16, 0.20, 1.0)
     for px in (-4.2, 4.2, -11.5, 11.5):
-        eng.queue("box", mat_trs((ox + px, oy + 3.2, gz), scale=(1.5, 6.4, 1.5)), color=stone_d, mat_mode=MaterialMode.SMOOTH_PLASTIC)
-        eng.queue("box", mat_trs((ox + px, oy + 6.6, gz), scale=(1.85, 0.48, 1.85)), color=(0.56, 0.58, 0.60, 1.0), mat_mode=MaterialMode.SMOOTH_PLASTIC)
+        eng.queue("box", mat_trs((ox + px, oy + 3.2, gz), scale=(1.5, 6.4, 1.5)), color=stone_d, tex=t_st, uv_scale=(1.0, 2.4), spec_str=0.20, mat_mode=MaterialMode.SMOOTH_PLASTIC)
+        eng.queue("box", mat_trs((ox + px, oy + 6.6, gz), scale=(1.85, 0.48, 1.85)), color=(0.66, 0.68, 0.70, 1.0), tex=t_st, uv_scale=(1.0, 0.4), mat_mode=MaterialMode.SMOOTH_PLASTIC)
     # Tall iron gate bars + crossbars + weathered wooden warning sign
     for gx in np.linspace(-10.8, 10.8, 25):
         if abs(gx - 4.2) < 0.7 or abs(gx + 4.2) < 0.7:
@@ -998,9 +1229,12 @@ def build_fable_forest_gate_static(
         (-5.5, -18.0, 2.2), (5.5, -18.0, 2.15), (-9.2, -26.0, 2.3), (9.2, -26.0, 2.3),
         (-2.8, -32.0, 2.4), (3.6, -30.0, 2.2), (-9.5, 6.0, 1.55), (9.5, 6.0, 1.55),
     ):
-        _draw_roblox_tree(eng, ox + tx, oz + tz, style="pine", scale=sc)
+        _draw_fable_tree_v9(eng, ox + tx, oz + tz, style="pine", scale=sc)
     eng.queue("sphere", mat_trs((ox - 6.0, oy + 26.0, oz - 56.0), scale=(10.5, 10.5, 10.5)),
               color=(0.98, 0.96, 0.86, 1.0), emissive=1.50, unlit=True, mat_mode=MaterialMode.NEON)
+    # Silvery volumetric moonlight shafts filtering across the forest border!
+    _draw_v9_godray(eng, (ox - 1.5, oy + 9.5, oz - 6.5), (0.0, 12.0, 24.0), (7.0, 18.0), color=(0.72, 0.84, 1.00, 0.16), emissive=0.44)
+    _draw_v9_godray(eng, (ox + 2.8, oy + 8.8, oz - 14.0), (0.0, -10.0, 22.0), (8.0, 18.0), color=(0.70, 0.82, 1.00, 0.14), emissive=0.40)
 
     return {
         "sun_dir": (-0.24, 0.50, -0.82),
@@ -1038,35 +1272,40 @@ def build_fable_giant_clearing_static(
         (-19.0, -36.0, 2.8), (19.0, -36.0, 2.8), (-9.0, -44.0, 2.6), (9.0, -44.0, 2.6),
         (0.0, -48.0, 2.5), (-18.0, 8.0, 1.9), (18.0, 8.0, 1.9),
     ]
+    t_st = eng.tex.get("fw_stone_ashlar")
+    t_brk = eng.tex.get("fw_bark_grain")
     for tx, tz, sc in ring_pts:
-        _draw_roblox_tree(eng, ox + tx, oz + tz, style="pine", scale=sc)
+        _draw_fable_tree_v9(eng, ox + tx, oz + tz, style="pine", scale=sc)
     for rx, rz, rs in ((-13.5, -14.0, 3.2), (16.5, -9.0, 2.8), (-11.0, -26.0, 3.8)):
         eng.queue("sphere", mat_trs((ox + rx, oy + rs * 0.35, oz + rz), scale=(rs * 1.4, rs * 0.85, rs * 1.2)),
-                  color=(0.42, 0.46, 0.44, 1.0), mat_mode=MaterialMode.SMOOTH_PLASTIC)
+                  color=(0.50, 0.54, 0.52, 1.0), tex=t_st, uv_scale=(2.0, 1.4), spec_str=0.18, mat_mode=MaterialMode.SMOOTH_PLASTIC)
 
     # GIANT COZY STONE-RINGED CAMPFIRE SANCTUARY at (ox + 9.2, 0, oz - 16.5) where Don Tomás bakes giant bread!
     fx, fz = ox + 9.2, oz - 16.5
     for k in range(10):
         a = 2.0 * math.pi * k / 10.0
         eng.queue("sphere", mat_trs((fx + math.cos(a) * 1.85, oy + 0.42, fz + math.sin(a) * 1.85), scale=(1.15, 0.85, 1.15)),
-                  color=(0.48, 0.48, 0.50, 1.0), mat_mode=MaterialMode.SMOOTH_PLASTIC)
+                  color=(0.56, 0.56, 0.58, 1.0), tex=t_st, uv_scale=(1.2, 1.0), mat_mode=MaterialMode.SMOOTH_PLASTIC)
     # Crossed campfire logs & glowing ember core
-    eng.queue("cyl", mat_trs((fx, oy + 0.45, fz), (0.0, 28.0, 82.0), scale=(0.48, 3.2, 0.48)), color=(0.36, 0.22, 0.12, 1.0), mat_mode=MaterialMode.SMOOTH_PLASTIC)
-    eng.queue("cyl", mat_trs((fx, oy + 0.52, fz), (0.0, -34.0, 82.0), scale=(0.48, 3.2, 0.48)), color=(0.34, 0.20, 0.10, 1.0), mat_mode=MaterialMode.SMOOTH_PLASTIC)
+    eng.queue("cyl", mat_trs((fx, oy + 0.45, fz), (0.0, 28.0, 82.0), scale=(0.48, 3.2, 0.48)), color=(0.44, 0.28, 0.18, 1.0), tex=t_brk, uv_scale=(1.0, 2.0), mat_mode=MaterialMode.SMOOTH_PLASTIC)
+    eng.queue("cyl", mat_trs((fx, oy + 0.52, fz), (0.0, -34.0, 82.0), scale=(0.48, 3.2, 0.48)), color=(0.42, 0.26, 0.16, 1.0), tex=t_brk, uv_scale=(1.0, 2.0), mat_mode=MaterialMode.SMOOTH_PLASTIC)
     eng.queue("sphere", mat_trs((fx, oy + 0.65, fz), scale=(1.55, 0.95, 1.55)),
               color=(1.00, 0.52, 0.14, 1.0), emissive=1.55, unlit=True, mat_mode=MaterialMode.NEON)
     # Giant timber log bench & rustic baking table with GIANT golden loaves beside campfire!
     eng.queue("cyl", mat_trs((fx + 3.6, oy + 0.72, fz - 1.2), (90.0, 14.0, 0.0), scale=(1.45, 5.4, 1.45)),
-              color=(0.44, 0.28, 0.16, 1.0), mat_mode=MaterialMode.SMOOTH_PLASTIC)
-    eng.queue("box", mat_trs((fx - 1.2, oy + 1.15, fz - 4.0), scale=(4.4, 2.3, 2.2)), color=(0.50, 0.32, 0.18, 1.0), mat_mode=MaterialMode.SMOOTH_PLASTIC)
+              color=(0.52, 0.34, 0.20, 1.0), tex=t_brk, uv_scale=(1.5, 2.5), mat_mode=MaterialMode.SMOOTH_PLASTIC)
+    eng.queue("box", mat_trs((fx - 1.2, oy + 1.15, fz - 4.0), scale=(4.4, 2.3, 2.2)),
+              color=(0.74, 0.54, 0.38, 1.0), tex=eng.tex.get("v6_wood_planks_v6"), uv_scale=(2.0, 1.2), mat_mode=MaterialMode.SMOOTH_PLASTIC)
     # Giant golden sweet breads (conchas!) resting on the rustic table
     for bx, bs in ((-2.4, 1.45), (-0.8, 1.65), (0.8, 1.35)):
         eng.queue("sphere", mat_trs((fx + bx, oy + 2.55, fz - 4.0), scale=(bs, bs * 0.62, bs)),
-                  color=(0.92, 0.66, 0.30, 1.0), spec_str=0.22, mat_mode=MaterialMode.SMOOTH_PLASTIC)
+                  color=(0.94, 0.68, 0.32, 1.0), spec_str=0.26, mat_mode=MaterialMode.SMOOTH_PLASTIC)
 
-    # Luminous Giant Full Moon high behind the clearing
+    # Luminous Giant Full Moon + towering cathedral moonbeams descending onto the 35u Giant!
     eng.queue("sphere", mat_trs((ox - 10.0, oy + 42.0, oz - 68.0), scale=(14.0, 14.0, 14.0)),
               color=(0.99, 0.97, 0.88, 1.0), emissive=1.50, unlit=True, mat_mode=MaterialMode.NEON)
+    _draw_v9_godray(eng, (ox - 4.5, oy + 22.0, oz - 18.0), (0.0, 16.0, 22.0), (12.0, 38.0), color=(0.74, 0.86, 1.00, 0.16), emissive=0.45)
+    _draw_v9_godray(eng, (ox + 5.5, oy + 20.0, oz - 22.0), (0.0, -14.0, 20.0), (11.0, 36.0), color=(0.72, 0.84, 1.00, 0.13), emissive=0.40)
 
     return {
         "sun_dir": (-0.28, 0.56, -0.78),
