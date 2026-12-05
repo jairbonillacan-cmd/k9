@@ -4,7 +4,7 @@
     "https://rolimons.com/roblox-catalog",
     "https://www.roblox.com/catalog"
   ],
-  "total_items": 81,
+  "total_items": 148,
   "items": [
     {
       "asset_id": 94269665968408,
@@ -1378,6 +1378,1244 @@
       "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
       "episode": "ep05_torre_13_reglas",
       "notes": "Velita del pastel trampa del piso 10."
+    },
+    {
+      "asset_id": 15387970892,
+      "name": "Anime Messy Hair Red",
+      "category": "HairAccessory",
+      "character_usage": [
+        "axel"
+      ],
+      "creator": "Hairworks",
+      "rolimons_url": "https://www.rolimons.com/item/15387970892",
+      "roblox_url": "https://www.roblox.com/catalog/15387970892",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-b1f4c6343fdbf1a52d175b1003ab1ce5/420/420/HairAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/15387970892.png",
+      "local_mesh": "shorts/sh12_reloj_tianguis_pausa_tiempo/meshes/sh12_axel_red_messy_hair.obj",
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "short": "sh12_reloj_tianguis_pausa_tiempo"
+    },
+    {
+      "asset_id": 13215349542,
+      "name": "Gold Cuban Chain",
+      "category": "NeckAccessory",
+      "character_usage": [
+        "axel"
+      ],
+      "creator": "KILLA.",
+      "rolimons_url": "https://www.rolimons.com/item/13215349542",
+      "roblox_url": "https://www.roblox.com/catalog/13215349542",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-02f0655b8ea9ea88a4ecdb8988cd8725/420/420/NeckAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/13215349542.png",
+      "local_mesh": "shorts/sh12_reloj_tianguis_pausa_tiempo/meshes/sh12_gold_cuban_chain.obj",
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "short": "sh12_reloj_tianguis_pausa_tiempo"
+    },
+    {
+      "asset_id": 112712185188401,
+      "name": "Vintage \"Kasio\" Digital Watch [R6]",
+      "category": "ShoulderAccessory",
+      "character_usage": [
+        "kiro",
+        "prop_kasio_negro_tianguis"
+      ],
+      "creator": "interesting...",
+      "rolimons_url": "https://www.rolimons.com/item/112712185188401",
+      "roblox_url": "https://www.roblox.com/catalog/112712185188401",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-3f1998c3b593f5befc6c8a41f8562b75/420/420/ShoulderAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/112712185188401.png",
+      "local_mesh": "shorts/sh12_reloj_tianguis_pausa_tiempo/meshes/sh12_kasio_watch_case.obj",
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "short": "sh12_reloj_tianguis_pausa_tiempo"
+    },
+    {
+      "asset_id": 122934892262310,
+      "name": "Gold \"Kasio\" Vintage Digital Watch [R6]",
+      "category": "ShoulderAccessory",
+      "character_usage": [
+        "chelo",
+        "prop_kasio_dorado_pro"
+      ],
+      "creator": "interesting...",
+      "rolimons_url": "https://www.rolimons.com/item/122934892262310",
+      "roblox_url": "https://www.roblox.com/catalog/122934892262310",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-493d81ebd5032ccc9da79c39168f3503/420/420/ShoulderAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/122934892262310.png",
+      "local_mesh": "shorts/sh12_reloj_tianguis_pausa_tiempo/meshes/sh12_kasio_watch_case.obj",
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "short": "sh12_reloj_tianguis_pausa_tiempo"
+    },
+    {
+      "asset_id": 15210053155,
+      "name": "♡ cutesy fast food snack tray 3.0",
+      "category": "FrontAccessory",
+      "character_usage": [
+        "axel",
+        "prop_charola_espagueti"
+      ],
+      "creator": "avaeta's ugc",
+      "rolimons_url": "https://www.rolimons.com/item/15210053155",
+      "roblox_url": "https://www.roblox.com/catalog/15210053155",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-80226456cf1d02fb175855f0a67d110d/420/420/FrontAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/15210053155.png",
+      "local_mesh": "shorts/sh12_reloj_tianguis_pausa_tiempo/meshes/sh12_spaghetti_tray.obj",
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "short": "sh12_reloj_tianguis_pausa_tiempo"
+    },
+    {
+      "asset_id": 132040319519341,
+      "name": "Yellow Mop Body",
+      "category": "FrontAccessory",
+      "character_usage": [
+        "axel",
+        "prop_trapeador_amarillo"
+      ],
+      "creator": "CosmiGlow",
+      "rolimons_url": "https://www.rolimons.com/item/132040319519341",
+      "roblox_url": "https://www.roblox.com/catalog/132040319519341",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-5f10f7dd3c98de199a492b3259cf46fd/420/420/FrontAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/132040319519341.png",
+      "local_mesh": "shorts/sh12_reloj_tianguis_pausa_tiempo/meshes/sh12_yellow_mop.obj",
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "short": "sh12_reloj_tianguis_pausa_tiempo"
+    },
+    {
+      "asset_id": 16214594341,
+      "name": "Skateboard",
+      "category": "BackAccessory/Prop",
+      "character_usage": [
+        "prop_patineta_axel_sh15"
+      ],
+      "creator": "Roblox UGC Catalog",
+      "rolimons_url": "https://www.rolimons.com/item/16214594341",
+      "roblox_url": "https://www.roblox.com/catalog/16214594341",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-0299e6ca0846edfb28b2fe2e9885a3b6/420/420/BackAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/16214594341.png",
+      "local_mesh": "shorts/sh15_nadie_puede_correr/meshes (sculpted from official 420x420 thumbnail)",
+      "status": "thumbnail_verified_sculpted_offline"
+    },
+    {
+      "asset_id": 9936378879,
+      "name": "Bee Hive",
+      "category": "Hat/Prop",
+      "character_usage": [
+        "prop_panal_gigante_sh15"
+      ],
+      "creator": "Roblox UGC Catalog",
+      "rolimons_url": "https://www.rolimons.com/item/9936378879",
+      "roblox_url": "https://www.roblox.com/catalog/9936378879",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-0acd7df1760b512651213f7465a36f78/420/420/Hat/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/9936378879.png",
+      "local_mesh": "shorts/sh15_nadie_puede_correr/meshes (sculpted from official 420x420 thumbnail)",
+      "status": "thumbnail_verified_sculpted_offline"
+    },
+    {
+      "asset_id": 10568540282,
+      "name": "Honey Jar",
+      "category": "Hat/Prop",
+      "character_usage": [
+        "prop_frasco_miel_sh15"
+      ],
+      "creator": "Roblox UGC Catalog",
+      "rolimons_url": "https://www.rolimons.com/item/10568540282",
+      "roblox_url": "https://www.roblox.com/catalog/10568540282",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-f9bd5f918186b0f185f6b45331d3727f/420/420/Hat/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/10568540282.png",
+      "local_mesh": "shorts/sh15_nadie_puede_correr/meshes (sculpted from official 420x420 thumbnail)",
+      "status": "thumbnail_verified_sculpted_offline"
+    },
+    {
+      "asset_id": 15666702785,
+      "name": "Soccer Ball",
+      "category": "Hat/Prop",
+      "character_usage": [
+        "prop_balon_axel_sh15"
+      ],
+      "creator": "Roblox UGC Catalog",
+      "rolimons_url": "https://www.rolimons.com/item/15666702785",
+      "roblox_url": "https://www.roblox.com/catalog/15666702785",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-8a0bb137374424957002424236521299/420/420/Hat/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/15666702785.png",
+      "local_mesh": "shorts/sh15_nadie_puede_correr/meshes (sculpted from official 420x420 thumbnail)",
+      "status": "thumbnail_verified_sculpted_offline"
+    },
+    {
+      "asset_id": 119085194172751,
+      "name": "Bee",
+      "category": "Hat/Prop",
+      "character_usage": [
+        "prop_enjambre_abejas_sh15"
+      ],
+      "creator": "Roblox UGC Catalog",
+      "rolimons_url": "https://www.rolimons.com/item/119085194172751",
+      "roblox_url": "https://www.roblox.com/catalog/119085194172751",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-1a68d2767aeed9416d73406c2aad6850/420/420/Hat/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/119085194172751.png",
+      "local_mesh": "shorts/sh15_nadie_puede_correr/meshes (sculpted from official 420x420 thumbnail)",
+      "status": "thumbnail_verified_sculpted_offline"
+    },
+    {
+      "asset_id": 9136261653,
+      "name": "Golden Microphone - 24kGoldn",
+      "category": "BackAccessory/Prop",
+      "creator": "Sony Immersive Music Studios",
+      "rolimons_url": "https://www.rolimons.com/item/9136261653",
+      "roblox_url": "https://www.roblox.com/catalog/9136261653/Golden-Microphone-24kGoldn",
+      "notes": "Micrófono interrogador dorado oficial para el duelo 1v1 del Detector de Mentiras (Short 13).",
+      "character_usage": "Dante / Kiro (Short 13)",
+      "thumbnail_api_state": "Completed",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/9136261653.png",
+      "local_mesh": "shorts/sh13_detector_mentiras_rayo/meshes/sh13_golden_mic.obj",
+      "status": "verified_short13"
+    },
+    {
+      "asset_id": 44116233,
+      "name": "Megaphone",
+      "category": "Gear/Prop",
+      "creator": "Roblox",
+      "rolimons_url": "https://www.rolimons.com/item/44116233",
+      "roblox_url": "https://www.roblox.com/catalog/44116233/Megaphone",
+      "notes": "Megáfono clásico rojo y blanco oficial de Roblox para anuncios del Director Rocco (Short 13).",
+      "character_usage": "Director Rocco (Short 13)",
+      "thumbnail_api_state": "Completed",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/44116233.png",
+      "local_mesh": "shorts/sh13_detector_mentiras_rayo/meshes/sh13_rocco_megaphone.obj",
+      "status": "verified_short13"
+    },
+    {
+      "asset_id": 14514202943,
+      "name": "GOLDEN TICKET",
+      "category": "BackAccessory/Prop",
+      "creator": "lona.",
+      "rolimons_url": "https://www.rolimons.com/item/14514202943",
+      "roblox_url": "https://www.roblox.com/catalog/14514202943/GOLDEN-TICKET",
+      "notes": "Boleto dorado metálico premio Pase Dorado Sin Exámenes Todo El Año (Short 13).",
+      "character_usage": "Premio Pase Dorado Sin Exámenes (Short 13)",
+      "thumbnail_api_state": "Completed",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/14514202943.png",
+      "local_mesh": "shorts/sh13_detector_mentiras_rayo/meshes/sh13_golden_ticket.obj",
+      "status": "verified_short13"
+    },
+    {
+      "asset_id": 16444875952,
+      "name": "Yellow Headphones",
+      "category": "Hat",
+      "creator": "Rockerite Deluxe",
+      "rolimons_url": "https://www.rolimons.com/item/16444875952",
+      "roblox_url": "https://www.roblox.com/catalog/16444875952/Yellow-Headphones",
+      "notes": "Audífonos amarillos antirruido de trueno para el Director Rocco; base del gag de doble sentido (Short 13).",
+      "character_usage": "Director Rocco (Short 13)",
+      "thumbnail_api_state": "Completed",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/16444875952.png",
+      "local_mesh": "shorts/sh13_detector_mentiras_rayo/meshes/sh13_yellow_headphones.obj",
+      "status": "verified_short13"
+    },
+    {
+      "asset_id": 18198391680,
+      "name": "Zeus Lightning Halo⚡",
+      "category": "Hat",
+      "creator": "cscokr",
+      "rolimons_url": "https://www.rolimons.com/item/18198391680",
+      "roblox_url": "https://www.roblox.com/catalog/18198391680/Zeus-Lightning-Halo",
+      "notes": "Halo flotante de relámpagos del Detector de Verdad/Mentira (Short 13).",
+      "character_usage": "Detector de Mentiras 3000 (Short 13)",
+      "thumbnail_api_state": "Completed",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/18198391680.png",
+      "local_mesh": "shorts/sh13_detector_mentiras_rayo/meshes/sh13_zeus_truth_halo.obj",
+      "status": "verified_short13"
+    },
+    {
+      "asset_id": 17897690531,
+      "name": "Pls Donate Meme WhiteBoard",
+      "category": "FrontAccessory/Prop",
+      "character_usage": [
+        "kiro",
+        "prop_pizarron_kiro"
+      ],
+      "creator": "Ahlvie",
+      "rolimons_url": "https://www.rolimons.com/item/17897690531",
+      "roblox_url": "https://www.roblox.com/catalog/17897690531",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-994a4e00ccc9d15c26cef84eb95c7e67/420/420/FrontAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/17897690531.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep06_escuela_cada_palabra_cuesta",
+      "notes": "Mini pizarrón borrable de costo $0 que usa Kiro en Grip durante toda la semana."
+    },
+    {
+      "asset_id": 123703263313326,
+      "name": "Rubber Duck",
+      "category": "Hat/Prop",
+      "character_usage": [
+        "lalo",
+        "kiro",
+        "gael",
+        "prop_patito_hule"
+      ],
+      "creator": "Classic Limiteds",
+      "rolimons_url": "https://www.rolimons.com/item/123703263313326",
+      "roblox_url": "https://www.roblox.com/catalog/123703263313326",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-ef9d1f5742f89115b7260ce1c2676b79/420/420/Hat/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/123703263313326.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep06_escuela_cada_palabra_cuesta",
+      "notes": "Patito de hule chillón de Lalo (comunicación sin palabras) y símbolo del castigo kármico de Gael."
+    },
+    {
+      "asset_id": 14977594235,
+      "name": "Red Beret",
+      "category": "Hat",
+      "character_usage": [
+        "camila"
+      ],
+      "creator": "Sole UGC",
+      "rolimons_url": "https://www.rolimons.com/item/14977594235",
+      "roblox_url": "https://www.roblox.com/catalog/14977594235",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-12d591995b34586ca7cd2152756c56be/420/420/Hat/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/14977594235.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep06_escuela_cada_palabra_cuesta",
+      "notes": "Boina roja de Capitana #1 del Club de Debate para Camila Solís."
+    },
+    {
+      "asset_id": 18526575822,
+      "name": "☆ ꒰ kawaii cyber cat mech collar",
+      "category": "NeckAccessory",
+      "character_usage": [
+        "camila",
+        "gael",
+        "tamara",
+        "beto",
+        "nube",
+        "prop_collar_vox"
+      ],
+      "creator": "eyedoll",
+      "rolimons_url": "https://www.rolimons.com/item/18526575822",
+      "roblox_url": "https://www.roblox.com/catalog/18526575822",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-e384de26f3faa58887c5473cd0dfd0ee/420/420/NeckAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/18526575822.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep06_escuela_cada_palabra_cuesta",
+      "notes": "Base real de catálogo para el collar digital contador de palabras VOX-GOLD."
+    },
+    {
+      "asset_id": 124152161089670,
+      "name": "Pink Phone",
+      "category": "FrontAccessory/Prop",
+      "character_usage": [
+        "tamara",
+        "prop_celular_tamara"
+      ],
+      "creator": "Cabled",
+      "rolimons_url": "https://www.rolimons.com/item/124152161089670",
+      "roblox_url": "https://www.roblox.com/catalog/124152161089670",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-45c701ab1590dc5faecc2f6fe1fc0bd3/420/420/FrontAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/124152161089670.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep06_escuela_cada_palabra_cuesta",
+      "notes": "Celular rosa de transmisión en vivo de Tamara Luxe."
+    },
+    {
+      "asset_id": 98588731108499,
+      "name": "Brown messy fluffy cool boy hair",
+      "category": "HairAccessory",
+      "character_usage": [
+        "lalo"
+      ],
+      "creator": "g_oofus",
+      "rolimons_url": "https://www.rolimons.com/item/98588731108499",
+      "roblox_url": "https://www.roblox.com/catalog/98588731108499",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-3922376cf8e9449827217197e42e34ac/420/420/HairAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/98588731108499.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep06_escuela_cada_palabra_cuesta",
+      "notes": "Cabello castaño esponjoso de Lalo (hermanito 7 años, escala 0.68x Blocky R6)."
+    },
+    {
+      "asset_id": 13917246765,
+      "name": "White Neck Bandage",
+      "category": "NeckAccessory",
+      "character_usage": [
+        "lalo"
+      ],
+      "creator": "Eye",
+      "rolimons_url": "https://www.rolimons.com/item/13917246765",
+      "roblox_url": "https://www.roblox.com/catalog/13917246765",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-6094e55374fe1663a31f671b296edbd3/420/420/NeckAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/13917246765.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep06_escuela_cada_palabra_cuesta",
+      "notes": "Venda médica blanca post-cirugía de garganta de Lalo."
+    },
+    {
+      "asset_id": 128421977777424,
+      "name": "red hotel bellhop hat",
+      "category": "Hat",
+      "character_usage": [
+        "beto",
+        "marco"
+      ],
+      "creator": "天使同盟 -Angel Alliance-",
+      "rolimons_url": "https://www.rolimons.com/item/128421977777424",
+      "roblox_url": "https://www.roblox.com/catalog/128421977777424",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-d23e42f60dc70f6f9f8814c5c9e31d32/420/420/Hat/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/128421977777424.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep07_hotel_cero_estrellas",
+      "notes": "Gorra roja de botones de hotel para Beto (botones estrella) y castigo final de Marco Imperial."
+    },
+    {
+      "asset_id": 97691664196712,
+      "name": "Suitcase",
+      "category": "WaistAccessory",
+      "character_usage": [
+        "rocco",
+        "beto",
+        "kiro"
+      ],
+      "creator": "DuckXander",
+      "rolimons_url": "https://www.rolimons.com/item/97691664196712",
+      "roblox_url": "https://www.roblox.com/catalog/97691664196712",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-6d9f256091433e17fd75936a4209464b/420/420/WaistAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/97691664196712.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep07_hotel_cero_estrellas",
+      "notes": "Maleta vintage gastada del huésped misterioso Don Rocco (Inspector Mundial Señor Estrella) y equipaje de huéspedes."
+    },
+    {
+      "asset_id": 4878650588,
+      "name": "Radient Golden Key",
+      "category": "BackAccessory",
+      "character_usage": [
+        "kiro",
+        "rocco",
+        "elena"
+      ],
+      "creator": "Aotrou",
+      "rolimons_url": "https://www.rolimons.com/item/4878650588",
+      "roblox_url": "https://www.roblox.com/catalog/4878650588",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-919bf986aff5b636e9d7837f3686e433/420/420/BackAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/4878650588.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep07_hotel_cero_estrellas",
+      "notes": "Llave dorada de la Habitación #1 que Kiro entrega con orgullo a Don Rocco en el Hotel 0 Estrellas."
+    },
+    {
+      "asset_id": 88587301429699,
+      "name": "Gold Pile of Coins",
+      "category": "WaistAccessory",
+      "character_usage": [
+        "kiro",
+        "marco",
+        "maximo"
+      ],
+      "creator": "Cool Untapped UGC",
+      "rolimons_url": "https://www.rolimons.com/item/88587301429699",
+      "roblox_url": "https://www.roblox.com/catalog/88587301429699",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-fe51fee5e921c6b5578fc95074bd454a/420/420/WaistAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/88587301429699.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep07_hotel_cero_estrellas",
+      "notes": "Moneda dorada de $1 peso con la que humillan a Kiro al inicio y que Kiro le devuelve de propina a Marco al final."
+    },
+    {
+      "asset_id": 17559544462,
+      "name": "Black Holdable Clipboard: The petition",
+      "category": "FrontAccessory",
+      "character_usage": [
+        "rocco",
+        "elena"
+      ],
+      "creator": "The Birbhouse",
+      "rolimons_url": "https://www.rolimons.com/item/17559544462",
+      "roblox_url": "https://www.roblox.com/catalog/17559544462",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-005ad4ace3940208560c91d42ba1a35d/420/420/FrontAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/17559544462.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep07_hotel_cero_estrellas",
+      "notes": "Tabla de evaluación oficial del Inspector Mundial Señor Estrella y lista de reservaciones de Elena."
+    },
+    {
+      "asset_id": 11287819384,
+      "name": "Mini Cucarachoxi (Roach)",
+      "category": "ShoulderAccessory",
+      "character_usage": [
+        "marco",
+        "kiro"
+      ],
+      "creator": "RoxiiiCakeee",
+      "rolimons_url": "https://www.rolimons.com/item/11287819384",
+      "roblox_url": "https://www.roblox.com/catalog/11287819384",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-0646c05c8389445894026c4699991bd6/420/420/ShoulderAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/11287819384.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep07_hotel_cero_estrellas",
+      "notes": "Cucaracha de plástico con código de barras VIP del Hotel Imperial que Marco intenta plantar en la cocina de la Abuela Meche."
+    },
+    {
+      "asset_id": 78616601269990,
+      "name": "Hot Cocoa Mug",
+      "category": "Hat",
+      "character_usage": [
+        "meche",
+        "rocco",
+        "tita",
+        "kiro"
+      ],
+      "creator": "mοrt",
+      "rolimons_url": "https://www.rolimons.com/item/78616601269990",
+      "roblox_url": "https://www.roblox.com/catalog/78616601269990",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-c7e5d32a4131aea384ccc58db1e05505/420/420/Hat/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/78616601269990.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep07_hotel_cero_estrellas",
+      "notes": "Taza de chocolate caliente con bombones y vapor humeante de la Abuela Meche en Posada Brisa 0 Estrellas."
+    },
+    {
+      "asset_id": 93695275544108,
+      "name": "Nozomi Train Conductor Cap w/ Medal",
+      "category": "Hat",
+      "character_usage": [
+        "valeria",
+        "victor"
+      ],
+      "creator": "Sleepless Archive",
+      "rolimons_url": "https://www.rolimons.com/item/93695275544108",
+      "roblox_url": "https://www.roblox.com/catalog/93695275544108",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-8fac2c036340acfdde748d33b0d3f8e4/420/420/Hat/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/93695275544108.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep08_tren_millonario_vagon_cero",
+      "notes": "Gorra oficial azul marino y oro de maquinista/conductor del Expreso Aurora para Valeria Riel y Don Víctor."
+    },
+    {
+      "asset_id": 111045754479220,
+      "name": "ROBBY - Wrench",
+      "category": "WaistAccessory",
+      "character_usage": [
+        "kiro",
+        "valeria"
+      ],
+      "creator": "Solstice's Classroom",
+      "rolimons_url": "https://www.rolimons.com/item/111045754479220",
+      "roblox_url": "https://www.roblox.com/catalog/111045754479220",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-97549803e736c577ec478c2c8e54bf9e/420/420/WaistAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/111045754479220.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep08_tren_millonario_vagon_cero",
+      "notes": "Llave maestra dorada del Freno Magnético 1992 con la que Kiro y Valeria detienen el tren sin frenos."
+    },
+    {
+      "asset_id": 17669538261,
+      "name": "Classy Silver Pocket Watch",
+      "category": "FrontAccessory",
+      "character_usage": [
+        "rocco"
+      ],
+      "creator": "Formalitat | Formal Attire & UGC",
+      "rolimons_url": "https://www.rolimons.com/item/17669538261",
+      "roblox_url": "https://www.roblox.com/catalog/17669538261",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-b9f62afb6d0c3ae9a60ef4e286047f82/420/420/FrontAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/17669538261.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep08_tren_millonario_vagon_cero",
+      "notes": "Reloj de bolsillo clásico del Comisionado Nacional Ferroviario Don Rocco."
+    },
+    {
+      "asset_id": 7747978279,
+      "name": "Lantern",
+      "category": "WaistAccessory",
+      "character_usage": [
+        "kiro",
+        "valeria",
+        "beto",
+        "nube"
+      ],
+      "creator": "FileSaved",
+      "rolimons_url": "https://www.rolimons.com/item/7747978279",
+      "roblox_url": "https://www.roblox.com/catalog/7747978279",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-6ef633cf0d3f90ed08b665ae2f793219/420/420/WaistAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/7747978279.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep08_tren_millonario_vagon_cero",
+      "notes": "Farol térmico cálido que ilumina el Vagón Cero y guía el rescate en el Paso del Cóndor."
+    },
+    {
+      "asset_id": 15557836397,
+      "name": "Northpole Express Ticket",
+      "category": "FrontAccessory",
+      "character_usage": [
+        "kiro",
+        "valeria",
+        "bruno"
+      ],
+      "creator": "Zoopies Christmas",
+      "rolimons_url": "https://www.rolimons.com/item/15557836397",
+      "roblox_url": "https://www.roblox.com/catalog/15557836397",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-866c871f085fc3e656d39f0c65ef60bf/420/420/FrontAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/15557836397.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep08_tren_millonario_vagon_cero",
+      "notes": "Boleto económico de $5 pesos y Pase Platino Vitalicio de Co-Capitanes Kiro & Valeria."
+    },
+    {
+      "asset_id": 70775397062215,
+      "name": "Toy Train",
+      "category": "BackAccessory",
+      "character_usage": [
+        "nico",
+        "kiro"
+      ],
+      "creator": "purloin",
+      "rolimons_url": "https://www.rolimons.com/item/70775397062215",
+      "roblox_url": "https://www.roblox.com/catalog/70775397062215",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-7d0b80d7d435e800a9300421eb8f8473/420/420/BackAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/70775397062215.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep08_tren_millonario_vagon_cero",
+      "notes": "Trenecito de madera favorito del pequeño Nico (7 años, escala 0.68x Blocky R6)."
+    },
+    {
+      "asset_id": 13774458286,
+      "name": "Glazed Cinnamon Roll",
+      "category": "FaceAccessory",
+      "character_usage": [
+        "clara",
+        "miranda",
+        "nico"
+      ],
+      "creator": "The Berry Fields",
+      "rolimons_url": "https://www.rolimons.com/item/13774458286",
+      "roblox_url": "https://www.roblox.com/catalog/13774458286",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-9ec2813ab5724ccb1e857d966adeccea/420/420/FaceAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/13774458286.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep08_tren_millonario_vagon_cero",
+      "notes": "Roles de canela glaseados recién horneados por Doña Clara en la estufa del Vagón Cero."
+    },
+    {
+      "asset_id": 7192549218,
+      "name": "Leather Jacket - Black",
+      "category": "Clothing/Jacket",
+      "character_usage": [
+        "roma"
+      ],
+      "creator": "Roblox",
+      "rolimons_url": "https://www.rolimons.com/item/7192549218",
+      "roblox_url": "https://www.roblox.com/catalog/7192549218",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-ea42aac7b503ad7cd050bb77c9f57a87/420/420/JacketAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/7192549218.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep09_detras_del_super_ep01",
+      "notes": "Chamarra de cuero negra oficial para Lucía en su faceta fuera de turno 'Roma' detrás del súper."
+    },
+    {
+      "asset_id": 98669274397338,
+      "name": "Taro Sakamoto Apron Green 1.0 (Front)",
+      "category": "FrontAccessory",
+      "character_usage": [
+        "mora"
+      ],
+      "creator": "Debi Anime",
+      "rolimons_url": "https://www.rolimons.com/item/98669274397338",
+      "roblox_url": "https://www.roblox.com/catalog/98669274397338",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-66e3b223b264d2557abea5f777f3a0a2/420/420/FrontAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/98669274397338.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep09_detras_del_super_ep01",
+      "notes": "Mandil verde clásico 1.0 de cajera de Súper Estrella 24H para Lucía Mora en Caja #2."
+    },
+    {
+      "asset_id": 78126570274482,
+      "name": "1.0 R6 Girl Green Apron",
+      "category": "BackAccessory",
+      "character_usage": [
+        "mora",
+        "jefa_olga"
+      ],
+      "creator": "SKYELINE CUSTOMS",
+      "rolimons_url": "https://www.rolimons.com/item/78126570274482",
+      "roblox_url": "https://www.roblox.com/catalog/78126570274482",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-8d3361ec28810641589c9483bc0302cb/420/420/BackAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/78126570274482.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep09_detras_del_super_ep01",
+      "notes": "Variante verde R6 1.0 de mandil de supermercado para uniforme de Súper Estrella 24H."
+    },
+    {
+      "asset_id": 107512134742520,
+      "name": "Trendy Black Lollipop in Mouth",
+      "category": "FaceAccessory",
+      "character_usage": [
+        "roma",
+        "kiro",
+        "prop_paleta_cereza"
+      ],
+      "creator": "Malevolent Creations",
+      "rolimons_url": "https://www.rolimons.com/item/107512134742520",
+      "roblox_url": "https://www.roblox.com/catalog/107512134742520",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-5f21867d6335caacb603623c1576cd84/420/420/FaceAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/107512134742520.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep09_detras_del_super_ep01",
+      "notes": "Paleta Estrella de cereza negra del ritual nocturno 100% monetizable (vapor a 6°C sin tabaco)."
+    },
+    {
+      "asset_id": 80709569128936,
+      "name": "Black Choker",
+      "category": "NeckAccessory",
+      "character_usage": [
+        "roma"
+      ],
+      "creator": "FRØ/SEN STUDIO",
+      "rolimons_url": "https://www.rolimons.com/item/80709569128936",
+      "roblox_url": "https://www.roblox.com/catalog/80709569128936",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-5c43887872a1a4b28aa7b0ed87236b9f/420/420/NeckAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/80709569128936.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep09_detras_del_super_ep01",
+      "notes": "Gargantilla negra minimalista que define el contraste visual de 'Roma' frente al uniforme de Caja #2."
+    },
+    {
+      "asset_id": 17171392369,
+      "name": "Silver Hoop Earrings",
+      "category": "FaceAccessory",
+      "character_usage": [
+        "roma"
+      ],
+      "creator": "Chainz UGC!",
+      "rolimons_url": "https://www.rolimons.com/item/17171392369",
+      "roblox_url": "https://www.roblox.com/catalog/17171392369",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-997b853c94b750ec6e89b48516891b26/420/420/FaceAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/17171392369.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep09_detras_del_super_ep01",
+      "notes": "Arracadas plateadas firma de 'Roma' al soltarse la trenza y salir al callejón trasero."
+    },
+    {
+      "asset_id": 120794264096272,
+      "name": "Black Coffee Holdable",
+      "category": "FrontAccessory/Prop",
+      "character_usage": [
+        "kiro",
+        "roma",
+        "prop_vaso_cafe_vapor"
+      ],
+      "creator": "DuckXander Easter",
+      "rolimons_url": "https://www.rolimons.com/item/120794264096272",
+      "roblox_url": "https://www.roblox.com/catalog/120794264096272",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-ccc62c743111be83ba4c7f1ccb7b8c20/420/420/ShirtAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/120794264096272.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep09_detras_del_super_ep01",
+      "notes": "Vaso de café caliente humeante en Grip del ritual nocturno 'echar humo' a 6°C detrás del súper."
+    },
+    {
+      "asset_id": 13160531437,
+      "name": "Shopping Basket",
+      "category": "FrontAccessory/Prop",
+      "character_usage": [
+        "kiro",
+        "prop_canasta_super"
+      ],
+      "creator": "Lee991014",
+      "rolimons_url": "https://www.rolimons.com/item/13160531437",
+      "roblox_url": "https://www.roblox.com/catalog/13160531437",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-965837e07df2f7956353eee087a494a0/420/420/FrontAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/13160531437.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep09_detras_del_super_ep01",
+      "notes": "Canasta de compras de Súper Estrella 24H para Kiro y clientes nocturnos."
+    },
+    {
+      "asset_id": 80799229183165,
+      "name": "Japanese milk bread convenience grocery Bag 1.0",
+      "category": "BackAccessory/Prop",
+      "character_usage": [
+        "kiro",
+        "beto",
+        "prop_bolsa_pan_leche"
+      ],
+      "creator": "Heisei trinkets",
+      "rolimons_url": "https://www.rolimons.com/item/80799229183165",
+      "roblox_url": "https://www.roblox.com/catalog/80799229183165",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-ffefd2fe554033704652af8a713317d0/420/420/BackAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/80799229183165.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep09_detras_del_super_ep01",
+      "notes": "Bolsa de pan de leche del súper (gag recurrente: Kiro compra 5 bolsas por semana para ver Caja #2)."
+    },
+    {
+      "asset_id": 94945587338731,
+      "name": "Clear Modern Minimalist Umbrella",
+      "category": "BackAccessory/Prop",
+      "character_usage": [
+        "roma",
+        "kiro",
+        "prop_paraguas_transparente"
+      ],
+      "creator": "luminfur",
+      "rolimons_url": "https://www.rolimons.com/item/94945587338731",
+      "roblox_url": "https://www.roblox.com/catalog/94945587338731",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-01e54afb9fff671d71a5d23fd153a257/420/420/BackAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/94945587338731.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep10_detras_del_super_ep02",
+      "notes": "Paraguas transparente estilo konbini que Roma comparte con Kiro bajo la tormenta de 4°C."
+    },
+    {
+      "asset_id": 18209714930,
+      "name": "little sad cat in cardboard box",
+      "category": "BackAccessory/Prop",
+      "character_usage": [
+        "kiro",
+        "roma",
+        "prop_caja_croqueta"
+      ],
+      "creator": "im a doll",
+      "rolimons_url": "https://www.rolimons.com/item/18209714930",
+      "roblox_url": "https://www.roblox.com/catalog/18209714930",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-0d4de71ae185d52e3368fa95b2e01ccd/420/420/BackAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/18209714930.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep10_detras_del_super_ep02",
+      "notes": "Caja seca de cartón para rescatar y abrigar al gatito Croqueta de la alcantarilla."
+    },
+    {
+      "asset_id": 113186252239571,
+      "name": "Towel",
+      "category": "NeckAccessory",
+      "character_usage": [
+        "roma",
+        "jefa_olga",
+        "prop_toalla_blanca"
+      ],
+      "creator": "DISTRICT2K",
+      "rolimons_url": "https://www.rolimons.com/item/113186252239571",
+      "roblox_url": "https://www.roblox.com/catalog/113186252239571",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-53702e75ace2a3424e76cc1f8de55f18/420/420/NeckAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/113186252239571.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep10_detras_del_super_ep02",
+      "notes": "Toalla blanca seca que Doña Olga pasa por la ventanilla tras rescatar a Croqueta bajo la lluvia."
+    },
+    {
+      "asset_id": 14501193510,
+      "name": "Officer Cap",
+      "category": "Hat",
+      "character_usage": [
+        "vargas"
+      ],
+      "creator": "UGC Mega Store",
+      "rolimons_url": "https://www.rolimons.com/item/14501193510",
+      "roblox_url": "https://www.roblox.com/catalog/14501193510",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-52275cdc77a6f245847ce297bb7d5631/420/420/Hat/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/14501193510.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep10_detras_del_super_ep02",
+      "notes": "Gorra azul marino con insignia dorada del Inspector Regional Bruno Vargas."
+    },
+    {
+      "asset_id": 91631185741111,
+      "name": "Mr. Hatbot Inspector Glasses",
+      "category": "FaceAccessory",
+      "character_usage": [
+        "vargas"
+      ],
+      "creator": "NeaRouT",
+      "rolimons_url": "https://www.rolimons.com/item/91631185741111",
+      "roblox_url": "https://www.roblox.com/catalog/91631185741111",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-3ed8ba234120d6abf98ac51f980c8148/420/420/FaceAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/91631185741111.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep10_detras_del_super_ep02",
+      "notes": "Lentes rectangulares metálicos estrictos del Inspector Regional Bruno Vargas."
+    },
+    {
+      "asset_id": 14957067761,
+      "name": "Navy Captain",
+      "category": "Shirt",
+      "character_usage": [
+        "vargas"
+      ],
+      "creator": "~ Imperial Ranks ~",
+      "rolimons_url": "https://www.rolimons.com/item/14957067761",
+      "roblox_url": "https://www.roblox.com/catalog/14957067761",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://t1.rbxcdn.com/180DAY-09a681dcbc4a3a5c532bd3ff27ba9cb9",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/14957067761.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep10_detras_del_super_ep02",
+      "notes": "Referencia de saco/gabardina azul marino oficial 1024x1024 HD para Inspector Vargas."
+    },
+    {
+      "asset_id": 134021740657707,
+      "name": "Flashlight",
+      "category": "Gear/Prop",
+      "character_usage": [
+        "kiro",
+        "prop_linterna_tormenta"
+      ],
+      "creator": "Cloudnine UGC",
+      "rolimons_url": "https://www.rolimons.com/item/134021740657707",
+      "roblox_url": "https://www.roblox.com/catalog/134021740657707",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-b533202a0bb4f9ce1b51095c46f92707/420/420/ShoulderAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/134021740657707.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep10_detras_del_super_ep02",
+      "notes": "Linterna nocturna de rescate usada por Kiro para localizar a Croqueta en la alcantarilla."
+    },
+    {
+      "asset_id": 97747102911952,
+      "name": "ancient yabujin silver dragon key padlock charm",
+      "category": "FaceAccessory/Prop",
+      "character_usage": [
+        "vargas",
+        "prop_candado_clausura"
+      ],
+      "creator": "Moonylit",
+      "rolimons_url": "https://www.rolimons.com/item/97747102911952",
+      "roblox_url": "https://www.roblox.com/catalog/97747102911952",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-ca8fbcee4cc3eb05c6e471b65e76d1c5/420/420/FaceAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/97747102911952.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep10_detras_del_super_ep02",
+      "notes": "Candado metálico plateado con el que Vargas intenta clausurar el toldo de empleados."
+    },
+    {
+      "asset_id": 14318713535,
+      "name": "Blonde Messy Anime Hair",
+      "category": "HairAccessory",
+      "character_usage": [
+        "kevin"
+      ],
+      "creator": "Debi UGC",
+      "rolimons_url": "https://www.rolimons.com/item/14318713535",
+      "roblox_url": "https://www.roblox.com/catalog/14318713535",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-50bda1917c5b6ecdec8bd95f77f9974f/420/420/FaceAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/14318713535.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep11_detras_del_super_ep03",
+      "notes": "Cabello rubio anime despeinado de Kevin Dorado (Cajero #1 estrella y rival tramposo)."
+    },
+    {
+      "asset_id": 12576300926,
+      "name": "red bow tie",
+      "category": "NeckAccessory",
+      "character_usage": [
+        "kevin"
+      ],
+      "creator": "WhoseTrade",
+      "rolimons_url": "https://www.rolimons.com/item/12576300926",
+      "roblox_url": "https://www.roblox.com/catalog/12576300926",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-0cac3deefd4da7101beeb0fe3aba0cd0/420/420/NeckAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/12576300926.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep11_detras_del_super_ep03",
+      "notes": "Moño rojo llamativo del uniforme de Cajero #1 de Kevin Dorado."
+    },
+    {
+      "asset_id": 71081401765041,
+      "name": "OOO SCANNER",
+      "category": "Gear/Prop",
+      "character_usage": [
+        "mora",
+        "kevin",
+        "prop_escaner_caja"
+      ],
+      "creator": "Henshin Regenesis",
+      "rolimons_url": "https://www.rolimons.com/item/71081401765041",
+      "roblox_url": "https://www.roblox.com/catalog/71081401765041",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-9ae77088d09e4fdf0083af5e8235b330/420/420/WaistAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/71081401765041.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep11_detras_del_super_ep03",
+      "notes": "Escáner láser de códigos de barras de Caja #2 saboteado con cinta polarizada."
+    },
+    {
+      "asset_id": 10013081070,
+      "name": "Cute Drawing Tablet",
+      "category": "FrontAccessory/Prop",
+      "character_usage": [
+        "mora",
+        "beto",
+        "kevin",
+        "prop_tablet_votos"
+      ],
+      "creator": "StrapCode",
+      "rolimons_url": "https://www.rolimons.com/item/10013081070",
+      "roblox_url": "https://www.roblox.com/catalog/10013081070",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-880ac056d549dcf763e0e7735a5a59c9/420/420/WaistAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/10013081070.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep11_detras_del_super_ep03",
+      "notes": "Tablet de diseño nocturno de Lucía Mora y tablero de auditoría QR de Beto/Kevin."
+    },
+    {
+      "asset_id": 136580180187098,
+      "name": "Gold Medal",
+      "category": "NeckAccessory/Prop",
+      "character_usage": [
+        "mora",
+        "kevin",
+        "jefa_olga",
+        "prop_medalla_oro"
+      ],
+      "creator": "plàtan",
+      "rolimons_url": "https://www.rolimons.com/item/136580180187098",
+      "roblox_url": "https://www.roblox.com/catalog/136580180187098",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-ced4d5adf526eafea0e03091703802f8/420/420/NeckAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/136580180187098.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep11_detras_del_super_ep03",
+      "notes": "Medalla de oro oficial del concurso Sonrisa del Mes en Súper Estrella 24H."
+    },
+    {
+      "asset_id": 130646442619849,
+      "name": "Magnifying Glass",
+      "category": "Gear/Prop",
+      "character_usage": [
+        "kiro",
+        "prop_lupa_detective"
+      ],
+      "creator": "EmptyCase Studio",
+      "rolimons_url": "https://www.rolimons.com/item/130646442619849",
+      "roblox_url": "https://www.roblox.com/catalog/130646442619849",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-c08e832a36c96ad0cfb22669625db11a/420/420/FaceAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/130646442619849.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep11_detras_del_super_ep03",
+      "notes": "Lupa de detective de Kiro para descubrir la cinta polarizada en el escáner de Caja #2."
+    },
+    {
+      "asset_id": 118045508124489,
+      "name": "Love Letter With Ribbon White",
+      "category": "FrontAccessory/Prop",
+      "character_usage": [
+        "jefa_olga",
+        "mora",
+        "prop_sobre_bono"
+      ],
+      "creator": "kiri's UGC",
+      "rolimons_url": "https://www.rolimons.com/item/118045508124489",
+      "roblox_url": "https://www.roblox.com/catalog/118045508124489",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-f6a8f4d202d625fefce5c3137215f0e3/420/420/FaceAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/118045508124489.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep11_detras_del_super_ep03",
+      "notes": "Sobre blanco con listón del bono de $15,000 para la colegiatura nocturna de Lucía Mora."
+    },
+    {
+      "asset_id": 15303556713,
+      "name": "Messy Middle Part White Hair - White",
+      "category": "HairAccessory",
+      "character_usage": [
+        "dario"
+      ],
+      "creator": "Hair Haven",
+      "rolimons_url": "https://www.rolimons.com/item/15303556713",
+      "roblox_url": "https://www.roblox.com/catalog/15303556713",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-df03b067622b4d2992cc078ceb26797d/420/420/FaceAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/15303556713.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep12_detras_del_super_ep04",
+      "notes": "Cabello plateado-blanco con raya en medio del Auditor Nocturno Darío Cero."
+    },
+    {
+      "asset_id": 109231086292577,
+      "name": "Black Tactical Earpiece",
+      "category": "Hat",
+      "character_usage": [
+        "dario"
+      ],
+      "creator": "Arnamco | ACG",
+      "rolimons_url": "https://www.rolimons.com/item/109231086292577",
+      "roblox_url": "https://www.roblox.com/catalog/109231086292577",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-2cc5b58ddd62347fcab197171d705a3c/420/420/Hat/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/109231086292577.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep12_detras_del_super_ep04",
+      "notes": "Audífono Bluetooth táctico de Darío Cero conectado en vivo con el Lic. Gómez."
+    },
+    {
+      "asset_id": 90006639886631,
+      "name": "BLF™ Safety Vest - Contractor [1.0]",
+      "category": "FrontAccessory",
+      "character_usage": [
+        "dario"
+      ],
+      "creator": "Blue Line Factory",
+      "rolimons_url": "https://www.rolimons.com/item/90006639886631",
+      "roblox_url": "https://www.roblox.com/catalog/90006639886631",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-eb9ad5070c13e16f3bc3ed890834e588/420/420/FrontAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/90006639886631.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep12_detras_del_super_ep04",
+      "notes": "Referencia de chaleco reflectante de auditor de bodega para Darío Cero."
+    },
+    {
+      "asset_id": 13805973281,
+      "name": "Cardboard Box",
+      "category": "Hat/Prop",
+      "character_usage": [
+        "kiro",
+        "beto",
+        "dario",
+        "prop_caja_inventario"
+      ],
+      "creator": "BoxBloxes",
+      "rolimons_url": "https://www.rolimons.com/item/13805973281",
+      "roblox_url": "https://www.roblox.com/catalog/13805973281",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-eb69ad49ddbcaed60b6fa6081c8f3950/420/420/Hat/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/13805973281.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep12_detras_del_super_ep04",
+      "notes": "Caja sellada de inventario LOTE #A-04 ocultada detrás de la lona por Darío Cero."
+    },
+    {
+      "asset_id": 14328967427,
+      "name": "Cozy Blanket Green 3.0",
+      "category": "BackAccessory/Prop",
+      "character_usage": [
+        "roma",
+        "kiro",
+        "prop_manta_termica"
+      ],
+      "creator": "Add+",
+      "rolimons_url": "https://www.rolimons.com/item/14328967427",
+      "roblox_url": "https://www.roblox.com/catalog/14328967427",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-f927f4464e4786e8378cb616d4df9389/420/420/BackAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/14328967427.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep12_detras_del_super_ep04",
+      "notes": "Manta térmica verde de Súper Estrella con la que Roma abriga a Kiro dormido en su hombro."
+    },
+    {
+      "asset_id": 96080548118315,
+      "name": "Zzz Sleeping Bubble Anime Comics ",
+      "category": "FaceAccessory/Prop",
+      "character_usage": [
+        "kiro"
+      ],
+      "creator": "Only Costumes",
+      "rolimons_url": "https://www.rolimons.com/item/96080548118315",
+      "roblox_url": "https://www.roblox.com/catalog/96080548118315",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-3255bea6d3b644cd2a5050278fab2d4c/420/420/FaceAccessory/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/96080548118315.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
+      "episode": "ep12_detras_del_super_ep04",
+      "notes": "Burbujas cómicas Zzz sobre Kiro mientras duerme 40 minutos en el hombro de Roma."
     }
   ]
 }
