@@ -69,16 +69,17 @@ Crear en la carpeta del Short/episodio un archivo `story_dev.md` con estas 6 pie
 
 | Métrica | Short (E1/E2) | Short Estilo 3 | Largo |
 | :-- | :-: | :-: | :-: |
-| Palabras por minuto estimadas | `150–185` | `150–195` | `140–175` |
+| Palabras por minuto estimadas | `175–225` | `185–235` | `145–190` |
 | % palabras de voz en off de Kiro (`direct_dialogue=False`) | `≤ 55 %` | `≤ 92 %` (`≥ 2` micro-diálogos directos) | `≤ 45 %` |
 | Oraciones `> 18` palabras | `0` | `≤ 3 %` | `≤ 3 %` |
 | Densidad de números/unidades | `≤ 3 %` | `≤ 4.5 %` | `≤ 1.5 %` |
-| Palabras del gancho (bloque 1) | `≤ 25` | `≤ 28` | `≤ 45` |
+| Palabras del gancho (bloque 1) y pausas | `≤ 25` (`0` `<short pause>`) | `≤ 28` (`0` `<short pause>`) | `≤ 45` |
+| Elenco secundario rotativo (sin `dante/rocco/mia/beto/nube`) | Opcional | **Obligatorio (`0` recurrentes)** | — |
 | Separación máxima entre bloques con gag (`<laugh>`, `gag`, `runner`) | `≤ 12 s` | `≤ 20 s` | `≤ 45 s` |
 | Spoiler del pago (objeto del clímax antes de su siembra) | `0` | `0` | `0` |
 | Frases de anticipación (*"ni yo sabía"*, *"antes de que veas"*) | `0` | `0` | `0` |
 | Personaje recurrente con `< 4` líneas | — | — | `0` |
-| Cierre CTA | `"Suscríbete y comenta …?"` | CTA temático con `"suscríbete"` (o poético en `3C`) | obligatorio (pregunta) |
+| Cierre CTA | `≤ 10` pal. (`≤ 1.8 s`) | `≤ 10` pal. en `3A/3B/3D`; **`0 s` sin CTA en `3C`** | obligatorio (pregunta) |
 
 **Campos opcionales en `script_XX.json` que el linter aprovecha:** `"beat"` (`hook`, `setup`, `escalation`, `midpoint`, `low_point`, `climax`, `button`, `cta`; y en Estilo 3: `rule_hook`, `newcomer_break`, `twist`, `payoff`), `"gag": true`, `"runner": "<id>"`, `"setup_of": "<payoff_id>"`, `"payoff_of": "<payoff_id>"`. Además, a nivel de guion se puede declarar `{"meta": {"format": "short"|"short_estilo3"|"long", "subvariant": "3A"|"3B"|"3C"|"3D", "payoffs": {"<id>": ["gomita", ...]}}, "blocks": [...]}`.
 

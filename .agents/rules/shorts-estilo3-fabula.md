@@ -15,7 +15,7 @@ description: "Regla permanente para YouTube Shorts Estilo 3 de Kiro Blox (Fábul
 
 ## 1. Identidad del Estilo 3, Sub-variantes y Filtro Anti-Flop
 
-- **Duración objetivo:** **`105–155 s`** (`~290–430 palabras`, ritmo **`150–195 ppm`**; *sweet spot* `115–135 s`, extendible hasta `155 s` en arcos de *exploit* económico o infiltración con contador).
+- **Duración y ritmo objetivo:** **`105–155 s`** (`~340–460 palabras`, ritmo **`185–235 ppm`**, *sweet spot* **`200–215 ppm`**, cero silencios muertos entre bloques; `110–135 s` ideal, extendible hasta `155 s` en arcos de *exploit* o infiltración con contador). **Prohibido** `<short pause>` en el bloque 1 (`0:00–0:03`).
 - **Premisa cero lore:** se entiende en 2 segundos sin conocer el canal. Prohibido mencionar gremios, rangos o continuidad de episodios largos.
 - **Alternar entre las 4 sub-variantes probadas** para evitar historias repetitivas:
 
@@ -62,9 +62,12 @@ Rechaza cualquier premisa que caiga en estas 4 trampas medidas por debajo de `1.
 
 ## 4. Estándar Visual y Sonoro (100 % Motor V8 — CERO Rebajar Animación)
 
-- **Prohibido copiar la animación plana de las referencias:** el Estilo 3 adopta la **arquitectura de guion** y la **claridad de puesta en escena**, pero se renderiza siempre con la calidad completa del **Motor Roblox Studio V8**:
-  - `1080×1920 @ 30 fps`, *Roblox Future Lighting*, godrays, sombras Poisson `2048`/`4096`, SSAO, DoF bokeh, ángulos dinámicos `3/4`, poses *Moon Animator*, props héroe esculpidos en `Grip` y doble compuerta `verify_no_collisions` + `verify_no_camera_occlusions`.
-  - Portada GPU Ultra (`4096` sombras, cero *speedlines* en caras) y paquete limpio local `shorts/Short_XX_<Nombre>/`.
+- **Prohibido copiar la animación plana de las referencias:** el Estilo 3 adopta la **arquitectura de guion**, el **ritmo ágil (`200–215 ppm`)** y la **pantalla limpia**, pero se renderiza siempre con la calidad completa del **Motor Roblox Studio V8.5**:
+  - `1080×1920 @ 30 fps`, *Roblox Future Lighting*, godrays, sombras Poisson `2048`/`4096`, SSAO, DoF bokeh, ángulos dinámicos `3/4` (`|yaw| >= 18°`), poses *Moon Animator*, props héroe esculpidos en `Grip` y **quíntuple compuerta** (`verify_no_collisions` + `verify_no_camera_occlusions` + `verify_hero_facing_camera` + `verify_not_flat_frontal` + `verify_overlay_bounds`).
+  - **Cero barra HUD fija superior y cero `draw_nametag`:** pantalla 100 % limpia; solo **contadores diegéticos flotantes o 3D** (`0`, `800 m`, `HUMANOS RESTANTES: 1`) cuando la regla sea numérica.
+  - **Subtítulos V8.5 agrupados (`1–3` palabras, `≤ 16` chars):** sin conectores sueltos (`"en"` en `0:00`), blanco `#FFFFFF`, rojo `#FF3B3B` y dorado `#FFD166` en revelaciones `3C`.
+  - **Cierres sin caída final:** CTA-juego `≤ 1.8 s` (`≤ 10` palabras) en `3A/3B/3D`; **corte en seco `0.0 s` sin CTA verbal ni botón rojo `SUSCRÍBETE`** en `3C`.
+  - Portada GPU Ultra (`4096` sombras, cero *speedlines* en caras, cero spoilers del giro, título despejado de la caja superior derecha de Shorts) y paquete limpio local `shorts/Short_XX_<Nombre>/`.
 - **Claridad visual narrativa (qué SÍ tomamos de puesta en escena):**
   - En `0:00`, incluir siempre una **señal física, letrero o prop obvio de la regla** junto a la acción absurda.
   - Usar códigos de color claros en props clave (ej. gorra verde vs. sombrero rojo) y 1 prop solitario en el suelo tras cada desaparición.

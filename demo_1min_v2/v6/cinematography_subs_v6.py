@@ -48,9 +48,10 @@ FONT_DISP = os.path.join(FONT_DIR, "bahnschrift.ttf")
 FONT_BAAM = os.path.join(FONT_DIR, "ariblk.ttf")
 FONT_FALLBACK = os.path.join(FONT_DIR, "arialbd.ttf")
 
-# Baam (@Baamcito) vibrant sticker palette
+# Baam (@Baamcito) + Estilo 3 vibrant sticker palette
 BAAM_WHITE = (255, 255, 255)
 BAAM_RED = (255, 59, 59)       # #FF3B3B punch red
+BAAM_GOLD = (255, 209, 102)    # #FFD166 emotional 3C revelation gold
 BAAM_YELLOW = (255, 230, 0)    # #FFE600 chunky thumbnail yellow
 BAAM_EMERALD = (0, 214, 108)   # Roblox vibrant emerald pop
 
@@ -1496,9 +1497,21 @@ BAAM_RED_PUNCH_WORDS = frozenset(
 )
 
 
+# Unstressed short connectors that should never flash alone on screen (grouped forward with next content word)
+BAAM_PROCLITIC_CONNECTORS = frozenset(
+    {
+        "en", "de", "del", "a", "al", "con", "sin", "por", "para",
+        "la", "el", "los", "las", "lo", "un", "una", "unos", "unas",
+        "y", "e", "o", "u", "que", "me", "te", "se", "le", "les", "nos",
+        "mi", "tu", "su", "mis", "tus", "sus", "no", "ni", "si", "es",
+    }
+)
+BAAM_CHAIN_DEMONSTRATIVES = frozenset({"este", "esta", "estos", "estas", "ese", "esa", "todo", "toda"})
+
+
 def normalize_baam_word(raw_word: str) -> str:
     """
-    Normalize a subtitle token to exact Baam (`@Baamcito`) format:
+    Normalize a single subtitle token to exact Baam (`@Baamcito`) format:
     100% lowercase, ALL punctuation stripped (`¡!¿?.,;:…\"«»()—-`), preserving ONLY
     letters, digits & Spanish accents (`ahí`, `más`, `día`, `enojó`, `trampolín`, `suscríbete`).
     """
@@ -1508,15 +1521,30 @@ def normalize_baam_word(raw_word: str) -> str:
     return cleaned
 
 
-def build_baam_words_v8(align: dict) -> List[Dict]:
+def normalize_baam_phrase(raw_text: str) -> str:
+    """Normalize a 1–3 word Baam/Gelo micro-phrase, preserving spaces and accents."""
+    if not raw_text:
+        return ""
+    parts = [normalize_baam_word(tok) for tok in str(raw_text).strip().split()]
+    return " ".join(p for p in parts if p)
+
+
+def build_baam_words_v8(
+    align: dict,
+    group_connectors: bool = True,
+    max_group_words: int = 3,
+    max_group_chars: int = 16,
+) -> List[Dict]:
     """
-    Convert `align["words"]` into clean 1-word Baam subtitle events:
-      `{"idx": int, "block_id": str, "word": str, "start": float, "end": float, "is_red": bool}`
-    Bridges tiny intra-block inter-word gaps `< 0.095s` seamlessly (zero 1-frame empty flickers)
-    while clearing cleanly during real pauses (`>= 0.10s`) and across block boundaries.
+    Convert `align["words"]` into clean Baam/Gelo V8.5 subtitle events:
+      `{"idx": int, "block_id": str, "word": str, "start": float, "end": float, "is_red": bool, "is_gold": bool}`
+    When `group_connectors=True` (default V8.5), unstressed proclitic connectors (`en`, `de`, `la`, `y`,
+    `que`, `no`, etc.) are automatically merged forward into crisp 2–3 word semantic micro-phrases
+    (e.g. `"en este mundo"`, `"de no reírse"`) so frame `0:00` NEVER opens on `"en"` alone.
+    Pass `group_connectors=False` to preserve legacy strict 1-word behavior.
     """
     raw_words = align.get("words", []) if isinstance(align, dict) else []
-    bwords: List[Dict] = []
+    tokens: List[Dict] = []
 
     for w in raw_words:
         norm = normalize_baam_word(str(w.get("word", w.get("display", ""))))
@@ -1524,19 +1552,67 @@ def build_baam_words_v8(align: dict) -> List[Dict]:
             continue
         start_s = float(w["start"])
         end_s = max(start_s + 0.02, float(w["end"]))
-        is_red = bool(w.get("highlight", False)) or (norm in BAAM_RED_PUNCH_WORDS)
-        bwords.append(
+        is_gold = bool(w.get("gold", False) or w.get("is_gold", False))
+        is_red = (not is_gold) and (bool(w.get("highlight", False) or w.get("is_red", False)) or (norm in BAAM_RED_PUNCH_WORDS))
+        tokens.append(
             {
-                "idx": len(bwords),
                 "block_id": str(w.get("line_id", "B001")),
                 "word": norm,
                 "start": start_s,
                 "end": end_s,
                 "is_red": is_red,
+                "is_gold": is_gold,
             }
         )
 
-    # Bridge tiny inter-word gaps (< 0.095s) within the same block; never overlap next word
+    bwords: List[Dict] = []
+    if not group_connectors:
+        for tok in tokens:
+            bwords.append({"idx": len(bwords), **tok})
+    else:
+        i = 0
+        n = len(tokens)
+        while i < n:
+            cur = tokens[i]
+            grp = [cur]
+            cur_text = cur["word"]
+            # Merge forward while trailing word is a connector (or short demonstrative after a connector)
+            while (
+                i + len(grp) < n
+                and len(grp) < max_group_words
+            ):
+                last_tok = grp[-1]
+                nxt = tokens[i + len(grp)]
+                if nxt["block_id"] != last_tok["block_id"]:
+                    break
+                if (nxt["start"] - last_tok["end"]) >= 0.22:
+                    break
+                should_chain = (last_tok["word"] in BAAM_PROCLITIC_CONNECTORS) or (
+                    len(grp) >= 2
+                    and grp[0]["word"] in BAAM_PROCLITIC_CONNECTORS
+                    and last_tok["word"] in BAAM_CHAIN_DEMONSTRATIVES
+                )
+                if not should_chain:
+                    break
+                cand_text = cur_text + " " + nxt["word"]
+                if len(cand_text) > max_group_chars:
+                    break
+                grp.append(nxt)
+                cur_text = cand_text
+            bwords.append(
+                {
+                    "idx": len(bwords),
+                    "block_id": grp[0]["block_id"],
+                    "word": cur_text,
+                    "start": grp[0]["start"],
+                    "end": grp[-1]["end"],
+                    "is_red": any(t["is_red"] for t in grp) and not any(t["is_gold"] for t in grp),
+                    "is_gold": any(t["is_gold"] for t in grp),
+                }
+            )
+            i += len(grp)
+
+    # Bridge tiny inter-word gaps (< 0.095s) within the same block; never overlap next phrase
     for i in range(len(bwords) - 1):
         cur = bwords[i]
         nxt = bwords[i + 1]
@@ -1695,25 +1771,31 @@ def _render_baam_sticker_rgba(
     return np.array(small, dtype=np.uint8), tot_w, tot_h
 
 
-def render_baam_subtitle_rgba(word_str: str, is_red: bool = False) -> Tuple[np.ndarray, int, int]:
+def render_baam_subtitle_rgba(
+    word_str: str,
+    is_red: bool = False,
+    is_gold: bool = False,
+    max_width_px: int = 920,
+) -> Tuple[np.ndarray, int, int]:
     """
-    Render a pixel-accurate Baam (`@Baamcito`) 1-word comic-sticker subtitle:
-      - `4x` supersampled `Arial Black` (`ariblk.ttf`, `68px` logical height), LANCZOS downsampled 1:1
-      - 100% lowercase, zero punctuation, Spanish accents preserved (`ahí`, `enojó`, `trampolín`)
+    Render a pixel-accurate Baam/Gelo V8.5 comic-sticker subtitle (1–3 grouped words):
+      - `4x` supersampled `Arial Black` (`ariblk.ttf`, `68px` logical height auto-fit <= `max_width_px`), LANCZOS downsampled 1:1
+      - 100% lowercase, zero punctuation, Spanish accents & spaces preserved (`en este mundo`, `de no reírse`)
       - Smooth circular pitch-black `(0, 0, 0, 255)` outer stroke (`9.5px` logical radius)
       - Continuous solid pitch-black bottom-right 3D block extrusion (`+5.5px, +6.5px`)
-      - Pure white `(255, 255, 255)` fill or vibrant Baam red `(255, 59, 59)` (`#FF3B3B`) when `is_red=True`
-      - Rock-solid fixed height & baseline across all words so consecutive 1-word captions never jitter!
+      - Pure white `(255, 255, 255)`, punch red `(255, 59, 59)` (`#FF3B3B`), or 3C emotional gold `(255, 209, 102)` (`#FFD166`)
+      - Rock-solid fixed height & baseline so consecutive captions never jitter and never clip `1080×1920`!
     Returns `(rgba_uint8, width_px, height_px)`.
     """
-    txt = normalize_baam_word(word_str)
+    txt = normalize_baam_phrase(word_str)
     if not txt:
         return np.zeros((4, 4, 4), dtype=np.uint8), 4, 4
-    fill_rgb = BAAM_RED if is_red else BAAM_WHITE
-    return _render_baam_sticker_rgba(
+    fill_rgb = BAAM_GOLD if is_gold else (BAAM_RED if is_red else BAAM_WHITE)
+    logical_px = 68.0
+    arr, tot_w, tot_h = _render_baam_sticker_rgba(
         text=txt,
         font_path=FONT_BAAM,
-        logical_px=68.0,
+        logical_px=logical_px,
         fill_rgb=fill_rgb,
         stroke_radius=9.5,
         extrude_x=5.5,
@@ -1721,6 +1803,21 @@ def render_baam_subtitle_rgba(word_str: str, is_red: bool = False) -> Tuple[np.n
         scale=BAAM_SUPERSAMPLE,
         fixed_metrics=True,
     )
+    if max_width_px > 0 and tot_w > max_width_px:
+        scale_down = max(46.0 / 68.0, (max_width_px - 8.0) / float(tot_w))
+        logical_px = max(46.0, round(68.0 * scale_down, 1))
+        arr, tot_w, tot_h = _render_baam_sticker_rgba(
+            text=txt,
+            font_path=FONT_BAAM,
+            logical_px=logical_px,
+            fill_rgb=fill_rgb,
+            stroke_radius=round(9.5 * scale_down, 2),
+            extrude_x=round(5.5 * scale_down, 2),
+            extrude_y=round(6.5 * scale_down, 2),
+            scale=BAAM_SUPERSAMPLE,
+            fixed_metrics=True,
+        )
+    return arr, tot_w, tot_h
 
 
 # ===========================================================================

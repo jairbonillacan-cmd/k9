@@ -57,22 +57,16 @@ Los 7 pilares obligatorios de ingeniería narrativa de **Sección 2** (extraído
 
 ---
 
-### Sección 3 / Estilo 3 — Mundos con Regla Imposible + Fábula / Excepción Secreta Estilo `@SoyGelo` (Calidad V8 `Kiro Blox`)
+### Sección 3 / Estilo 3 — Fábula de Regla Imposible Estilo `@SoyGelo` (Calidad V8 `Kiro Blox`)
 
 > [!CAUTION]
-> Igual que en la Sección 2, de `@SoyGelo` se adopta **exclusivamente la estructura narrativa y el formato de título**. Queda prohibido copiar sus historias, personajes, escenarios o estética: cada premisa debe ser **original** y producirse **100 % con el estándar visual y sonoro V8** de `Kiro Blox` (Kiro inmutable, elenco secundario rotativo `Blocky R6` con `Asset ID`s reales, caras 2D de estudio, triple compuerta anti-colisión/anti-oclusión/mirada a cámara, `shorts_scroll_hook` en `0.00 s`, `gemini-3.8-flash-tts` y `-14.5 ± 0.5 LUFS`). Para fábulas de 6 actos `"En este pueblo / En este mundo"` con sub-variantes **`3A/3B/3C/3D`**, **Filtro Anti-Flop** y **rotación 100 % del elenco secundario**, seguir la regla dedicada [`.agents/rules/shorts-estilo3-fabula.md`](shorts-estilo3-fabula.md). Short de referencia previo: `sh10_nadie_puede_saltar` ("AQUÍ NADIE PUEDE SALTAR!!!").
+> Igual que en la Sección 2, de `@SoyGelo` se adopta **exclusivamente la arquitectura narrativa, ritmo rápido y limpieza visual**. Queda prohibido copiar sus historias o rebajar la calidad visual: cada premisa es **original** y se produce **100 % con el Motor V8.5** de `Kiro Blox`.
 
-**Diferencia con la Sección 2:** en la Sección 2 Kiro gana con un **vacío legal** (lee la regla mejor que nadie); en la Sección 3 Kiro es **la única excepción secreta** a una ley de todo el mundo (pueblo, servidor, escuela) y el conflicto es **esconderla vs. usarla para salvar a todos**.
-
-Los 6 pilares obligatorios de la **Sección 3**:
-1. **Gancho `0:00–0:03` "En este [lugar] NADIE puede [acción básica de Roblox]":** la regla prohíbe una mecánica universal y reconocible del juego (saltar, correr, hablar en el chat, usar emotes, quitarse el accesorio). Oración 2 = consecuencia/castigo (*"el que salte, se va del pueblo"*), dicha por una autoridad (ej. **Rocco** como alcalde/admin/director, o un personaje nuevo).
-2. **La excepción secreta de Kiro (`5 % – 25 %`):** Kiro revela solo a la audiencia que él sí puede hacerlo y lo esconde (salto secreto a escondidas, casi lo descubren, un aliado o la crush sospecha). Ironía dramática desde el primer cuarto del Short.
-3. **HUD con UI real de Roblox que cuenta la regla:** el elemento de interfaz de la mecánica prohibida aparece en pantalla y cambia de estado con la historia (ej. botón de saltar con candado `SALTAR: BLOQUEADO → SOLO KIRO → DESBLOQUEADO`). Cumple el rol del contador vivo de la Sección 2.
-4. **Abusador de la regla + crisis que la vuelve mortal (`25 % – 60 %`):** El villano (ej. **Dante** o un personaje nuevo) lucra con la prohibición (peaje, rampa, elevador, monopolio) y luego un desastre visual (tormenta, inundación, incendio, lava) hace que la regla atrape a todos y destruye el monopolio del villano.
-5. **Clímax de revelación pública (`60 % – 80 %`):** la crush o un aliado le da el permiso emocional en 1–2 palabras (*"Kiro… salta."*) → Kiro usa su excepción a la vista de todos con *Impact Frame* B/N + `ComedyStop` → rescata al pueblo **incluyendo al villano**.
-6. **Veredicto de la autoridad + remate kármico del villano (`80 % – 100 %`):** la autoridad cambia la regla para todos y el villano, al usar por primera vez la libertad que antes explotaba, sufre un remate absurdo (*"saltó tan alto… que nunca volvió a bajar"*) cerrado por la autoridad con una línea seca que explica la regla (*"Por eso estaba prohibido."*). Después, pregunta CTA *"¿Y tú qué harías si en tu pueblo nadie pudiera [acción]?"*.
-
-**Títulos de la Sección 3:** principal **corto, gritado y casi todo en `MAYÚSCULAS`** con signos múltiples + 2 emojis (`AQUÍ NADIE PUEDE SALTAR!!! 😱🚫`), con A/B en primera persona que delata la excepción (`En Este Pueblo De Roblox NADIE PUEDE SALTAR... Menos Yo 😳`) o el giro emocional (`Mi Botón De SALTAR Era Un Secreto... Hasta Que El Río Se Desbordó 😭🌊`). En la portada: la regla como titular (`NADIE PUEDE SALTAR!!!`) + cinta con la excepción (`...MENOS YO`) y Kiro usando su excepción mientras los demás no pueden.
+**Fuente única obligatoria de Sección 3 / Estilo 3:** seguir estrictamente [`.agents/rules/shorts-estilo3-fabula.md`](shorts-estilo3-fabula.md):
+- **6 actos (`105–155 s`, `185–235 ppm` sin silencios muertos)** con regla imposible en `0:00` + **ráfaga de 4–5 gags visuales de mundo en `0:03–0:18`** + Kiro forastero + pistas ambientales sembradas + doble giro de recontextualización en **4 sub-variantes (`3A`, `3B`, `3C`, `3D`)** + **Filtro Anti-Flop**.
+- **Elenco secundario 100 % rotativo:** **solo Kiro es fijo** (`Puck`); **prohibido** reciclar a Dante, Rocco, Mía, Beto o Nube en Estilo 3.
+- **Pantalla limpia sin barra HUD fija ni nametags:** prohibidas las barras superiores fijas tipo dashboard y los `draw_nametag` sobre cabezas; usar únicamente **contadores diegéticos flotantes o letreros 3D en el mundo** (`0`, `800 m`, `HUMANOS RESTANTES: 1`) cuando la regla sea numérica.
+- **Títulos y portadas anti-spoiler:** titular corto en `MAYÚSCULAS` + 2 emojis que muestre la regla o el peligro **sin revelar el giro final** ni en el texto ni en los props de portada.
 
 ---
 
@@ -90,10 +84,13 @@ Los 6 pilares obligatorios de la **Sección 3**:
    - Avanzar con marcadores temporales limpios (*"El lunes… / El martes en el recreo… / El miércoles en natación… / El jueves por fin…"* o *"Una hora después… / 4 horas…"*), subiendo el ridículo o la tensión en cada paso.
 4. **Clímax + "Doble Remate" (`75 % – 95 %`):**
    - Resolver el conflicto central y soltar enseguida **un segundo chiste sorpresa de 1 línea** en los últimos 4–5 segundos (ej. al fondo del salón el bully también se rasca una curita; el papá chofer ahora deja a su propio hijo a dos cuadras).
-5. **Cierre fijo de comentarios (`últimos 2–3 s`):**
-   - Terminar siempre con: **`"Suscríbete y comenta [pregunta directa sobre el dilema, misterio o revancha del Short]"`** (ej. *"¿qué hubieras hecho tú con su secreto?"*, *"¿quién gana la revancha?"*, *"¿tú la hubieras despertado?"*).
-6. **Títulos de alto CTR:**
-   - Primera persona directa, **1–2 palabras clave en MAYÚSCULAS** (`PROYECTOR`, `RAYOS X`, `MI CHOFER`, `CURITA`, `CARA`) y sufijo `... 💀` + emoji temático (`🚑`, `✈️`, `🐻`, `⚽`) en historias de karma.
+5. **Cierres Anti-Caída (PROHIBIDOS los bloques de despedida de `4–5 s`):**
+   - **En `3A / 3B / 3D` y Estilos 1–2 cómicos:** usar un **CTA-juego ultracorto (`≤ 1.8 s`, máx. `8–10` palabras, cero `<short pause>`)** pegado directamente a la imagen del remate (*"Dale like y suscríbete, pero con el pie"*, *"Dale like si tú también lo reportabas"*).
+   - **En `3C` (emotivo / contador / romántico):** **CERO CTA verbal (`0.0 s`) y CERO botón rojo `SUSCRÍBETE`**; cortar `0.35–0.45 s` después de la última frase emotiva para disparar *rewatches*, likes y comentarios.
+   - Complementar siempre en YouTube Studio con un **comentario fijado de encuesta rápida en 1 toque** (`¿Team A o Team B?`).
+6. **Títulos de alto CTR y Cadencia Anti-Ahogo:**
+   - Primera persona directa o regla en `MAYÚSCULAS` + 1–2 emojis **SIN spoilear el giro final** en el título ni en la portada.
+   - Publicar **máximo 1 Short cada `18–24 h`** (ventana sugerida `16:00–19:00` CDMX) para no canibalizar el *seed pool* en canales jóvenes.
 
 ---
 
@@ -107,7 +104,8 @@ Los 6 pilares obligatorios de la **Sección 3**:
   - **Caras 2D:** prohibido `PIL.ImageDraw`; usar únicamente `faces_ugc_v5/` y láminas `3×3` de estudio (`image-generator` sobre `#F5CBA7` extraídas sin halos).
   - **Cabello y Ropa:** usar los 11 peinados femeninos icónicos en tendencia con **láminas fluidas Blender UGC de 2 piezas (`_head` + `_drape`) + textura sedosa anisotrópica `1024×1024`** (cero "tubos/salchichas"); Kiro usa siempre su traje HD, Fedora y bufanda `R` exactos de `ugc_meshes_clothing_v6.py`, y el elenco secundario usa el mismo motor textil HD `1024×1024`.
   - **Consistencia 100 % por personaje y continuidad lógica de props:** prohibido cambiar el peinado o perder el accesorio firma de un personaje entre planos de un mismo Short (ej. Mía conserva su mismo peinado UGC 2-piezas y audífonos `103775102214248` en todas sus apariciones). Prohibido mostrar un prop en su estado "después" antes de que ocurra la acción física en pantalla (ej. el tupper entra liso sin nota, manos reales lo abren y pegan la notita antes del plano de lectura).
-  - **Triple compuerta automática obligatoria antes de QA/render (`verify_no_collisions` + `verify_no_camera_occlusions` + `verify_hero_facing_camera`):** validar distancia horizontal entre personajes `>= 2.15 u.` cuando su diferencia de altura es `< 6 u.` (cero *clipping* de Fedora, sillas o pupitres; salvo contacto deliberado), auditar por frustum inicio (`5 %`), mitad (`50 %`) y fin (`95 %`) de todos los planos `scene` garantizando `z_cam >= 1.85 u.` y cero geometría o personajes tapando la cámara o al sujeto principal, y confirmar que el sujeto principal de cada plano mira a cámara (`cos >= 0.45`) salvo planos de espalda deliberados.
+  - **Quíntuple compuerta automática obligatoria antes de QA/render (`verify_no_collisions` + `verify_no_camera_occlusions` + `verify_hero_facing_camera` + `verify_not_flat_frontal` + `verify_overlay_bounds`):** validar distancia horizontal entre personajes `>= 2.15 u.` (salvo contacto deliberado), auditar frustum (`5 % / 50 % / 95 %`, `z_cam >= 1.85 u.`), confirmar mirada a cámara (`cos >= 0.45`), exigir **`|yaw_cam_vs_hero| >= 18°`** en `>= 75 %` de planos (prohibidos los frontales `0°` repetidos y la pose default `\o/` simétrica), y validar que ningún texto/contador/portada se recorte (`x ∈ [60, 1020]`, caja de menú Shorts `[x > 860, y < 260]` despejada y `>= 24 px` sobre sombreros).
+  - **Cero HUD superior fijo y cero nametags flotantes (`draw_nametag`):** prohibido tapar la pantalla con barras dashboard permanentes o nombres MMO sobre cabezas; usar pantalla limpia y únicamente **contadores o letreros diegéticos** (`0`, `800 m`, `HUMANOS RESTANTES: 1`) cuando la regla sea numérica.
 
 ### B. Props Héroe Esculpidos con Animación Propia y Ambientación Mexicana
 - **Props esculpidos y animados (nivel Espada Solar / Gomita — CERO esferas o cajas crudas):** todo objeto destacado debe modelarse con curvas suaves (`_loft_grid_smooth` / torneados), materiales PBR (`METAL`/`GLASS_JELLY`/`NEON`), **sujeción real al `Grip` de las manos** (`l_hand_m`/`r_hand_m`) y **animación propia por cuadro** (ej. araña con 8 patas articuladas rebotando, celular con ondas acústicas 3D y vibración, tupper `GLASS_JELLY` con tapa abriéndose + vapor `GPUParticleSystem` + notita con curvatura real de papel, cuaderno con hojas curvadas + espiral 3D + lápiz trazando en mano).
@@ -120,8 +118,8 @@ Los 6 pilares obligatorios de la **Sección 3**:
 
 ### C. Zonas Seguras de Interfaz en YouTube Shorts (`1080×1920`)
 - **Personajes y caras:** centrados en **`y = 220..1180 px`**, evitando colocar información crítica en el margen derecho inferior (`x > 900 px`, `y > 950 px`) donde YouTube superpone los íconos de Like, Comentarios y Compartir.
-- **Subtítulos estilo Baam (1 palabra):** **1 sola palabra a la vez**, **minúsculas sin puntuación conservando tildes**, `Arial Black` 4× con contorno negro circular grueso + extrusión negra, blanco `#FFFFFF` y ~25 % palabras de impacto en rojo `#FF3B3B`, centrados en **`y ≈ 1280–1360 px` (`~67–71 %` de altura)** y **ocultos durante *Impact Frames***.
-- **Botón CTA final `SUSCRÍBETE`:** rectángulo rojo redondeado con borde blanco y sombra en los últimos **`2.5–3 s`**, centrado en **`y ≈ 1460 px`** (debajo del subtítulo y arriba del título/canal de la UI de Shorts).
+- **Subtítulos V8.5 agrupados (`1–3` palabras, `≤ 16` caracteres):** usar `build_baam_words_v8(align, group_connectors=True)` + `render_baam_subtitle_rgba(..., max_width_px=920)` en **minúsculas sin puntuación conservando tildes**, agrupando conectores átonos (`en`, `de`, `la`, `el`, `y`, `que`, `no`…) con la palabra siguiente para **cero** frames con `"en"` suelto en `0:00`; `Arial Black` 4× con contorno negro circular grueso + extrusión negra, blanco `#FFFFFF`, rojo impacto `#FF3B3B` y dorado revelación `#FFD166` (en `3C`), centrados en **`y ≈ 1280–1360 px`** y **ocultos durante *Impact Frames***.
+- **Botón CTA final `SUSCRÍBETE` (solo cuando hay CTA verbal `≤ 1.8 s`):** rectángulo rojo compacto en **`y ≈ 1460 px`** únicamente durante los últimos **`1.5–1.8 s`** en `3A/3B/3D` y Estilos 1–2; **omitir por completo en `3C` emotivo/poético**.
 
 ---
 

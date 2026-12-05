@@ -101,8 +101,9 @@ Voces de los personajes recurrentes:
    - Guarda cada bloque individualmente (`audio/B001.wav`, `B002.wav`, …) para reanudar sin perder progreso ni regrabar bloques ya válidos (soportar `--lines Bxxx --force` para retomas puntuales).
    - Controla el ritmo de llamadas y aplica *retry* con backoff exponencial ante `429` (cuota) o `504`/`500` (timeouts transitorios), con `timeout` explícito por petición (`30–55 s`).
    - Audita una muestra representativa de bloques de todas las voces antes de pasar a mezcla/render para detectar palabras omitidas o errores de pronunciación.
-2. **Armado de `voice_master.wav` limpio para *lip-sync*:**
-   - Ensambla los bloques a `48 kHz` con pausas editoriales naturales, *crossfades* suaves y tono de sala cálido sutil (`~-54 dBFS`, nunca silencio digital cortado en seco).
+2. **Armado de `voice_master.wav` limpio para *lip-sync* y ritmo V8.5 en Shorts:**
+   - Ensambla los bloques a `48 kHz` con *crossfades* suaves y tono de sala cálido sutil (`~-54 dBFS`, nunca silencio digital cortado en seco).
+   - **Ritmo obligatorio en YouTube Shorts (`185–225 WPM`, `< 6 %` silencio `>0.15 s`):** usar dirección vocal ágil sin pausas melodramáticas, aplicar `trim_silence(..., thr=0.012, pad_ms=14.0, max_internal_pause=0.09)` + `apply_editorial_tempo` (`1.12×–1.20×`), **prohibir `<short pause>` en `B001` (`0:00–0:03`)** y reducir las pausas entre bloques a **`0.02–0.06 s`** (reservando `0.22–0.30 s` únicamente para 1–2 golpes de *ComedyStop* o congelamiento dramático).
    - Recuerda la regla de animación del canal: en narración voz en off (`direct_dialogue=False`), Kiro **no** mueve la boca; el *lip-sync* basado en `voice_master.wav` se activa **solo** en diálogos directos (`direct_dialogue=True`) y cierres directos a cámara.
 3. **Alineación palabra por palabra (`faster-whisper`):**
    - Alinea bloque por bloque usando el texto exacto del guion como `initial_prompt` para evitar deriva temporal en videos de 15–30 minutos y corregir automáticamente nombres propios (`Kiro`, `Nube`, `Beto`, `Mía`, `Dante`, `Vex`, `Rocco`, etc.).

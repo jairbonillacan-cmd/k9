@@ -21,7 +21,7 @@ import re
 import sys
 from pathlib import Path
 
-WORDS_PER_SEC = 3.1  # ~188 ppm, ritmo real medido de Puck es-419 (alineación demo_1min_v2)
+WORDS_PER_SEC = 3.35  # ~201 ppm, ritmo editorial ágil V8.5 para Shorts (190-220 ppm)
 
 TAG_RE = re.compile(r"<[^>]+>")
 WORD_RE = re.compile(r"[\wáéíóúüñÁÉÍÓÚÜÑ]+", re.UNICODE)
@@ -42,24 +42,31 @@ FORESHADOW_RE = re.compile(
 )
 
 LIMITS = {
-    "short": dict(wpm=(150, 185), vo_max=55.0, long_sent_pct=0.0, num_pct=3.0,
+    "short": dict(wpm=(175, 225), vo_max=55.0, long_sent_pct=0.0, num_pct=3.0,
                   hook_words=25, gag_gap=12.0, min_lines_recurrent=0,
                   min_direct_dialogue=0),
-    "short_estilo3": dict(wpm=(150, 195), vo_max=92.0, long_sent_pct=3.0, num_pct=4.5,
+    "short_estilo3": dict(wpm=(185, 235), vo_max=92.0, long_sent_pct=3.0, num_pct=4.5,
                           hook_words=28, gag_gap=20.0, min_lines_recurrent=0,
                           min_direct_dialogue=2),
-    "long": dict(wpm=(140, 175), vo_max=45.0, long_sent_pct=3.0, num_pct=1.5,
+    "long": dict(wpm=(145, 190), vo_max=45.0, long_sent_pct=3.0, num_pct=1.5,
                  hook_words=45, gag_gap=45.0, min_lines_recurrent=4,
                  min_direct_dialogue=0),
 }
 RECURRENT = {"kiro", "mia", "sora", "beto", "tomi", "nube", "dante", "vex", "rocco"}
+RECURRENT_SECONDARY = {"mia", "sora", "beto", "tomi", "nube", "dante", "vex", "rocco"}
+PAUSE_TAG_RE = re.compile(r"<\s*(?:short|long)\s+pause\s*>", re.IGNORECASE)
+
+
+def _block_text(b: dict) -> str:
+    return str(b.get("tts_text") or b.get("clean_text") or b.get("text") or "")
 
 
 def load_script(path: Path):
     data = json.loads(path.read_text(encoding="utf-8-sig"))
     meta = {}
     if isinstance(data, dict):
-        meta = data.get("meta", {})
+        top_meta = {k: v for k, v in data.items() if k not in ("blocks", "lines", "meta")}
+        meta = {**top_meta, **(data.get("meta") or {})}
         blocks = data.get("blocks") or data.get("lines") or []
     else:
         blocks = data
@@ -89,7 +96,7 @@ def load_alignment(script_path: Path):
 
 def lint(path: Path, fmt: str | None, payoffs_cli: list[str], target_s: float | None):
     meta, blocks = load_script(path)
-    texts = [b.get("text", "") for b in blocks]
+    texts = [_block_text(b) for b in blocks]
     wcounts = [len(words(t)) for t in texts]
     total_words = sum(wcounts)
     if not fmt:
@@ -165,6 +172,11 @@ def lint(path: Path, fmt: str | None, payoffs_cli: list[str], target_s: float | 
     hw = wcounts[0] if wcounts else 0
     add("PASS" if hw <= L["hook_words"] else "WARN", "gancho",
         f"bloque 1 = {hw} palabras (máx {L['hook_words']})")
+    if fmt in ("short", "short_estilo3") and texts:
+        has_hook_pause = bool(PAUSE_TAG_RE.search(texts[0]))
+        add("FAIL" if has_hook_pause else "PASS", "gancho_sin_pausa",
+            "bloque 1 contiene <short/long pause> (prohibido en 0:00–0:03)" if has_hook_pause
+            else "arranque limpio sin pausas muertas en 0:00–0:03")
 
     # --- Frases de anticipación ---
     fs = [(b.get("id"), m.group(0)) for b, txt in zip(blocks, texts) for m in FORESHADOW_RE.finditer(txt)]
@@ -207,11 +219,22 @@ def lint(path: Path, fmt: str | None, payoffs_cli: list[str], target_s: float | 
     else:
         add("WARN", "ritmo_humor", "ningún bloque marcado con gag/runner/<laugh>")
 
-    # --- Balance de reparto ---
+    # --- Balance de reparto y rotación Estilo 3 ---
     lines = {}
     for b in blocks:
         sp = b.get("speaker", "?").lower()
         lines[sp] = lines.get(sp, 0) + 1
+    if fmt == "short_estilo3" and not meta.get("allow_recurrent_cast"):
+        cast_raw = meta.get("cast")
+        cast_keys = set()
+        if isinstance(cast_raw, dict):
+            cast_keys = {str(k).lower() for k in cast_raw.keys()}
+        elif isinstance(cast_raw, list):
+            cast_keys = {str(c.get("id", c.get("name", ""))).lower() for c in cast_raw if isinstance(c, dict)}
+        found_rec = sorted((set(lines.keys()) | cast_keys) & RECURRENT_SECONDARY)
+        add("FAIL" if found_rec else "PASS", "elenco_rotativo",
+            f"personajes recurrentes repetidos en Estilo 3: {', '.join(found_rec)}" if found_rec
+            else "100 % elenco secundario rotativo (solo Kiro fijo)")
     if L["min_lines_recurrent"]:
         weak = {s: n for s, n in lines.items() if s in RECURRENT and n < L["min_lines_recurrent"]}
         add("PASS" if not weak else "WARN", "reparto",
@@ -241,17 +264,29 @@ def lint(path: Path, fmt: str | None, payoffs_cli: list[str], target_s: float | 
 
     # --- CTA ---
     last = texts[-1].lower() if texts else ""
+    last_wc = wcounts[-1] if wcounts else 0
     if fmt == "short_estilo3":
         if str(meta.get("subvariant", "")).upper() == "3C":
-            add("PASS", "cierre_cta", "cierre poético 3C sin CTA verbal obligatorio")
+            has_verbal_cta = any(tok in last for tok in ("suscr", "dale like", "comenta"))
+            add("FAIL" if has_verbal_cta else "PASS", "cierre_cta",
+                "subvariante 3C no debe incluir CTA verbal ('suscríbete'/'like'/'comenta')" if has_verbal_cta
+                else "cierre poético 3C limpio (0.0 s CTA verbal)")
         else:
             ok = "suscr" in last
-            add("PASS" if ok else "FAIL", "cierre_cta",
-                "CTA temático presente" if ok else "falta CTA temático con 'suscríbete' o declarar meta.subvariant='3C'")
+            if not ok:
+                add("FAIL", "cierre_cta", "falta CTA temático con 'suscríbete' o declarar meta.subvariant='3C'")
+            elif last_wc > 10:
+                add("WARN", "cierre_cta", f"CTA temático demasiado largo ({last_wc} pal., objetivo ≤ 10 pal. / ≤ 1.8 s)")
+            else:
+                add("PASS", "cierre_cta", f"CTA temático ultracorto ({last_wc} pal.)")
     else:
-        ok = "?" in last and ("suscr" in last or fmt == "long")
-        add("PASS" if ok else ("FAIL" if fmt == "short" else "WARN"), "cierre_cta",
-            "pregunta de comentario presente" if ok else "falta 'Suscríbete y comenta …?'")
+        ok = ("suscr" in last or "dale like" in last or "?" in last) if fmt == "short" else ("?" in last)
+        if not ok:
+            add("FAIL" if fmt == "short" else "WARN", "cierre_cta", "falta cierre CTA o pregunta de comentario")
+        elif fmt == "short" and last_wc > 10:
+            add("WARN", "cierre_cta", f"bloque CTA largo ({last_wc} pal., objetivo ≤ 10 pal. / ≤ 1.8 s)")
+        else:
+            add("PASS", "cierre_cta", f"cierre CTA ágil ({last_wc} pal.)")
     if re.search(r"\bdemo\b", last):
         add("FAIL", "cta_meta", "el cierre menciona 'demo' (CTA meta prohibido)")
 
