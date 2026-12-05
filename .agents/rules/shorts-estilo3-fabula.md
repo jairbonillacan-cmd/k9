@@ -39,7 +39,7 @@ Rechaza cualquier premisa que caiga en estas 4 trampas medidas por debajo de `1.
 
 | Acto | Tiempo | Palabras aprox. | Qué debe ocurrir y etiqueta `beat` en JSON |
 | :-: | :-- | :-: | :--- |
-| **1** | `0:00–0:18` | `45–65` | **Gancho (`beat: "rule_hook"`):** abre sobre `shorts_scroll_hook` (`0.00 s`) con regla absoluta de 1 frase (≤ 28 pal.) + **ráfaga de 4–5 gags concretos de mundo** (animales, oficios, escuela, abuelos) + mito del castigo. |
+| **1** | `0:00–0:18` | `45–65` | **Gancho (`beat: "rule_hook"`):** abre sobre `shorts_scroll_hook` (`0.00 s`) con regla absoluta de 1 frase (≤ 28 pal.) + **ráfaga de 4–5 gags concretos en 5 escenarios distintos** (calle, transporte, escuela, hogar/oficio, plaza) + mito del castigo. **NO mostrar a Kiro todavía en `0:00–0:18`** para maximizar el contraste de su llegada en el Acto 2. |
 | **2** | `0:18–0:36` | `50–65` | **Ruptura del forastero (`beat: "newcomer_break"`):** entrada de **Kiro forastero** (variar detonador: vacaciones, intercambio escolar, casa de la abuela, trabajo de verano, torneo, mudanza — **prohibido** repetir *"nos mudamos un lunes"* en todos los Shorts). Kiro rompe la regla de frente (su Fedora o bufanda `R` puede detonar el conflicto), **no le pasa nada**, el entorno reacciona en dominó (3 golpes) y le ponen un apodo. |
 | **3** | `0:36–0:55` | `50–65` | **Pistas + incidente catalizador:** **2–3 pistas ambientales ocultas a simple vista** (nunca explicadas antes de tiempo) + una **víctima inocente rotativa** rompe la regla por accidente y desaparece dejando **1 prop abandonado** en el suelo. |
 | **4** | `0:55–1:12` | `40–55` | **Cerco de autoridad:** la **autoridad hipócrita rotativa** reúne al pueblo, muestra **1 rasgo físico/prop sembrado** sin explicarlo y deja a Kiro solo en el punto crítico a medianoche. |
@@ -60,22 +60,26 @@ Rechaza cualquier premisa que caiga en estas 4 trampas medidas por debajo de `1.
 
 ---
 
-## 4. Estándar Visual y Sonoro (100 % Motor V8.6 "Mundos Vivos" — CERO Rebajar Animación)
+## 4. Estándar Visual y Sonoro (100 % Motor V9 "Mundos de Fábula" — CERO Rebajar Animación)
 
-- **Prohibido copiar la animación plana de las referencias:** el Estilo 3 adopta la **arquitectura de guion**, el **ritmo ágil (`200–215 ppm`)**, la **pantalla limpia** y la **densidad de mundo vivo (`estudio_mundos_vivos_gelo_5s.md`)**, pero se renderiza siempre con la calidad completa del **Motor Roblox Studio V8.6 (`living_world_v86.py`)**:
-  - `1080×1920 @ 30 fps`, *Roblox Future Lighting*, godrays, sombras Poisson `2048`/`4096`, SSAO, DoF bokeh, ángulos dinámicos `3/4` (`|yaw| >= 18°`), poses *Moon Animator*, props héroe esculpidos en `Grip` y **séxtuple compuerta** (`verify_no_collisions` + `verify_no_camera_occlusions` + `verify_hero_facing_camera` + `verify_not_flat_frontal` + `verify_overlay_bounds` + `verify_no_counter_overlap`).
-  - **Estándar obligatorio "Mundos Vivos" V8.6:** `0 %` de *void stages* (pisos vacíos sin paredes); usar `LivingTownKitV86` (`>= 6–8` locaciones/encuadres distintos con avenida profunda `84 u.`, interiores cerrados de 3 paredes con ventanas, terraza colosal), `AutonomousTownLife` en `>= 60 %` de planos exteriores (peatones R6, vehículos, perro, alumnos sentados), `>= 45 %` de planos con traslación `Walk-and-Talk` o acción corporal real y cuota de planos `Wide`, `Macro`, `Close-Up` y `Colosal`.
+- **Prohibido copiar la animación plana de las referencias:** el Estilo 3 adopta la **arquitectura de guion**, el **ritmo ágil (`200–215 ppm`)**, la **pantalla limpia**, la **prosa hipnótica con ironía seca (*deadpan*, cero `<laugh>` forzados explicando el chiste)** y la **riqueza de mundos (`estudio_mundos_vivos_gelo_5s.md`)**, renderizados siempre con la calidad completa del **Motor Roblox Studio V9 (`fable_worlds_v9.py` + `living_world_v86.py`)**:
+  - `1080×1920 @ 30 fps`, *Roblox Future Lighting*, godrays, sombras Poisson `2048`/`4096`, SSAO, DoF bokeh controlado, ángulos dinámicos `3/4` (`|yaw| >= 18°`), poses *Moon Animator*, locomoción continua `apply_r6_locomotion_v86`, caras 30 fps `eval_v86_character_face`, props héroe esculpidos en `Grip` y **7 compuertas pre-render (`0/0/0/0/0/0/0`)** (`verify_no_collisions` + `verify_no_camera_occlusions` + `verify_hero_facing_camera` + `verify_not_flat_frontal` + `verify_overlay_bounds` + `verify_no_counter_overlap` + `verify_shot_continuity_and_obstacles_v86`).
+  - **Estándar obligatorio V9 "Mundos de Fábula" (`fable_worlds_v9.py`):**
+    * **`8–10` escenarios verticales `9:16` distintos por Short (`0 %` *void stages* y `<= 25 %` del tiempo en cualquier set individual):** alternar calle residencial estrecha con porches/buzones, transporte/vehículo, aula llena vista **desde el frente hacia atrás**, interiores domésticos (comedor, recámara nocturna con ventana, jardín), comercio/panadería, frontera/reja y set monumental de clímax.
+    * **Arquitectura transformada físicamente por la regla:** modificar las fachadas, señales, espejos, relojes, puentes o mobiliario del mapa para que el escenario cuente la regla incluso sin sonido.
+    * **Escala colosal real (`30–45 u.`) en revelaciones gigantescas:** cuando la fábula incluya un gigante o criatura monumental, construirlo a escala verdadera (`~6–8×` la altura de Kiro) con animación y caras 2D de estudio (cero `PIL.ImageDraw`).
+    * **Equilibrio de Close-Ups (`5–6` quirúrgicos con `dof <= 0.35`):** evitar abusar de primeros planos con bokeh agresivo que borran el escenario; mantener `>= 75 %` del Short en planos medios-abiertos verticales, picados `70°`, macros narrativos y contrapicados donde luzcan tanto los personajes como los escenarios.
   - **Cero barra HUD fija superior y cero `draw_nametag`:** pantalla 100 % limpia; solo **contadores diegéticos en perspectiva 3D (`1/w`)** (`0`, `800 m`, `HUMANOS RESTANTES: 1`) ocultos en primeros planos emocionales y validados con `verify_no_counter_overlap`.
   - **Subtítulos V8.5 agrupados (`1–3` palabras, `≤ 16` chars):** sin conectores sueltos (`"en"` en `0:00`), blanco `#FFFFFF`, rojo `#FF3B3B` y dorado `#FFD166` en revelaciones `3C`.
   - **Cierres sin caída final:** CTA-juego `≤ 1.8 s` (`≤ 10` palabras) en `3A/3B/3D`; **corte en seco `0.0 s` sin CTA verbal ni botón rojo `SUSCRÍBETE`** en `3C`.
   - Portada GPU Ultra (`4096` sombras, cero *speedlines* en caras, cero spoilers del giro, título despejado de la caja superior derecha de Shorts) y paquete limpio local `shorts/Short_XX_<Nombre>/`.
 - **Claridad visual narrativa (qué SÍ tomamos de puesta en escena):**
-  - En `0:00`, incluir siempre una **señal física, letrero o prop obvio de la regla** junto a la acción absurda.
-  - Usar códigos de color claros en props clave (ej. gorra verde vs. sombrero rojo) y 1 prop solitario en el suelo tras cada desaparición.
+  - En `0:00`, incluir siempre una **señal física, arco o prop obvio de la regla** junto a la acción absurda del pueblo (sin Kiro todavía).
+  - Usar pistas físicas claras (huellas apuntando al revés, gorro solitario en el adoquín, sombra pasando tras la ventana nocturna).
   - Aprovechar el contraste de escala colosal en revelaciones nocturnas y, opcionalmente en `3C`, aplicar acento dorado `#FFD166` en palabras clave de perdón/revelación dentro de los subtítulos Baam.
-- **Disciplina de narración y micro-diálogos:**
-  - Narración en 1.ª persona de Kiro (`≤ 92 %` voz en off con boca quieta y cambios rápidos de expresión 2D en cada corte).
-  - Incluir **al menos 2–3 micro-diálogos directos** (`direct_dialogue: true`, frases cortas de 1–8 palabras con *lip-sync* 30 fps real) para romper el monólogo y clavar giros o remates.
+- **Disciplina de narración y micro-diálogos (Estilo hipnótico, cero caricatura gritada):**
+  - Narración en 1.ª persona de Kiro (`≤ 92 %` voz en off con boca quieta, tono seco e intrigante y **cero `<laugh>` forzados**).
+  - Incluir **2–4 micro-diálogos directos cortos** (`direct_dialogue: true`, con *lip-sync* 30 fps real, evitando gritos caricaturescos de secundarios) reservados para los golpes de susto, sentencia, corazón del clímax y CTA.
 - **Audio obligatorio:** `shorts_scroll_hook` en `t = 0.00 s` + camas atmosféricas `Vertex AI Lyria` / `CC0-1.0` vía `audio_library/studio_mixer.py` (`-14.5 LUFS`, `True Peak <= -1.5 dBFS`).
 
 ---

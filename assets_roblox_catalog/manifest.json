@@ -4,7 +4,7 @@
     "https://rolimons.com/roblox-catalog",
     "https://www.roblox.com/catalog"
   ],
-  "total_items": 156,
+  "total_items": 157,
   "items": [
     {
       "asset_id": 94269665968408,
@@ -2727,6 +2727,22 @@
       "thumbnail_api_state": "Completed",
       "thumbnail_url": "https://tr.rbxcdn.com/180DAY-21e43068511537b11f1ca1076863a55d/420/420/FaceAccessory/Png/noFilter",
       "local_thumbnail": "assets_roblox_catalog/thumbnails/7935698979.png",
+      "local_mesh": null,
+      "status": "thumbnail_verified_ready_for_modeling_or_studio_export"
+    },
+    {
+      "asset_id": 107167229368681,
+      "name": "Golden Top Hat",
+      "category": "Hat",
+      "character_usage": [
+        "alcalde_don_aurelio_sh22"
+      ],
+      "creator": "Beltbucklers",
+      "rolimons_url": "https://www.rolimons.com/item/107167229368681",
+      "roblox_url": "https://www.roblox.com/catalog/107167229368681",
+      "thumbnail_api_state": "Completed",
+      "thumbnail_url": "https://tr.rbxcdn.com/180DAY-573d445700e39a87992259f8bb530123/420/420/Hat/Png/noFilter",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/107167229368681.png",
       "local_mesh": null,
       "status": "thumbnail_verified_ready_for_modeling_or_studio_export"
     }
