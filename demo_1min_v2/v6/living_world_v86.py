@@ -581,20 +581,23 @@ def build_living_classroom_static(
     eng.queue("box", mat_trs((ox + 9.8, oy + 2.6, oz + 2.0), scale=(1.2, 5.2, 4.4)),
               color=(0.56, 0.36, 0.20, 1.0), mat_mode=MaterialMode.SMOOTH_PLASTIC)
 
-    # 6 Student desks (3x2 grid) + wooden chairs!
+    # 6 Student desks (3x2 wide-aisle grid: dx = -5.2, 0.0, +5.2 -> 2.4u clear aisles!) + clean backless stools
     desk_top = (0.76, 0.56, 0.34, 1.0)
     desk_leg = (0.28, 0.30, 0.34, 1.0)
-    for dx in (-4.4, 0.0, 4.4):
+    for dx in (-5.2, 0.0, 5.2):
         for dz in (-2.4, 2.8):
-            eng.queue("box", mat_trs((ox + dx, oy + 2.15, oz + dz), scale=(2.8, 0.18, 1.6)), color=desk_top, mat_mode=MaterialMode.SMOOTH_PLASTIC)
-            for lx in (-1.2, 1.2):
-                for lz in (-0.62, 0.62):
+            eng.queue("box", mat_trs((ox + dx, oy + 2.15, oz + dz), scale=(2.6, 0.18, 1.5)), color=desk_top, mat_mode=MaterialMode.SMOOTH_PLASTIC)
+            for lx in (-1.12, 1.12):
+                for lz in (-0.58, 0.58):
                     eng.queue("cyl", mat_trs((ox + dx + lx, oy + 1.08, oz + dz + lz), scale=(0.09, 2.15, 0.09)),
                               color=desk_leg, mat_mode=MaterialMode.METAL)
-            # Chair tucked slightly behind desk (+Z when facing -Z)
-            cz = dz + 1.15
-            eng.queue("box", mat_trs((ox + dx, oy + 1.12, oz + cz), scale=(1.45, 0.14, 1.25)), color=desk_top, mat_mode=MaterialMode.SMOOTH_PLASTIC)
-            eng.queue("box", mat_trs((ox + dx, oy + 1.92, oz + cz + 0.58), scale=(1.45, 1.50, 0.14)), color=desk_top, mat_mode=MaterialMode.SMOOTH_PLASTIC)
+            # Clean backless school stool behind desk (+Z) so backwards-facing students NEVER clip a backrest!
+            cz = dz + 1.22
+            eng.queue("box", mat_trs((ox + dx, oy + 1.15, oz + cz), scale=(1.42, 0.14, 1.16)), color=desk_top, mat_mode=MaterialMode.SMOOTH_PLASTIC)
+            for slx in (-0.56, 0.56):
+                for slz in (-0.44, 0.44):
+                    eng.queue("cyl", mat_trs((ox + dx + slx, oy + 0.56, oz + cz + slz), scale=(0.07, 1.12, 0.07)),
+                              color=desk_leg, mat_mode=MaterialMode.METAL)
 
     return {
         "sun_dir": (-0.65, 0.62, 0.44),
@@ -1330,10 +1333,18 @@ def draw_living_citizen_v86(
             p.rax = -26.0 + math.sin(t * 4.5 + ph) * 8.0
     elif mode in ("sit_bench", "sit_desk"):
         p.llx, p.rlx = -88.0, -88.0
-        p.tp = 6.0 if mode == "sit_desk" else 2.0
-        p.lax, p.laz = -42.0, -8.0
-        p.rax, p.raz = -46.0 + math.sin(t * 2.6 + ph) * 10.0, 8.0
-        p.hy = math.sin(t * 1.4 + ph) * 10.0
+        p.tp = 5.0 if mode == "sit_desk" else 2.0
+        p.lax, p.laz = -36.0, -10.0
+        p.rax, p.raz = (-62.0 if hold_mirror else -38.0) + math.sin(t * 2.6 + ph) * 8.0, 10.0
+        p.hy = math.sin(t * 1.4 + ph) * 9.0
+    elif mode == "celebrate_spin":
+        cy_j = (t * 1.6 + ph) % 1.0
+        p.air_y = math.sin(cy_j * math.pi) * 0.72
+        p.root_ry = cy_j * 360.0 if cy_j < 0.75 else 0.0
+        p.tp = -4.0
+        p.lax, p.laz = -138.0 + math.sin(t * 11.0 + ph) * 14.0, -24.0
+        p.rax, p.raz = -138.0 - math.sin(t * 11.0 + ph) * 14.0, 24.0
+        p.llx, p.rlx = -14.0, 14.0
     elif mode == "sweep":
         sw = math.sin(t * 3.8 + ph)
         p.tp = 10.0
@@ -1346,7 +1357,8 @@ def draw_living_citizen_v86(
         p.rax, p.raz = (-68.0 if hold_mirror else -16.0), 10.0
         p.hy = math.sin(t * 1.7 + ph) * 9.0
 
-    ry_rad = math.radians(yaw)
+    eff_yaw = yaw + p.root_ry
+    ry_rad = math.radians(eff_yaw)
     sy, cy = math.sin(ry_rad), math.cos(ry_rad)
     wx = pos[0] + (p.dx * cy + p.dz * sy) * scale
     wz = pos[2] + (-p.dx * sy + p.dz * cy) * scale
@@ -1357,12 +1369,14 @@ def draw_living_citizen_v86(
     torso_l = mat_trs((0.0, 2.0, 0.0), (p.tp, p.ty, p.tr), (sq_xz, sq_y, sq_xz))
     l_leg_l = mat_trs((-0.50, 0.0, 0.0), (p.llx, p.lly, p.llz))
     r_leg_l = mat_trs((0.50, 0.0, 0.0), (p.rlx, p.rly, p.rlz))
-    root_b = mat_trs((wx, pos[1], wz), (0.0, yaw, 0.0), (scale, scale, scale))
-    if mode in ("sit_bench", "sit_desk"):
-        gfix = 0.0
+    root_b = mat_trs((wx, pos[1], wz), (0.0, eff_yaw, 0.0), (scale, scale, scale))
+    if mode == "sit_desk":
+        gfix = -0.78 * scale
+    elif mode == "sit_bench":
+        gfix = -0.74 * scale
     else:
         gfix = _solve_ground_fix(root_b, torso_l, l_leg_l, r_leg_l, pos[1], p.air_y, 0.0, 0.0)
-    root = mat_trs((wx, pos[1] + gfix + (0.0 if mode in ("sit_bench", "sit_desk") else p.air_y * scale), wz), (0.0, yaw, 0.0), (scale, scale, scale))
+    root = mat_trs((wx, pos[1] + gfix + (0.0 if mode in ("sit_bench", "sit_desk") else p.air_y * scale), wz), (0.0, eff_yaw, 0.0), (scale, scale, scale))
     torso_p = root @ torso_l
 
     si = idx % 8
@@ -1430,7 +1444,13 @@ def draw_living_citizen_v86(
     if rearview_glasses:
         _draw_mini_rearview_glasses(eng, head_m, gold=False)
 
-    return {"char_id": f"bg_cit_{idx}", "pos": (wx, pos[1], wz)}
+    return {
+        "id": f"bg_cit_{idx}",
+        "char_id": f"bg_cit_{idx}",
+        "kind": "citizen",
+        "seated": mode in ("sit_desk", "sit_bench"),
+        "pos": (wx, pos[1], wz),
+    }
 
 
 def draw_living_vehicle_v86(
@@ -1532,6 +1552,44 @@ def _is_safe_bg_spot(
     return True
 
 
+def _is_trajectory_safe_for_shot(
+    pts_xz: Sequence[Tuple[float, float]],
+    hero_swept_xz: Sequence[Tuple[float, float, float, float]],
+    cam_corridors: Sequence[Tuple[Tuple[float, float, float], Tuple[float, float, float]]],
+    min_hero_dist: float = 3.45,
+    min_cam_dist: float = 5.20,
+    extra_blocked_boxes: Sequence[Tuple[float, float, float, float]] = (),
+) -> bool:
+    """
+    Shot-level invariant trajectory guard (V8.6.2):
+      Evaluates EVERY sample along a background agent's `[shot_t0, shot_t1]` path against
+      constant shot-level swept hero boxes and camera corridors.
+      Guarantees ZERO mid-shot pop-in, pop-out, or teleportation!
+    """
+    for x, z in pts_xz:
+        for h_x0, h_x1, h_z0, h_z1 in hero_swept_xz:
+            cx = max(h_x0, min(h_x1, x))
+            cz = max(h_z0, min(h_z1, z))
+            if math.hypot(x - cx, z - cz) < min_hero_dist:
+                return False
+        for b_x0, b_x1, b_z0, b_z1 in extra_blocked_boxes:
+            if b_x0 <= x <= b_x1 and b_z0 <= z <= b_z1:
+                return False
+        for cpos, ctgt in cam_corridors:
+            if math.hypot(x - cpos[0], z - cpos[2]) < min_cam_dist:
+                return False
+            vx, vz = ctgt[0] - cpos[0], ctgt[2] - cpos[2]
+            vlen = math.hypot(vx, vz)
+            if vlen > 0.5:
+                ux, uz = vx / vlen, vz / vlen
+                proj = (x - cpos[0]) * ux + (z - cpos[2]) * uz
+                if 0.0 < proj < vlen - 1.2:
+                    perp = abs((x - cpos[0]) * (-uz) + (z - cpos[2]) * ux)
+                    if perp < 2.25:
+                        return False
+    return True
+
+
 def populate_living_zone_v86(
     eng,
     t: float,
@@ -1544,88 +1602,151 @@ def populate_living_zone_v86(
     include_vehicle: bool = True,
     include_dog: bool = True,
     rearview_glasses: bool = False,
+    shot_t0: Optional[float] = None,
+    shot_t1: Optional[float] = None,
+    hero_swept_xz: Optional[Sequence[Tuple[float, float, float, float]]] = None,
+    cam_corridors: Optional[Sequence[Tuple[Tuple[float, float, float], Tuple[float, float, float]]]] = None,
+    celebrate_spin: bool = False,
+    extra_blocked_boxes: Sequence[Tuple[float, float, float, float]] = (),
 ) -> List[Dict[str, object]]:
-    """Populate the active V8.6 zone with autonomous walking citizens, seated locals, vehicle & dog."""
+    """
+    Populate the active V8.6.2 zone with autonomous walking citizens, seated locals, vehicle & dog.
+    When `shot_t0` and `shot_t1` are provided, uses shot-locked linear non-wrapping trajectories and
+    shot-invariant eligibility so ZERO cars, dogs or pedestrians ever pop in/out or teleport mid-shot!
+    """
     drawn: List[Dict[str, object]] = []
+    use_shot_lock = (shot_t0 is not None and shot_t1 is not None)
+    if use_shot_lock:
+        dt_s = max(0.0, float(t) - float(shot_t0))
+        dur_s = max(0.15, float(shot_t1) - float(shot_t0))
+        s_seed = int(round(float(shot_t0) * 10.0))
+        h_boxes = list(hero_swept_xz) if hero_swept_xz is not None else [
+            (hp[0] - 0.5, hp[0] + 0.5, hp[2] - 0.5, hp[2] + 0.5) for hp in hero_positions
+        ]
+        c_corrs = list(cam_corridors) if cam_corridors is not None else [(cam_pos, cam_tgt)]
+    else:
+        dt_s, dur_s, s_seed = 0.0, 1.0, 0
+        h_boxes, c_corrs = [], []
+
     if zone == "town_avenue":
-        # 6 Cyclic sidewalk pedestrians (left & right sidewalks, walking both directions!)
+        # 6 Sidewalk pedestrians on dedicated unobstructed outer sidewalk strips (clear of lampposts at x=±6.1 & benches at x=±10.2!)
         walkers = [
-            (0, -7.8, -1, 2.35, -34.0, 14.0,  2.0, True,  True),
-            (1,  7.8,  1, 2.15, -34.0, 14.0, 16.0, False, False),
-            (2, -9.4,  1, 2.05, -30.0, 12.0, 28.0, False, True),
-            (3,  9.4, -1, 2.25, -32.0, 14.0, 39.0, True,  False),
-            (4, -7.4,  1, 1.95, -38.0, -4.0,  9.0, True,  True),
-            (5,  7.4, -1, 2.10, -38.0, -4.0, 23.0, False, False),
+            (0, -7.8, -1, 2.20, -28.0,   2.0,  2.0, True,  True),
+            (1,  7.8,  1, 2.10, -28.0,   2.0, 14.0, False, False),
+            (2, -9.0,  1, 1.95, -24.0,   6.0, 22.0, False, True),
+            (3,  9.0, -1, 2.15, -24.0,   6.0, 31.0, True,  False),
+            (4, -7.6,  1, 1.90, -34.0, -12.0,  7.0, True,  True),
+            (5,  7.6, -1, 2.00, -34.0, -12.0, 19.0, False, False),
         ]
         for wid, wx, vdir, spd, zmin, zmax, off, fem, bag in walkers:
-            span = zmax - zmin
-            u = ((t * spd + off) % (2.0 * span))
-            if u <= span:
-                wz = zmin + u
-                vel_dir = 1.0
+            if use_shot_lock:
+                span = max(4.0, zmax - zmin - spd * dur_s)
+                z_start = zmin + (((s_seed * 3.7 + off) % span) if vdir > 0 else (span - ((s_seed * 3.7 + off) % span)))
+                if vdir < 0:
+                    z_start += spd * dur_s
+                wz = z_start + vdir * spd * dt_s
+                vel_dir = float(vdir)
+                samples = [(wx, z_start + vdir * spd * (dur_s * f)) for f in (0.0, 0.25, 0.5, 0.75, 1.0)]
+                ok_sp = _is_trajectory_safe_for_shot(samples, h_boxes, c_corrs, 3.45, 5.20, extra_blocked_boxes)
+                dist_tr = abs(dt_s * spd) + off
             else:
-                wz = zmax - (u - span)
-                vel_dir = -1.0
-            if vdir < 0:
-                wz = zmax - (wz - zmin)
-                vel_dir = -vel_dir
-            # Normal yaw aligns with movement (+Z -> 0 deg, -Z -> 180 deg); backwards flips 180 deg!
-            move_yaw = 0.0 if vel_dir > 0 else 180.0
-            face_yaw = (move_yaw + 180.0) % 360.0 if walk_backwards else move_yaw
-            if _is_safe_bg_spot((wx, wz), hero_positions, cam_pos, cam_tgt):
+                span = zmax - zmin
+                u = ((t * spd + off) % (2.0 * span))
+                if u <= span:
+                    wz, vel_dir = zmin + u, 1.0
+                else:
+                    wz, vel_dir = zmax - (u - span), -1.0
+                if vdir < 0:
+                    wz, vel_dir = zmax - (wz - zmin), -vel_dir
+                ok_sp = _is_safe_bg_spot((wx, wz), hero_positions, cam_pos, cam_tgt)
                 dist_tr = t * spd + off
+
+            if ok_sp:
+                move_yaw = 0.0 if vel_dir > 0 else 180.0
+                face_yaw = (move_yaw + 180.0) % 360.0 if walk_backwards else move_yaw
                 drawn.append(
                     draw_living_citizen_v86(
                         eng, wid, (wx, 0.14, wz), face_yaw, t,
-                        mode="walk", is_female=fem,
-                        rearview_glasses=rearview_glasses, carry_bag=bag,
+                        mode="celebrate_spin" if celebrate_spin else "walk",
+                        is_female=fem, rearview_glasses=rearview_glasses, carry_bag=bag,
                         walk_reverse=walk_backwards, dist_travelled=dist_tr, speed_u_s=spd,
                     )
                 )
 
-        # 2 Park bench citizens chatting
-        for bid, bx, bz, byaw, fem in [(6, -10.0, -14.5, 90.0, True), (7, 10.0, -14.5, -90.0, False)]:
-            if _is_safe_bg_spot((bx, bz), hero_positions, cam_pos, cam_tgt, min_hero_dist=3.0):
+        # 2 Park bench citizens sitting cleanly on front edge of park benches (x = ±9.65, zero bench clipping!)
+        for bid, bx, bz, byaw, fem in [(6, -9.65, -14.5, 90.0, True), (7, 9.65, -14.5, -90.0, False)]:
+            if use_shot_lock:
+                ok_b = _is_trajectory_safe_for_shot([(bx, bz)], h_boxes, c_corrs, 3.1, 5.0, extra_blocked_boxes)
+            else:
+                ok_b = _is_safe_bg_spot((bx, bz), hero_positions, cam_pos, cam_tgt, min_hero_dist=3.0)
+            if ok_b:
                 drawn.append(
                     draw_living_citizen_v86(
                         eng, bid, (bx, 0.14, bz), byaw, t,
-                        mode="sit_bench", is_female=fem, rearview_glasses=rearview_glasses,
+                        mode="celebrate_spin" if celebrate_spin else "sit_bench",
+                        is_female=fem, rearview_glasses=rearview_glasses,
                     )
                 )
 
-        # Moving town car cruising along the avenue lane (auto-checks hero clearance!)
+        # Smooth non-wrapping background avenue car (z in [-9.5 .. -24.5], NEVER pops in at z>=0!)
         if include_vehicle:
-            cz = 18.0 - ((t * 5.2 + 12.0) % 44.0)  # moves -Z from +18 to -26
-            car_x = 2.55
-            car_yaw = 0.0 if walk_backwards else 180.0  # nose faces +Z when reversing towards -Z!
-            if _is_safe_bg_spot((car_x, cz), hero_positions, cam_pos, cam_tgt, min_hero_dist=5.4, min_cam_dist=6.5):
+            car_x = 2.65
+            car_yaw = 0.0 if walk_backwards else 180.0
+            if use_shot_lock:
+                c_spd = 3.8
+                cz0 = -9.5 - ((s_seed * 1.9) % 4.5)
+                cz = cz0 - dt_s * c_spd
+                car_samples = [(car_x, cz0 - dur_s * c_spd * f) for f in (0.0, 0.25, 0.5, 0.75, 1.0)]
+                # Only spawn if full swept car path stays strictly clear of heroes, camera, and fountain (z=-31.5)
+                ok_c = (
+                    (cz0 - dur_s * c_spd) > -26.5
+                    and _is_trajectory_safe_for_shot(car_samples, h_boxes, c_corrs, 5.5, 7.5, extra_blocked_boxes)
+                )
+            else:
+                cz = -9.5 - ((t * 3.8) % 14.0)
+                ok_c = _is_safe_bg_spot((car_x, cz), hero_positions, cam_pos, cam_tgt, min_hero_dist=5.4, min_cam_dist=6.5)
+            if ok_c:
                 draw_living_vehicle_v86(eng, (car_x, 0.04, cz), car_yaw, t, drive_reverse=walk_backwards)
+                drawn.append({"id": "bg_car_0", "char_id": "bg_car_0", "kind": "vehicle", "pos": (car_x, 0.04, cz)})
 
-        # Animated blocky Roblox dog trotting along park edge
+        # Smooth non-popping blocky Roblox puppy trotting along left park grass
         if include_dog:
-            dx = -11.8 + math.sin(t * 0.9) * 1.4
-            dz = -6.0 + math.cos(t * 0.9) * 3.2
-            vel_x = math.cos(t * 0.9) * 1.4
-            vel_z = -math.sin(t * 0.9) * 3.2
-            dyaw = math.degrees(math.atan2(vel_x, vel_z))
-            if walk_backwards:
-                dyaw = (dyaw + 180.0) % 360.0
-            if _is_safe_bg_spot((dx, dz), hero_positions, cam_pos, cam_tgt, min_hero_dist=3.0):
+            if use_shot_lock:
+                dx = -11.9
+                dz0 = -5.5 - ((s_seed * 1.1) % 4.0)
+                dz = dz0 - dt_s * 1.45
+                dyaw = 0.0 if walk_backwards else 180.0
+                d_samples = [(dx, dz0 - dur_s * 1.45 * f) for f in (0.0, 0.5, 1.0)]
+                ok_d = _is_trajectory_safe_for_shot(d_samples, h_boxes, c_corrs, 3.2, 5.0, extra_blocked_boxes)
+            else:
+                dx = -11.8 + math.sin(t * 0.9) * 1.4
+                dz = -6.0 + math.cos(t * 0.9) * 3.2
+                dyaw = math.degrees(math.atan2(math.cos(t * 0.9) * 1.4, -math.sin(t * 0.9) * 3.2))
+                if walk_backwards:
+                    dyaw = (dyaw + 180.0) % 360.0
+                ok_d = _is_safe_bg_spot((dx, dz), hero_positions, cam_pos, cam_tgt, min_hero_dist=3.0)
+            if ok_d:
                 draw_living_dog_v86(eng, (dx, 0.02, dz), dyaw, t, walk_backwards=walk_backwards)
+                drawn.append({"id": "bg_dog_0", "char_id": "bg_dog_0", "kind": "dog", "pos": (dx, 0.02, dz)})
 
     elif zone == "classroom_interior":
         ox, oy, oz = CLASSROOM_ORIGIN
-        # 5 background classmates seated at desks (leaving center-front desk open for Kiro!)
+        # 6 classmates seated cleanly on backless stools at wide-aisle desks (`dx = -5.2, 0.0, +5.2`)
         slots = [
-            (10, -4.4, -2.4, True),
-            (11,  4.4, -2.4, False),
-            (12, -4.4,  2.8, False),
-            (13,  0.0,  2.8, True),
-            (14,  4.4,  2.8, True),
+            (10, -5.2, -2.4, True),
+            (11,  0.0, -2.4, False),
+            (12,  5.2, -2.4, True),
+            (13, -5.2,  2.8, False),
+            (14,  0.0,  2.8, True),
+            (15,  5.2,  2.8, True),
         ]
         for sid, dx, dz, fem in slots:
-            sx, sz = ox + dx, oz + dz + 0.95
-            if _is_safe_bg_spot((sx, sz), hero_positions, cam_pos, cam_tgt, min_hero_dist=2.4, min_cam_dist=3.0):
+            sx, sz = ox + dx, oz + dz + 1.22
+            if use_shot_lock:
+                ok_s = _is_trajectory_safe_for_shot([(sx, sz)], h_boxes, c_corrs, 2.35, 3.2, extra_blocked_boxes)
+            else:
+                ok_s = _is_safe_bg_spot((sx, sz), hero_positions, cam_pos, cam_tgt, min_hero_dist=2.35, min_cam_dist=3.0)
+            if ok_s:
                 cyaw = 0.0 if classroom_backwards else 180.0
                 drawn.append(
                     draw_living_citizen_v86(
@@ -1636,6 +1757,55 @@ def populate_living_zone_v86(
                     )
                 )
     return drawn
+
+
+def verify_shot_continuity_and_obstacles_v86(
+    shot_id: str,
+    samples: Sequence[Tuple[float, Sequence[Dict[str, object]], Sequence[Tuple[str, float, float, float, float]]]],
+    char_radius: float = 0.65,
+    max_speed_u_s: float = 16.0,
+) -> List[str]:
+    """
+    Gate 7 (V8.6.2): Verify across multiple evenly-spaced timestamps within a shot that:
+      1. ZERO background actors / vehicles pop in or vanish mid-shot (exact same ID set across all samples).
+      2. ZERO modulo teleportation jumps occur (`dist <= max_speed_u_s * dt + 0.45`).
+      3. ZERO standing/walking characters penetrate solid static obstacles `(lbl, x0, x1, z0, z1)`.
+    """
+    viols: List[str] = []
+    if not samples:
+        return viols
+    base_ids = {str(a.get("id", a.get("char_id", ""))) for a in samples[0][1]}
+    prev_t: Optional[float] = None
+    prev_pos: Dict[str, Tuple[float, float]] = {}
+
+    for tk, actors, obstacles in samples:
+        cur_ids = {str(a.get("id", a.get("char_id", ""))) for a in actors}
+        if cur_ids != base_ids:
+            added = sorted(cur_ids - base_ids)
+            removed = sorted(base_ids - cur_ids)
+            viols.append(f"{shot_id}@{tk:.2f}s POP-IN/OUT added={added} removed={removed}")
+            base_ids = cur_ids  # report once per transition
+        cur_pos: Dict[str, Tuple[float, float]] = {}
+        for a in actors:
+            aid = str(a.get("id", a.get("char_id", "")))
+            p = a["pos"]
+            x, z = float(p[0]), float(p[2])
+            cur_pos[aid] = (x, z)
+            if prev_t is not None and aid in prev_pos:
+                dt = max(0.03, tk - prev_t)
+                step = math.hypot(x - prev_pos[aid][0], z - prev_pos[aid][1])
+                if step > max_speed_u_s * dt + 0.45:
+                    viols.append(f"{shot_id}@{tk:.2f}s TELEPORT {aid} step={step:.2f}u in {dt:.2f}s")
+            # Obstacle overlap check for characters (skip vehicles/dogs which have dedicated lanes)
+            if a.get("kind", "hero") in ("hero", "citizen") and not a.get("seated", False):
+                for olbl, x0, x1, z0, z1 in obstacles:
+                    cx = max(x0, min(x1, x))
+                    cz = max(z0, min(z1, z))
+                    if math.hypot(x - cx, z - cz) < char_radius:
+                        viols.append(f"{shot_id}@{tk:.2f}s CLIP {aid}({x:.2f},{z:.2f}) vs {olbl}")
+        prev_t = tk
+        prev_pos = cur_pos
+    return viols
 
 
 # ---------------------------------------------------------------------------
@@ -1791,10 +1961,32 @@ def run_smoke_test() -> dict:
                 "mean_luma": round(float(rgb.mean()), 1),
                 "ms": round((time.perf_counter() - t_s) * 1000.0, 1),
             }
-        # Verify Gate 6 helper
+        # Verify Gate 6 & Gate 7 (zero pop-in / zero obstacle clipping) helpers
         ok_v = verify_no_counter_overlap([("badge:0", 200, 300, 280, 360), ("badge:1", 400, 300, 480, 360)])
         bad_v = verify_no_counter_overlap([("badge:0", 200, 300, 280, 360), ("badge:1", 250, 320, 330, 380)])
         assert len(ok_v) == 0 and len(bad_v) == 1, f"Gate 6 test failed: ok={ok_v} bad={bad_v}"
+
+        # Shot-locked continuity verification across 7 timestamps in town_avenue!
+        s_samples = []
+        for f in (0.05, 0.20, 0.35, 0.50, 0.65, 0.80, 0.95):
+            tk = 0.0 + 3.0 * f
+            eng.draw_queue_opaque.clear()
+            eng.draw_queue_alpha.clear()
+            eng.face_rig_queue.clear()
+            bg_s = populate_living_zone_v86(
+                eng, tk, "town_avenue", hero_positions=[(0.0, 0.0, 2.0)],
+                cam_pos=(4.5, 4.6, 14.5), cam_tgt=(0.0, 2.8, -8.0),
+                walk_backwards=True, shot_t0=0.0, shot_t1=3.0,
+                hero_swept_xz=[(-0.5, 0.5, 0.0, 3.6)],
+                cam_corridors=[((4.5, 4.6, 14.5), (0.0, 2.8, -8.0))],
+            )
+            s_samples.append((tk, bg_s, []))
+        g7_v = verify_shot_continuity_and_obstacles_v86("smoke_shot", s_samples)
+        assert len(g7_v) == 0, f"Gate 7 shot-lock continuity failed: {g7_v}"
+        g7_pop = verify_shot_continuity_and_obstacles_v86(
+            "bad_pop", [(0.0, [{"id": "c1", "pos": (0, 0, 0)}], []), (0.2, [{"id": "c1", "pos": (0, 0, 0)}, {"id": "c2", "pos": (5, 0, 5)}], [])]
+        )
+        assert len(g7_pop) == 1, f"Gate 7 pop-in detector failed: {g7_pop}"
     finally:
         eng.release()
     results["total_s"] = round(time.perf_counter() - t0, 2)
