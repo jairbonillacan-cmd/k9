@@ -4,7 +4,7 @@
     "https://rolimons.com/roblox-catalog",
     "https://www.roblox.com/catalog"
   ],
-  "total_items": 148,
+  "total_items": 152,
   "items": [
     {
       "asset_id": 94269665968408,
@@ -2616,6 +2616,54 @@
       "status": "thumbnail_verified_ready_for_modeling_or_studio_export",
       "episode": "ep12_detras_del_super_ep04",
       "notes": "Burbujas cómicas Zzz sobre Kiro mientras duerme 40 minutos en el hombro de Roma."
+    },
+    {
+      "asset_id": 103745512365695,
+      "name": "Chef Hat",
+      "category": "Hat",
+      "rolimons_url": "https://www.rolimons.com/item/103745512365695",
+      "roblox_url": "https://www.roblox.com/catalog/103745512365695/Chef-Hat",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/thumb_103745512365695.png",
+      "used_by": [
+        "don_chema_sh21"
+      ],
+      "notes": "Pleated white baker toque for Don Chema in sh21_contador_de_sonrisas."
+    },
+    {
+      "asset_id": 136802849249481,
+      "name": "Rainbow Clown Collar",
+      "category": "NeckAccessory",
+      "rolimons_url": "https://www.rolimons.com/item/136802849249481",
+      "roblox_url": "https://www.roblox.com/catalog/136802849249481/Rainbow-Clown-Collar",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/thumb_136802849249481.png",
+      "used_by": [
+        "don_risotada_sh21"
+      ],
+      "notes": "Colorful ruffled clown neck collar for millionaire clown Don Risotada in sh21_contador_de_sonrisas."
+    },
+    {
+      "asset_id": 75242491105236,
+      "name": "star hair clip",
+      "category": "Hat",
+      "rolimons_url": "https://www.rolimons.com/item/75242491105236",
+      "roblox_url": "https://www.roblox.com/catalog/75242491105236/star-hair-clip",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/thumb_75242491105236.png",
+      "used_by": [
+        "sofi_sh21"
+      ],
+      "notes": "Metallic outline star hair clip worn by Sofi in sh21_contador_de_sonrisas."
+    },
+    {
+      "asset_id": 13907692436,
+      "name": "Cute Pastel Backpack",
+      "category": "BackAccessory",
+      "rolimons_url": "https://www.rolimons.com/item/13907692436",
+      "roblox_url": "https://www.roblox.com/catalog/13907692436/Cute-Pastel-Backpack",
+      "local_thumbnail": "assets_roblox_catalog/thumbnails/thumb_13907692436.png",
+      "used_by": [
+        "sofi_sh21"
+      ],
+      "notes": "Pastel lavender & sky-blue bow-and-star school backpack worn by Sofi in sh21_contador_de_sonrisas."
     }
   ]
 }
